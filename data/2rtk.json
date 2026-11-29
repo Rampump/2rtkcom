@@ -24160,6 +24160,34 @@
         "password": null
     },
     {
+        "name": "P594_RTCM3P3",
+        "format": "RTCM 3.3",
+        "rtcm_types": [
+            "1005(60)",
+            "1007(60)",
+            "1013(1)",
+            "1029(60)",
+            "1033(60)",
+            "1077(1)",
+            "1087(1)",
+            "1097(1)",
+            "1107(1)",
+            "1117(1)"
+        ],
+        "systems": "GPS+GLO+BDS+GAL+SBAS+QZS",
+        "country": "USA",
+        "latitude": 35.9,
+        "longitude": -117.39,
+        "height": 0.0,
+        "network": "EARTHSCOPE",
+        "ntrip_version": "SEPT POLARX5",
+        "server_host": "2rtk.net",
+        "server_port": 2101,
+        "registration_address": "https://2rtk.com",
+        "username": null,
+        "password": null
+    },
+    {
         "name": "P595_RTCM3P3",
         "format": "RTCM 3.3",
         "rtcm_types": [

@@ -20,6 +20,98 @@
   <meta property="og:locale" content="zh_CN" />
 
   <link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
+
+  <style>
+    /* ===== 页首 RTK 链路动图 ===== */
+    .rtk-live {
+      margin: 4px 0 44px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 420px at 22% 18%, rgba(90, 169, 255, .10), transparent 62%),
+        radial-gradient(760px 420px at 82% 78%, rgba(0, 255, 136, .08), transparent 60%),
+        linear-gradient(180deg, rgba(255, 255, 255, .022), rgba(255, 255, 255, .006));
+    }
+    .rl-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 9, 13, .5);
+    }
+    .rl-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.6px;
+      text-transform: uppercase; color: #7e8a99;
+    }
+    .rl-tag i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+      animation: rlBlink 2s ease-in-out infinite;
+    }
+    @keyframes rlBlink { 0%, 100% { opacity: .3 } 50% { opacity: 1 } }
+
+    .rl-stage svg { display: block; width: 100%; height: auto; }
+
+    .rtk-live figcaption {
+      margin: 0;
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(6, 9, 13, .45);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .rtk-live figcaption b { color: #c8d3df; font-weight: 650; }
+
+    /* 图内文字 */
+    .rl-lbl { font-family: var(--sans); font-size: 15px; fill: #cfd8e3; }
+    .rl-sm { font-family: var(--sans); font-size: 12px; fill: #7c8898; }
+    .rl-strong { font-family: var(--sans); font-size: 17px; font-weight: 700; fill: #eef3f9; }
+    .rl-mono { font-family: var(--mono); }
+    .rl-flow { font-family: var(--mono); font-size: 12.5px; fill: #9fe8c3; letter-spacing: .3px; }
+    .rl-node { font-family: var(--mono); font-size: 21px; font-weight: 700; fill: #f2f6fa; }
+    .rl-brand { font-family: var(--mono); font-size: 13px; font-weight: 700; fill: #6effc0; letter-spacing: 3px; }
+
+    /* 流动虚线 / 旋转 / 呼吸 */
+    @keyframes rlDash { to { stroke-dashoffset: -36; } }
+    .rl-flow-line { stroke-dasharray: 9 11; animation: rlDash 1.1s linear infinite; }
+    @keyframes rlSpin { to { transform: rotate(360deg); } }
+    #rlRing { transform-origin: 300px 320px; animation: rlSpin 40s linear infinite; }
+    #rlRingFast { transform-origin: 300px 320px; animation: rlSpin 14s linear infinite; }
+    @keyframes rlPulse {
+      0%, 100% { opacity: .22; transform: scale(1); }
+      50%      { opacity: .7;  transform: scale(1.12); }
+    }
+    .rl-halo { transform-box: fill-box; transform-origin: center; animation: rlPulse 2.6s ease-in-out infinite; }
+    .rl-pkt { filter: drop-shadow(0 0 6px currentColor); }
+
+    /* 流动站设备的无线信号扇形波 */
+    @keyframes rlFanPulse {
+      0%, 100% { opacity: .18; }
+      50%      { opacity: .95; }
+    }
+    @keyframes rlFanBreath {
+      0%, 100% { opacity: .06; }
+      50%      { opacity: .18; }
+    }
+    .rl-fan-wedge { animation: rlFanBreath 3.4s ease-in-out infinite; }
+    .rl-fan-arc { animation: rlFanPulse 2.4s ease-in-out infinite; }
+    .rl-fan-arc.a2 { animation-delay: .35s; }
+    .rl-fan-arc.a3 { animation-delay: .7s; }
+
+    /* 基准站数传扇形波 */
+    @keyframes rlTxBreath { 0%, 100% { opacity: .05; } 50% { opacity: .16; } }
+    @keyframes rlTxPulse { 0%, 100% { opacity: .14; } 50% { opacity: .68; } }
+    .rl-tx-wedge { animation: rlTxBreath 3.6s ease-in-out infinite; }
+    .rl-tx-arc { animation: rlTxPulse 2.8s ease-in-out infinite; }
+    .rl-tx-arc.t2 { animation-delay: .5s; }
+
+    @media (max-width: 760px) {
+      .rtk-live { margin-bottom: 32px; }
+      .rl-bar { padding: 9px 12px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -47,7 +139,6 @@
     <p class="lead">
       RTK 是 <strong>Real-Time Kinematic</strong> 的缩写，中文一般叫「实时动态差分定位」。
       它让一台几百块钱的 GNSS 模块，从「大概在这栋楼里」变成「就是这块砖的中间」，水平精度从米级跨到厘米级。
-      这一页把它为什么能做到、边界在哪、以及你拿不到固定解时该查什么，一次讲清楚。
     </p>
     <div class="chips">
       <span class="chip">厘米级定位</span>
@@ -57,6 +148,225 @@
       <span class="chip">NTRIP</span>
     </div>
   </div>
+
+  <figure class="fig rtk-live" id="rtkLive">
+    <div class="rl-bar">
+      <span class="rl-tag"><i></i>RTK 链路实时动画</span>
+    </div>
+
+    <div class="rl-stage">
+      <svg viewBox="0 0 1240 700" role="img"
+           aria-label="RTK 数据流动画：卫星以载波播发信号，RTK 基准站生成 RTCM 改正数，经 2RTK NTRIP Server 推向 2RTK NTRIP Caster，再由 2RTK01/02/03 三个挂载点分发给流动站">
+        <defs>
+          <linearGradient id="rlGCaster" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f7bd6" stop-opacity=".95" />
+            <stop offset="1" stop-color="#1b3a6f" stop-opacity=".95" />
+          </linearGradient>
+          <linearGradient id="rlGTube" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(90,169,255,.16)" />
+            <stop offset="1" stop-color="rgba(0,255,136,.10)" />
+          </linearGradient>
+          <linearGradient id="rlGMp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(90,169,255,.35)" />
+            <stop offset="1" stop-color="rgba(90,169,255,.12)" />
+          </linearGradient>
+          <marker id="rlArrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                  orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#00ff88" />
+          </marker>
+          <marker id="rlArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                  orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#5aa9ff" />
+          </marker>
+          <pattern id="rlGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="1" />
+          </pattern>
+        </defs>
+
+        <rect x="0" y="0" width="1240" height="700" fill="url(#rlGrid)" />
+        <text x="42" y="46" class="rl-sm rl-mono" fill="#4d5665" letter-spacing="2">RTK / NTRIP DATA FLOW</text>
+        <text x="1198" y="46" class="rl-sm rl-mono" fill="#4d5665" text-anchor="end">2RTK.COM</text>
+
+        <!-- 唯一的一颗卫星 -->
+        <g transform="translate(920 88)">
+          <title>GNSS 卫星：以载波形式持续向地面播发测距信号</title>
+          <circle cx="0" cy="0" r="46" fill="rgba(0,255,136,.05)" />
+          <g>
+            <rect x="-33" y="-11" width="19" height="22" rx="2" fill="#16202f" stroke="#4f6a90" />
+            <rect x="14" y="-11" width="19" height="22" rx="2" fill="#16202f" stroke="#4f6a90" />
+            <line x1="-14" y1="0" x2="-33" y2="0" stroke="#4f6a90" />
+            <rect x="-11" y="-9" width="22" height="18" rx="3" fill="#22344b" stroke="#6f8bb5" />
+            <path d="M0 9 L0 18" stroke="#6f8bb5" stroke-width="1.4" />
+            <circle cx="0" cy="20" r="3" fill="#00ff88" />
+          </g>
+          <text x="0" y="-34" class="rl-sm rl-mono" text-anchor="middle" fill="#6d7c90">GPS · BDS · GAL · GLO</text>
+        </g>
+        <g id="rlWave"></g>
+
+        <!-- 基准站 -->
+        <g transform="translate(900 236)">
+          <title>RTK 基准站：坐标已知，用观测值反算误差，生成 RTCM 改正数</title>
+          <path d="M -18 -16 A 20 20 0 0 1 18 -16 L 9 6 A 15 11 0 0 1 -9 6 Z"
+                fill="#16202f" stroke="#6f8bb5" stroke-width="1.6" />
+          <path d="M 0 -6 L 0 6" stroke="#41546e" />
+          <path d="M 0 6 L 0 26" stroke="#6f8bb5" stroke-width="2" />
+          <path d="M -12 26 L 12 26" stroke="#6f8bb5" stroke-width="2" stroke-linecap="round" />
+          <circle cx="0" cy="-4" r="2.4" fill="#00ff88" />
+          <text x="34" y="-14" class="rl-strong" text-anchor="start">RTK 基准站</text>
+          <text x="34" y="8" class="rl-sm" text-anchor="start">RTK BASE · 坐标已知</text>
+          <text x="34" y="28" class="rl-sm rl-mono" text-anchor="start" fill="#5f8f74">Δ 生成 RTCM 改正数</text>
+        </g>
+
+        <!-- 数传直连：基准站以扇形波直接把改正数发给流动站（不经 Caster） -->
+        <g id="rlRadio">
+          <path class="rl-tx-wedge" d="M 900 264 L 997 316 A 110 110 0 0 1 934 369 Z" fill="#00ff88" />
+          <path class="rl-tx-arc t1" d="M 955 293 A 62 62 0 0 1 919 323" fill="none" stroke="#00ff88" stroke-width="1.4" stroke-linecap="round" />
+          <path class="rl-tx-arc t2" d="M 976 304 A 86 86 0 0 1 927 346" fill="none" stroke="#00ff88" stroke-width="1.4" stroke-linecap="round" />
+          <path class="rl-flow-line" d="M 938 366 Q 1040 352, 1114 372" fill="none" stroke="#00ff88" stroke-width="1.6"
+                stroke-opacity=".5" marker-end="url(#rlArrowGreen)" />
+          <text x="1014" y="338" class="rl-sm rl-mono" fill="#5f8f74" text-anchor="middle">数传 · 电台直连</text>
+        </g>
+        <g>
+          <rect x="560" y="64" width="76" height="572" rx="12" fill="url(#rlGTube)" stroke="#3c5675" stroke-width="1.2" />
+          <text x="598" y="150" class="rl-sm rl-mono" text-anchor="middle" fill="#7f93aa"
+                transform="rotate(-90 598 150)" letter-spacing="2">4G · 5G · Wi-Fi</text>
+          <text x="598" y="392" class="rl-lbl" text-anchor="middle" fill="#8aa0b8"
+                transform="rotate(-90 598 392)" letter-spacing="6">Internet</text>
+        </g>
+
+        <!-- 上传：基准站 → 2RTK NTRIP Server → 挂载点 -->
+        <path id="rlUpload" d="M 858 236 H 392" fill="none" stroke="#00ff88" stroke-width="2"
+              stroke-opacity=".22" marker-end="url(#rlArrowGreen)" />
+        <path class="rl-flow-line" d="M 858 236 H 392" fill="none" stroke="#00ff88" stroke-width="2"
+              stroke-opacity=".3" />
+        <g>
+          <rect x="652" y="196" width="184" height="22" rx="6" fill="rgba(6,12,9,.85)" stroke="rgba(0,255,136,.28)" />
+          <text x="744" y="212" class="rl-flow" text-anchor="middle">2RTK NTRIP Server</text>
+        </g>
+        <text x="404" y="226" class="rl-sm rl-mono" fill="#5f8f74" text-anchor="start">上传写入挂载点</text>
+
+        <!-- 转发：Caster 从挂载点 → 2RTK NTRIP Client → 各用户 -->
+        <path id="rlClient" d="M 515 420 H 900" fill="none" stroke="#5aa9ff" stroke-width="2"
+              stroke-opacity=".22" />
+        <path class="rl-flow-line" d="M 515 420 H 900" fill="none" stroke="#5aa9ff" stroke-width="2"
+              stroke-opacity=".28" />
+        <circle cx="905" cy="420" r="3.4" fill="#5aa9ff" />
+        <path class="rl-flow-line" d="M 908 417 L 950 402" fill="none" stroke="#5aa9ff" stroke-width="1.8"
+              stroke-opacity=".45" marker-end="url(#rlArrowBlue)" />
+        <path class="rl-flow-line" d="M 912 421 L 1020 412" fill="none" stroke="#5aa9ff" stroke-width="1.8"
+              stroke-opacity=".45" marker-end="url(#rlArrowBlue)" />
+        <path class="rl-flow-line" d="M 906 414 Q 965 348, 1098 364" fill="none" stroke="#5aa9ff" stroke-width="1.8"
+              stroke-opacity=".45" marker-end="url(#rlArrowBlue)" />
+        <g>
+          <rect x="640" y="430" width="238" height="22" rx="6" fill="rgba(7,11,17,.85)" stroke="rgba(90,169,255,.28)" />
+          <text x="759" y="446" class="rl-flow" text-anchor="middle" fill="#9ecbff">2RTK NTRIP Client · 各用户拉流</text>
+        </g>
+
+        <!-- 2RTK NTRIP Caster -->
+        <g>
+          <title>2RTK NTRIP Caster：存放挂载点、鉴权与源表，把一个挂载点的流同时转发给多个用户</title>
+          <circle id="rlRing" cx="300" cy="320" r="200" fill="none" stroke="rgba(90,169,255,.24)"
+                  stroke-width="1.2" stroke-dasharray="3 10" />
+          <circle id="rlRingFast" cx="300" cy="320" r="118" fill="none" stroke="rgba(0,255,136,.35)"
+                  stroke-width="1.2" stroke-dasharray="2 12" />
+          <circle cx="300" cy="320" r="86" fill="url(#rlGCaster)" stroke="#5aa9ff" stroke-width="1.6" />
+          <circle cx="300" cy="320" r="86" fill="none" stroke="rgba(255,255,255,.08)" />
+          <text x="300" y="302" class="rl-brand" text-anchor="middle">2RTK</text>
+          <text x="300" y="328" class="rl-node" text-anchor="middle">NTRIP</text>
+          <text x="300" y="354" class="rl-node" text-anchor="middle">Caster</text>
+          <text x="300" y="376" class="rl-sm rl-mono" text-anchor="middle" fill="#8fb0d8">AUTH · 1 → N</text>
+          <text x="300" y="552" class="rl-sm" text-anchor="middle">一个挂载点 · 同时转发给 N 个用户</text>
+        </g>
+
+        <!-- 三个挂载点 -->
+        <g transform="translate(300 150)">
+          <title>挂载点 2RTK01：基准站经 NTRIP Server 上传到这里的一路 RTCM 流</title>
+          <circle class="rl-halo" r="54" fill="none" stroke="rgba(90,169,255,.35)" stroke-width="1" />
+          <circle r="42" fill="url(#rlGMp)" stroke="#5aa9ff" stroke-width="1.5" />
+          <text x="0" y="-4" class="rl-lbl" text-anchor="middle" fill="#cfe3f7">挂载点</text>
+          <text x="0" y="14" class="rl-sm rl-mono" text-anchor="middle" fill="#9dc3e8">2RTK01</text>
+        </g>
+        <g transform="translate(127 420)">
+          <title>挂载点 2RTK02：基准站经 NTRIP Server 上传到这里的一路 RTCM 流</title>
+          <circle class="rl-halo" r="54" fill="none" stroke="rgba(90,169,255,.35)" stroke-width="1" />
+          <circle r="42" fill="url(#rlGMp)" stroke="#5aa9ff" stroke-width="1.5" />
+          <text x="0" y="-4" class="rl-lbl" text-anchor="middle" fill="#cfe3f7">挂载点</text>
+          <text x="0" y="14" class="rl-sm rl-mono" text-anchor="middle" fill="#9dc3e8">2RTK02</text>
+        </g>
+        <g transform="translate(473 420)">
+          <title>挂载点 2RTK03：基准站经 NTRIP Server 上传到这里的一路 RTCM 流</title>
+          <circle class="rl-halo" r="54" fill="none" stroke="rgba(90,169,255,.35)" stroke-width="1" />
+          <circle r="42" fill="url(#rlGMp)" stroke="#5aa9ff" stroke-width="1.5" />
+          <text x="0" y="-4" class="rl-lbl" text-anchor="middle" fill="#cfe3f7">挂载点</text>
+          <text x="0" y="14" class="rl-sm rl-mono" text-anchor="middle" fill="#9dc3e8">2RTK03</text>
+        </g>
+
+        <!-- 流动站 -->
+        <g>
+          <title>流动站 ROVER：订阅挂载点，收到改正数后解出厘米级坐标</title>
+          <g transform="translate(978 398)">
+            <g class="rl-fan" transform="translate(0 -24)">
+              <path class="rl-fan-wedge" d="M 0 0 L -10.5 -18 A 21 21 0 0 1 10.5 -18 Z" fill="#8ecbff" />
+              <path class="rl-fan-arc a1" d="M -5.1 -6.1 A 8 8 0 0 1 5.1 -6.1" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a2" d="M -8.2 -9.8 A 13 13 0 0 1 8.2 -9.8" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a3" d="M -11.3 -13.5 A 18 18 0 0 1 11.3 -13.5" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+            <rect x="-15" y="-22" width="30" height="44" rx="5" fill="#16202f" stroke="#6f8bb5" stroke-width="1.4" />
+            <rect x="-11" y="-16" width="22" height="30" rx="2" fill="rgba(90,169,255,.18)" stroke="rgba(90,169,255,.5)" />
+            <circle cx="0" cy="18" r="1.8" fill="#6f8bb5" />
+          </g>
+          <g transform="translate(1054 406)">
+            <g class="rl-fan" transform="translate(0 -20)">
+              <path class="rl-fan-wedge" d="M 0 0 L -10.5 -18 A 21 21 0 0 1 10.5 -18 Z" fill="#8ecbff" />
+              <path class="rl-fan-arc a1" d="M -5.1 -6.1 A 8 8 0 0 1 5.1 -6.1" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a2" d="M -8.2 -9.8 A 13 13 0 0 1 8.2 -9.8" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a3" d="M -11.3 -13.5 A 18 18 0 0 1 11.3 -13.5" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+            <path d="M -26 6 L -26 -2 L -14 -2 L -8 -12 L 10 -12 L 16 -2 L 26 -2 L 26 6 Z"
+                  fill="#16202f" stroke="#6f8bb5" stroke-width="1.4" />
+            <circle cx="-14" cy="8" r="5" fill="#0d1520" stroke="#6f8bb5" stroke-width="1.4" />
+            <circle cx="14" cy="8" r="5" fill="#0d1520" stroke="#6f8bb5" stroke-width="1.4" />
+            <rect x="-4" y="-16" width="4" height="8" fill="#22344b" stroke="#6f8bb5" />
+          </g>
+          <g transform="translate(1128 384)">
+            <g class="rl-fan" transform="translate(0 -21)">
+              <path class="rl-fan-wedge" d="M 0 0 L -10.5 -18 A 21 21 0 0 1 10.5 -18 Z" fill="#8ecbff" />
+              <path class="rl-fan-arc a1" d="M -5.1 -6.1 A 8 8 0 0 1 5.1 -6.1" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a2" d="M -8.2 -9.8 A 13 13 0 0 1 8.2 -9.8" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a3" d="M -11.3 -13.5 A 18 18 0 0 1 11.3 -13.5" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+            <rect x="-9" y="-6" width="18" height="12" rx="3" fill="#16202f" stroke="#6f8bb5" stroke-width="1.4" />
+            <path d="M -9 -6 L -22 -14 M 9 -6 L 22 -14 M -9 6 L -22 14 M 9 6 L 22 14"
+                  stroke="#6f8bb5" stroke-width="1.3" />
+            <circle cx="-22" cy="-14" r="4" fill="none" stroke="#6f8bb5" />
+            <circle cx="22" cy="-14" r="4" fill="none" stroke="#6f8bb5" />
+            <circle cx="-22" cy="14" r="4" fill="none" stroke="#6f8bb5" />
+            <circle cx="22" cy="14" r="4" fill="none" stroke="#6f8bb5" />
+          </g>
+          <text x="1054" y="458" class="rl-strong" text-anchor="middle">流动站 ROVER</text>
+          <text x="1054" y="480" class="rl-sm" text-anchor="middle">手簿 / 车载 / 无人机</text>
+        </g>
+
+        <!-- 图例 -->
+        <g>
+          <circle cx="48" cy="657" r="4" fill="#00ff88" />
+          <text x="60" y="661" class="rl-sm rl-mono" fill="#5f6b7a">RTCM 改正数</text>
+          <circle cx="210" cy="657" r="4" fill="#5aa9ff" />
+          <text x="222" y="661" class="rl-sm rl-mono" fill="#5f6b7a">Caster 分发与拉流</text>
+          <circle cx="392" cy="657" r="7" fill="none" stroke="rgba(0,255,136,.45)" />
+          <text x="406" y="661" class="rl-sm rl-mono" fill="#5f6b7a">卫星载波信号</text>
+          <path d="M 560 657 H 590" fill="none" stroke="#00ff88" stroke-width="1.6" stroke-dasharray="5 5" stroke-opacity=".6" />
+          <text x="600" y="661" class="rl-sm rl-mono" fill="#5f6b7a">数传直连（不经 Caster）</text>
+        </g>
+
+        <g id="rlPkt"></g>
+      </svg>
+    </div>
+
+    <figcaption>
+      卫星 GNSS 信号 → <b>RTK 基准站</b>生成改正数 → <b>2RTK NTRIP Server</b> 把改正数上传到挂载点 2RTK01 / 2RTK02 / 2RTK03 → <b>2RTK NTRIP Caster</b> 从挂载点把同一路流转发给不同用户 → 流动站拉流，与本机接收的 GNSS 信息比对后解算出精确坐标；除了使用 NTRIP 利用 4G / 5G / Wi-Fi / 有线网络，还可以使用无线数传电台等就近连接。
+    </figcaption>
+  </figure>
 
   <div class="doc">
     <article class="prose">
@@ -234,6 +544,10 @@
         <div class="node"><b>NTRIP Client</b><span>流动站/手簿<br>按挂载点拉流</span></div>
       </div>
       <p>
+        页首那张动图就是这条链路的全貌：基准站经 NTRIP Server 把 RTCM 上传到某个挂载点，
+        Caster 再把该挂载点的流转发给所有订阅它的用户，流动站按挂载点拉流。
+      </p>
+      <p>
         Caster 上每一路数据流叫一个<strong>挂载点（mountpoint）</strong>，通常用 4 个字符或站点名标识。
         流动站只要知道「地址 + 端口 + 挂载点 + 账号密码」这四项，就能拿到改正数。
         覆盖多个省市的公共基准站网络，就是大家常说的 <strong>CORS</strong>（连续运行参考站系统）。
@@ -358,5 +672,109 @@
 </footer>
 
 <script src="/assets/site.js?v=__BUILD_ID__" defer></script>
+
+<script>
+/* ===== 页首 RTK 链路动图：卫星波场 + 各链路数据包 ===== */
+(function () {
+  'use strict';
+
+  var box = document.getElementById('rtkLive');
+  if (!box) return;
+
+  var waveLayer = document.getElementById('rlWave');
+  var pktLayer = document.getElementById('rlPkt');
+  var SAT = { x: 920, y: 88 };
+
+  /* 1. 卫星电磁波：同心圆持续扩散 */
+  var WAVE_N = 5;
+  var WAVE_PERIOD = 5.4;
+  var WAVE_MAX = 430;
+  var waves = [];
+
+  for (var w = 0; w < WAVE_N; w++) {
+    var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', SAT.x);
+    circle.setAttribute('cy', SAT.y);
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', '#6effc0');
+    waveLayer.appendChild(circle);
+    waves.push(circle);
+  }
+
+  /* 2. 各链路上的数据包 */
+  var FLOWS = [
+    { id: 'rlUpload', color: '#00ff88', n: 7, rate: 0.30, r: 3.6 },
+    { id: 'rlClient', color: '#5aa9ff', n: 7, rate: 0.32, r: 3.6 }
+  ];
+
+  FLOWS.forEach(function (flow) {
+    var path = document.getElementById(flow.id);
+    if (!path) return;
+    flow.path = path;
+    flow.len = path.getTotalLength();
+    flow.nodes = [];
+    for (var k = 0; k < flow.n; k++) {
+      var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('r', flow.r);
+      dot.setAttribute('fill', flow.color);
+      dot.setAttribute('color', flow.color);
+      dot.setAttribute('class', 'rl-pkt');
+      pktLayer.appendChild(dot);
+      flow.nodes.push(dot);
+    }
+  });
+
+  /* 3. 渲染 */
+  var T = 0;
+  var speed = 1;
+  var paused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lastTs = 0;
+  var visible = true;
+
+  function render(t) {
+    for (var i = 0; i < waves.length; i++) {
+      var u = ((t / WAVE_PERIOD) + i / WAVE_N) % 1;
+      waves[i].setAttribute('r', (26 + u * WAVE_MAX).toFixed(1));
+      waves[i].setAttribute('opacity', (0.4 * Math.pow(1 - u, 1.4)).toFixed(3));
+      waves[i].setAttribute('stroke-width', (1.5 - u * 0.8).toFixed(2));
+    }
+
+    for (var f = 0; f < FLOWS.length; f++) {
+      var flow = FLOWS[f];
+      if (!flow.path) continue;
+      for (var k = 0; k < flow.nodes.length; k++) {
+        var u2 = (t * flow.rate + k / flow.nodes.length) % 1;
+        var pos = flow.path.getPointAtLength(u2 * flow.len);
+        var fade = Math.min(1, u2 / 0.06) * Math.min(1, (1 - u2) / 0.06);
+        flow.nodes[k].setAttribute('cx', pos.x.toFixed(1));
+        flow.nodes[k].setAttribute('cy', pos.y.toFixed(1));
+        flow.nodes[k].setAttribute('opacity', (0.2 + 0.8 * fade).toFixed(2));
+      }
+    }
+  }
+
+  function loop(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (!paused && visible) T += dt * speed;
+    if (visible) render(T);
+    requestAnimationFrame(loop);
+  }
+
+  /* 4. 离开视口就停算，回到视口继续，省电 */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (!visible) lastTs = 0;
+    }, { threshold: 0.05 }).observe(box);
+  }
+
+  document.addEventListener('visibilitychange', function () { lastTs = 0; });
+
+  render(0);
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>

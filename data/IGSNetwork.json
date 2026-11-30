@@ -6126,7 +6126,7 @@
       "SerialNumber": "5945R40131"
     },
     "State": "Sao Paulo",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [],
     "X": 4163476.669,
     "Y": -4163821.936,
@@ -38651,13 +38651,13 @@
     "Receiver": {
       "DateInstalled": "2025-08-20T12:08Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "6.40",
+      "FirmwareVersion": "6.60",
       "Name": "TRIMBLE ALLOY",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+IRNSS+SBAS",
       "SerialNumber": "6139R40106"
     },
     "State": "Haute-Garonne",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [],
     "X": 4627851.899,
     "Y": 119638.546,
@@ -38745,7 +38745,7 @@
       "SerialNumber": "3014248"
     },
     "State": "Haute-Garonne",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [],
     "X": 4628685.095,
     "Y": 119996.724,

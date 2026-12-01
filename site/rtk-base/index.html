@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh" data-alt-path="/rtk-base/en/">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,16 +10,50 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <meta name="theme-color" content="#080b10" />
   <link rel="canonical" href="__SITE_ORIGIN__/rtk-base/" />
+  <link rel="alternate" hreflang="zh-CN" href="__SITE_ORIGIN__/rtk-base/" />
+  <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/rtk-base/en/" />
+  <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/rtk-base/" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="2RTK" />
   <meta property="og:title" content="搭一台 RTK 基准站：四步、一条命令、一个网页" />
   <meta property="og:description" content="备料 → 接线 → 一键安装 → 网页配串口和 Caster。其余功能单独成篇。" />
   <meta property="og:url" content="__SITE_ORIGIN__/rtk-base/" />
-  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.png" />
+  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
+  <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        var alt = root.getAttribute('data-alt-path');
+        var q = new URLSearchParams(location.search).get('lang');
+        var stored = null;
+        try { stored = localStorage.getItem('2rtk-lang'); } catch (e) { /* 隐私模式 */ }
 
-  <link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
+        var pref = (q === 'zh' || q === 'en') ? q : ((stored === 'zh' || stored === 'en') ? stored : null);
+        if (q === 'zh' || q === 'en') {
+          try { localStorage.setItem('2rtk-lang', q); } catch (e) {}
+        }
+
+        if (!pref) {
+          // 没有任何明确偏好：非中文浏览器看中文页时改送英文版
+          var browserZh = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0;
+          if (!browserZh && cur === 'zh' && alt) {
+            location.replace(alt + location.search + location.hash);
+          }
+          return;
+        }
+
+        // 有明确偏好：两个方向都跟随，避免「改回 ?lang=zh 没反应」
+        if (pref !== cur && alt) {
+          location.replace(alt + location.search + location.hash);
+        }
+      } catch (e) { /* 任何异常都保持当前语言，绝不白屏 */ }
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
   <style>
     /* 本页专用：章节分组横幅（主线 / 附篇） */
     .band { margin: 56px 0 8px; padding-top: 26px; border-top: 1px solid var(--border); }
@@ -42,7 +76,8 @@
       <a href="/caster/">Caster 搭建</a>
       <a href="/about/">关于我</a>
       <a href="/test-caster/">测试服务器</a>
-    </nav>
+      <button id="langSwitch" class="lang-switch" type="button">EN</button>
+</nav>
   </div>
 </header>
 
@@ -332,12 +367,12 @@
         </ol>
 
         <figure class="fig ui">
-          <img src="/images/base/install-01-deps.png" alt="终端截图：安装脚本正在安装系统依赖" loading="lazy" decoding="async" width="1400" height="1474" />
+          <img src="/images/base/install-01-deps.webp" alt="终端截图：安装脚本正在安装系统依赖" loading="lazy" decoding="async" width="1400" height="1474" />
           <figcaption>装依赖。性能弱的 ARM 盒子这一步要好几分钟，卡着不动是正常的。</figcaption>
         </figure>
 
         <figure class="fig ui">
-          <img src="/images/base/install-02-done.png" alt="终端截图：安装完成，末尾输出访问地址" loading="lazy" decoding="async" width="1400" height="1056" />
+          <img src="/images/base/install-02-done.webp" alt="终端截图：安装完成，末尾输出访问地址" loading="lazy" decoding="async" width="1400" height="1056" />
           <figcaption>安装完成。末尾会打印访问地址，也就是下一步要打开的那个页面。</figcaption>
         </figure>
 
@@ -362,7 +397,7 @@
         </dl>
 
         <figure class="fig ui">
-          <img src="/images/base/web-01-login.png" alt="登录页截图：用户名和密码输入框" loading="lazy" decoding="async" width="2800" height="2000" />
+          <img src="/images/base/web-01-login.webp" alt="登录页截图：用户名和密码输入框" loading="lazy" decoding="async" width="2800" height="2000" />
           <figcaption>登录页。默认 <code>admin</code> / <code>admin</code>，登录后第一件事就是改密码。</figcaption>
         </figure>
 
@@ -370,7 +405,7 @@
 
         <h3>① 模式选 <code>serial</code></h3>
         <figure class="fig wide">
-          <img src="/images/base/web-05-config-serial.png" alt="运行设置页截图：Mode 与 Serial 两块，模式此时还是 none" loading="lazy" decoding="async" width="1628" height="398" />
+          <img src="/images/base/web-05-config-serial.webp" alt="运行设置页截图：Mode 与 Serial 两块，模式此时还是 none" loading="lazy" decoding="async" width="1628" height="398" />
           <figcaption>页面最上方就是 Mode 和 Serial。此时模式还是 <code>none</code>，所以什么都没动。</figcaption>
         </figure>
         <p><code>serial</code> 的意思是：从串口读模块，通过 NTRIP 分发出去。这是基准站唯一要用的模式。</p>
@@ -378,14 +413,14 @@
         <h3>② 选串口</h3>
         <p>点「扫描串口」，程序会枚举系统里所有串口设备，识别到的直接填进下拉框：</p>
         <figure class="fig wide">
-          <img src="/images/base/web-06-scan-ports.png" alt="扫描串口截图：识别到的端口出现在下拉框里" loading="lazy" decoding="async" width="1628" height="398" />
+          <img src="/images/base/web-06-scan-ports.webp" alt="扫描串口截图：识别到的端口出现在下拉框里" loading="lazy" decoding="async" width="1628" height="398" />
           <figcaption>扫描之后，识别到的端口出现在下拉框里，选它就行。</figcaption>
         </figure>
         <p>知道端口也可以直接手填 <code>/dev/ttyUSB0</code> 或 <code>/dev/ttyACM0</code>，就是第二步里 <code>ls</code> 看到的那个。</p>
 
         <h3>③ 填波特率</h3>
         <figure class="fig wide">
-          <img src="/images/base/web-07-serial-filled.png" alt="运行设置页截图：串口与波特率已填好" loading="lazy" decoding="async" width="1628" height="398" />
+          <img src="/images/base/web-07-serial-filled.webp" alt="运行设置页截图：串口与波特率已填好" loading="lazy" decoding="async" width="1628" height="398" />
           <figcaption>本例填的是 <code>/dev/ttyUSB0</code> + 115200，也就是盒子上插着的那个口。</figcaption>
         </figure>
         <div class="table-wrap compact">
@@ -405,7 +440,7 @@
         <p>同一页往下滚，找到 <em>NTRIP Caster Upload</em> 这一块。要填的就是五项：</p>
 
         <figure class="fig wide">
-          <img src="/images/base/web-08-output-caster.png" alt="Settings 页面中的上游 NTRIP Caster 配置区域" loading="lazy" decoding="async" width="1628" height="467" />
+          <img src="/images/base/web-08-output-caster.webp" alt="Settings 页面中的上游 NTRIP Caster 配置区域" loading="lazy" decoding="async" width="1628" height="467" />
           <figcaption>上游 Caster 这一块。<strong>默认是关着的</strong>，填完记得把开关打开。</figcaption>
         </figure>
 
@@ -444,23 +479,23 @@
         </p>
 
         <figure class="fig ui">
-          <img src="/images/base/web-03-status-overview.png" alt="状态页截图：模式、卫星数、位置和 RTCM 输出" loading="lazy" decoding="async" width="2800" height="1640" />
+          <img src="/images/base/web-03-status-overview.webp" alt="状态页截图：模式、卫星数、位置和 RTCM 输出" loading="lazy" decoding="async" width="2800" height="1640" />
           <figcaption>正常出数据的状态页：模式 <code>serial</code>、卫星数几十颗、位置有了、RTCM 在播发。</figcaption>
         </figure>
 
         <div class="fig-grid">
           <figure class="fig ui">
-            <img src="/images/base/web-04-satellites.png" alt="状态页卫星卡片：已跟踪卫星数与各星座分布" loading="lazy" decoding="async" width="740" height="746" />
+            <img src="/images/base/web-04-satellites.webp" alt="状态页卫星卡片：已跟踪卫星数与各星座分布" loading="lazy" decoding="async" width="740" height="746" />
             <figcaption>卫星卡片：按星座列出已跟踪 / 可见数量。</figcaption>
           </figure>
           <figure class="fig ui">
-            <img src="/images/base/web-05-caster-cards.png" alt="状态页出口卡片：上游 Caster 与本地 Caster 的连接状态" loading="lazy" decoding="async" width="740" height="594" />
+            <img src="/images/base/web-05-caster-cards.webp" alt="状态页出口卡片：上游 Caster 与本地 Caster 的连接状态" loading="lazy" decoding="async" width="740" height="594" />
             <figcaption>出口卡片：每个出口一个状态灯。</figcaption>
           </figure>
         </div>
 
         <figure class="fig ui wide">
-          <img src="/images/base/web-06-log.png" alt="状态页系统日志：最近的连接、断开与报错" loading="lazy" decoding="async" width="2280" height="516" />
+          <img src="/images/base/web-06-log.webp" alt="状态页系统日志：最近的连接、断开与报错" loading="lazy" decoding="async" width="2280" height="516" />
           <figcaption>下方是系统日志。出问题先看这里，它按时间顺序记下了每次连接、断开和报错。</figcaption>
         </figure>
 
@@ -587,7 +622,7 @@
 
         <h3>楼顶的规范做法</h3>
         <figure class="fig">
-          <img src="/images/base/hw-02-antenna-mount.jpg" alt="实物图：GNSS 测量蘑菇头天线在室外立杆上的永久固定示范" loading="lazy" decoding="async" width="960" height="720" />
+          <img src="/images/base/hw-02-antenna-mount.webp" alt="实物图：GNSS 测量蘑菇头天线在室外立杆上的永久固定示范" loading="lazy" decoding="async" width="960" height="720" />
           <figcaption>
             这就是长期跑基站的装法：蘑菇头天线拧在立杆顶端，立杆固定到承重结构上，整体不晃。
             跟你手上那个带磁吸底座的螺旋天线不是一回事。
@@ -832,7 +867,7 @@ free -m                  <span class="cmt"># 512 MB 也能跑，1 GB 更稳</spa
 
         <h3>四种方式，挑一个</h3>
         <figure class="fig ui wide">
-          <img src="/images/base/cal-04-methods.png" alt="标定页面截图：四种标定方式的选项" loading="lazy" decoding="async" width="2200" height="836" />
+          <img src="/images/base/cal-04-methods.webp" alt="标定页面截图：四种标定方式的选项" loading="lazy" decoding="async" width="2200" height="836" />
           <figcaption>标定页（<code>/calibrate</code>）的四种方式。选完点开始，程序自己跑完整个流程。</figcaption>
         </figure>
         <p>
@@ -948,23 +983,23 @@ free -m                  <span class="cmt"># 512 MB 也能跑，1 GB 更稳</spa
         <p>换成 ② ③ ④，区别只是第 3 步换成对应选项、参数卡少填几项。全程不用干预。</p>
 
         <figure class="fig ui wide">
-          <img src="/images/base/cal-05-cors.png" alt="标定页面：CORS 方式的参数填写区域" loading="lazy" decoding="async" width="2200" height="902" />
+          <img src="/images/base/cal-05-cors.webp" alt="标定页面：CORS 方式的参数填写区域" loading="lazy" decoding="async" width="2200" height="902" />
           <figcaption>CORS 方式的参数卡：地址、端口、账号、密码、挂载点，都是服务商给的那几项。</figcaption>
         </figure>
 
         <figure class="fig-grid">
           <figure class="fig ui">
-            <img src="/images/base/cal-02-scan-done.png" alt="标定进行中截图：串口扫描完成" loading="lazy" decoding="async" width="2200" height="1224" />
+            <img src="/images/base/cal-02-scan-done.webp" alt="标定进行中截图：串口扫描完成" loading="lazy" decoding="async" width="2200" height="1224" />
             <figcaption>扫描串口完成。</figcaption>
           </figure>
           <figure class="fig ui">
-            <img src="/images/base/cal-03-detected.png" alt="标定进行中截图：识别到模块型号" loading="lazy" decoding="async" width="2200" height="1324" />
+            <img src="/images/base/cal-03-detected.webp" alt="标定进行中截图：识别到模块型号" loading="lazy" decoding="async" width="2200" height="1324" />
             <figcaption>识别到模块，开始切模式。</figcaption>
           </figure>
         </figure>
 
         <figure class="fig ui">
-          <img src="/images/base/cal-08-run.png" alt="标定进行中截图：流程推进、取平均" loading="lazy" decoding="async" width="2200" height="1192" />
+          <img src="/images/base/cal-08-run.webp" alt="标定进行中截图：流程推进、取平均" loading="lazy" decoding="async" width="2200" height="1192" />
           <figcaption>走完一整套命令，正在取平均。这期间不要动天线、不要断电。</figcaption>
         </figure>
 
@@ -989,17 +1024,17 @@ free -m                  <span class="cmt"># 512 MB 也能跑，1 GB 更稳</spa
         </ul>
 
         <figure class="fig ui wide">
-          <img src="/images/base/web-16-relay-mode.png" alt="Settings 页面：Mode 选择 relay" loading="lazy" decoding="async" width="1400" height="875" />
+          <img src="/images/base/web-16-relay-mode.webp" alt="Settings 页面：Mode 选择 relay" loading="lazy" decoding="async" width="1400" height="875" />
           <figcaption>Mode 处切到 <code>relay</code>，下方会出现上游 Caster 的填写区域。</figcaption>
         </figure>
 
         <figure class="fig ui wide">
-          <img src="/images/base/web-17-relay-mounts-loaded.png" alt="中继配置：读取到上游 Caster 的挂载点列表" loading="lazy" decoding="async" width="1400" height="875" />
+          <img src="/images/base/web-17-relay-mounts-loaded.webp" alt="中继配置：读取到上游 Caster 的挂载点列表" loading="lazy" decoding="async" width="1400" height="875" />
           <figcaption>填上游地址和账号后，可以列出上面的挂载点，直接挑一个。</figcaption>
         </figure>
 
         <figure class="fig ui wide">
-          <img src="/images/base/web-19-relay-live.png" alt="状态页：中继模式正在转发数据" loading="lazy" decoding="async" width="1400" height="435" />
+          <img src="/images/base/web-19-relay-live.webp" alt="状态页：中继模式正在转发数据" loading="lazy" decoding="async" width="1400" height="435" />
           <figcaption>跑起来之后，状态页能看到上游连接和已转发的字节数。</figcaption>
         </figure>
       </section>
@@ -1012,14 +1047,14 @@ free -m                  <span class="cmt"># 512 MB 也能跑，1 GB 更稳</spa
         </p>
 
         <figure class="fig ui wide">
-          <img src="/images/base/web-21-local-caster-on.png" alt="Settings 页面：本地 Caster 开关已打开" loading="lazy" decoding="async" width="1400" height="875" />
+          <img src="/images/base/web-21-local-caster-on.webp" alt="Settings 页面：本地 Caster 开关已打开" loading="lazy" decoding="async" width="1400" height="875" />
           <figcaption>在 Settings 里把本地 Caster 打开，保存重启。</figcaption>
         </figure>
 
         <p>流动站连 <code>http://盒子的IP:2102/2RTK</code> 就行，不需要额外的账号。</p>
 
         <figure class="fig ui wide">
-          <img src="/images/base/web-22-lc-live.png" alt="状态页：本地 Caster 已连接并有数据" loading="lazy" decoding="async" width="1400" height="435" />
+          <img src="/images/base/web-22-lc-live.webp" alt="状态页：本地 Caster 已连接并有数据" loading="lazy" decoding="async" width="1400" height="435" />
           <figcaption>状态页会显示本地 Caster 在跑、有几个客户端连着。</figcaption>
         </figure>
       </section>
@@ -1032,12 +1067,12 @@ free -m                  <span class="cmt"># 512 MB 也能跑，1 GB 更稳</spa
         </p>
 
         <figure class="fig ui wide">
-          <img src="/images/base/web-10-output-radio.png" alt="Settings 页面：数传电台出口配置" loading="lazy" decoding="async" width="1628" height="745" />
+          <img src="/images/base/web-10-output-radio.webp" alt="Settings 页面：数传电台出口配置" loading="lazy" decoding="async" width="1628" height="745" />
           <figcaption>电台出口在同一个 Settings 页面的下半部分，独立于 Caster 那一块。</figcaption>
         </figure>
 
         <figure class="fig ui wide">
-          <img src="/images/base/web-23-radio-config.png" alt="Settings 页面：电台串口与波特率设置" loading="lazy" decoding="async" width="1400" height="875" />
+          <img src="/images/base/web-23-radio-config.webp" alt="Settings 页面：电台串口与波特率设置" loading="lazy" decoding="async" width="1400" height="875" />
           <figcaption>串口和波特率按电台的说明书填，跟模块那一侧互不影响。</figcaption>
         </figure>
       </section>
@@ -1102,6 +1137,7 @@ free -m                  <span class="cmt"># 512 MB 也能跑，1 GB 更稳</spa
   </div>
 </footer>
 
+<script src="/assets/i18n.js?v=__BUILD_ID__" defer></script>
 <script src="/assets/site.js?v=__BUILD_ID__" defer></script>
 </body>
 </html>

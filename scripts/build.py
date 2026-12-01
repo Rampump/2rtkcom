@@ -18,6 +18,7 @@
 """
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -119,6 +120,35 @@ def write_config_js(dist_dir):
             f.write(content)
 
 
+def sync_language_versions(dist_dir):
+    """没有英文版的页面：清空 data-alt-path，但保留语言按钮。
+
+    保留按钮是刻意的：按钮在缺少对侧页面时会回首页（首页支持双语），
+    否则英文读者点进未翻译页面后会彻底找不到切回英文的入口。
+    清空 data-alt-path 则能阻止渲染前的自动跳转打到 404。
+    """
+    if not os.path.isdir(SITE_DIR):
+        return 0
+    downgraded = 0
+    for slug in os.listdir(SITE_DIR):
+        slug_dir = os.path.join(SITE_DIR, slug)
+        if not os.path.isdir(slug_dir) or slug == 'assets':
+            continue
+        en_page = os.path.join(slug_dir, 'en', 'index.html')
+        zh_dist = os.path.join(dist_dir, slug, 'index.html')
+        if os.path.exists(en_page) or not os.path.exists(zh_dist):
+            continue
+        with open(zh_dist, 'r', encoding='utf-8') as f:
+            text = f.read()
+        patched = text.replace(f'data-alt-path="/{slug}/en/"', 'data-alt-path=""')
+        if patched != text:
+            with open(zh_dist, 'w', encoding='utf-8') as f:
+                f.write(patched)
+            downgraded += 1
+            print(f"[warn] {slug} 缺少英文版：按钮降级为「回首页」，且不参与 ?lang=en 跳转")
+    return downgraded
+
+
 def write_seo_files(dist_dir):
     """生成 robots.txt 与 sitemap.xml。
 
@@ -138,6 +168,9 @@ def write_seo_files(dist_dir):
     today = datetime.now().strftime('%Y-%m-%d')
     urls = [('/', '1.0', 'daily')]
     urls += [('/%s/' % slug, prio, freq) for slug, prio, freq in PAGES]
+    # 英文版单独收录；缺失的页面不写进 sitemap，避免出现 404 条目
+    urls += [('/%s/en/' % slug, prio, freq) for slug, prio, freq in PAGES
+             if os.path.exists(os.path.join(SITE_DIR, slug, 'en', 'index.html'))]
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -244,13 +277,36 @@ def build():
     # 图片资源
     src_images = os.path.join(ROOT, 'images')
     if os.path.isdir(src_images):
-        shutil.copytree(src_images, os.path.join(DIST_DIR, 'images'), dirs_exist_ok=True)
+        dst_images = os.path.join(DIST_DIR, 'images')
+        shutil.copytree(src_images, dst_images, dirs_exist_ok=True)
+        # 与 data/ 同样处理：源里已删除的图不能继续留在产物里被打包上传
+        pruned = 0
+        for dirpath, _dirs, names in os.walk(dst_images):
+            rel_dir = os.path.relpath(dirpath, dst_images)
+            for name in names:
+                if not os.path.exists(os.path.join(src_images, rel_dir, name)):
+                    os.remove(os.path.join(dirpath, name))
+                    pruned += 1
+        if pruned:
+            print(f"[ok] 已清理 dist/images 残留 {pruned} 个文件")
     # 数据文件
     dst_data = os.path.join(DIST_DIR, 'data')
     os.makedirs(dst_data, exist_ok=True)
     for name in os.listdir(DATA_DIR):
-        if name.endswith('.json'):
-            shutil.copy2(os.path.join(DATA_DIR, name), os.path.join(dst_data, name))
+        if not name.endswith('.json'):
+            continue
+        # 源文件保留缩进便于 review，产物写成紧凑 JSON：语义不变，体积通常省 30%~45%
+        src_json = os.path.join(DATA_DIR, name)
+        dst_json = os.path.join(dst_data, name)
+        try:
+            with open(src_json, 'r', encoding='utf-8') as f:
+                payload = json.load(f)
+            with open(dst_json, 'w', encoding='utf-8') as f:
+                json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
+        except (ValueError, UnicodeDecodeError) as exc:
+            # 非法 JSON 不阻断构建，退回原样复制，交由采集侧排查
+            print(f"[warn] {name} 解析失败（{exc}），按原文件复制")
+            shutil.copy2(src_json, dst_json)
 
     # 清理 dist/data 中源目录已不存在的残留（数据源停用后旧 json 不应继续发布）
     stale = [
@@ -273,6 +329,7 @@ def build():
 
     write_config_js(DIST_DIR)
     render_pages(DIST_DIR, build_id, origin)
+    sync_language_versions(DIST_DIR)
     write_seo_files(DIST_DIR)
     print(f"[ok] 构建完成 -> {DIST_DIR}")
 

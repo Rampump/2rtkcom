@@ -1,0 +1,1405 @@
+{
+  "slug": "caster",
+  "blocks": {
+    "000_43deee7f": {
+      "zh": "NTRIP Caster 搭建与使用",
+      "en": "Building and running an NTRIP Caster"
+    },
+    "001_db359218": {
+      "zh": "Caster 是整条链路的「中转站」：基站把 RTCM 推上来，流动站按挂载点把流拉下去，中间由它做鉴权、转发和源表公告。 这一页用我开源的 <strong>2RTK NTRIP Caster</strong>（Python，Web 管理，Apache-2.0）在 VPS 上从零搭起来， 建好账号和挂载点，最后用基站推流、流动站拉流验证一遍。",
+      "en": "The Caster is the relay in the middle of the chain: base stations push RTCM up to it, rovers pull streams down by mountpoint, and it handles authentication, forwarding and the sourcetable in between. This page builds my open-source <strong>2RTK NTRIP Caster</strong> (Python, web admin, Apache-2.0) from scratch on a VPS, creates accounts and mountpoints, and finally verifies the whole thing by pushing from a base station and pulling from a rover."
+    },
+    "002_ba194846": {
+      "zh": "Caster 到底在干什么",
+      "en": "What a Caster actually does"
+    },
+    "003_a22f17d3": {
+      "zh": "NTRIP 协议里有三个角色，很容易记混：",
+      "en": "The NTRIP protocol has three roles, and they are easy to mix up:"
+    },
+    "004_6c519895": {
+      "zh": "一个 Caster 具体做四件事：",
+      "en": "A Caster does four specific things:"
+    },
+    "005_4f0676c1": {
+      "zh": "<strong>接收与鉴权</strong>：验证推流方的凭据，把某一路 RTCM 流绑定到一个<strong>挂载点</strong>（mountpoint）。",
+      "en": "<strong>Receive and authenticate</strong>: verify the pusher’s credentials and bind one RTCM stream to one <strong>mountpoint</strong>."
+    },
+    "006_cfc164bc": {
+      "zh": "<strong>分发</strong>：一路流同时发给几十上百个客户端，基站上行带宽只花一份。",
+      "en": "<strong>Distribute</strong>: feed one stream to dozens or hundreds of clients at once, so the base station’s uplink is only spent once."
+    },
+    "007_69c7df5e": {
+      "zh": "<strong>公告</strong>：维护<strong>源表</strong>（sourcetable / STR），告诉客户端「我这里有哪些流、在哪、什么格式、什么电文」。",
+      "en": "<strong>Announce</strong>: maintain the <strong>sourcetable</strong> (STR), telling clients which streams exist, where they are, what format and which messages they carry."
+    },
+    "008_d13d9227": {
+      "zh": "<strong>解析</strong>：读出流里的 1005 / 1006 电文，反查经纬度、国家、城市，把源表里的位置信息改对——这是 2RTK NTRIP Caster 相比纯转发型 Caster 多做的一步。",
+      "en": "<strong>Parse</strong>: read the 1005 / 1006 messages inside the stream, derive latitude, longitude, country and city, and correct the position in the sourcetable — the extra step 2RTK NTRIP Caster takes compared with a plain forwarding Caster."
+    },
+    "009_c38de892": {
+      "zh": "负载其实很轻。实测 2000 个并发拉流时 CPU 不到 20%，瓶颈永远在带宽和线路质量上，不在计算。",
+      "en": "The load is genuinely light. In testing, 2000 concurrent pullers used under 20% CPU; the bottleneck is always bandwidth and line quality, never computation."
+    },
+    "010_75cb20d5": {
+      "zh": "什么情况下值得自己搭",
+      "en": "When it is worth running your own"
+    },
+    "011_625b392c": {
+      "zh": "场景",
+      "en": "Situation"
+    },
+    "012_c5134eb1": {
+      "zh": "建议",
+      "en": "Recommendation"
+    },
+    "013_c3cccdcb": {
+      "zh": "只有一台基站，自己用",
+      "en": "One base station, just for yourself"
+    },
+    "014_cb81f461": {
+      "zh": "直接推公共 Caster（比如 <a href=\"/test-caster/\">本站测试服务器</a>）就够了",
+      "en": "Pushing to a public Caster (such as the <a href=\"/test-caster/\">test server on this site</a>) is enough"
+    },
+    "015_ffe338f1": {
+      "zh": "几台基站，要给团队分账号",
+      "en": "A few base stations, accounts for a team"
+    },
+    "016_615475a3": {
+      "zh": "自己搭，按挂载点 + 账号做隔离",
+      "en": "Run your own, isolating by mountpoint and account"
+    },
+    "017_f7e2feb3": {
+      "zh": "数据不能公开（厂区、矿区、项目）",
+      "en": "Data cannot be public (a plant, a mine, a project)"
+    },
+    "018_e33fc16b": {
+      "zh": "必须自己搭，公共 Caster 的源表都是公开的",
+      "en": "You must run your own — public Casters publish their sourcetables"
+    },
+    "019_4d34c936": {
+      "zh": "要给客户提供差分服务",
+      "en": "Providing correction services to customers"
+    },
+    "020_36336296": {
+      "zh": "自己搭，能看在线数、流量、连接日志",
+      "en": "Run your own, so you can see online counts, traffic and connection logs"
+    },
+    "021_d946bc07": {
+      "zh": "基站放在内网，只放出流",
+      "en": "Base stations on an internal network, only the stream goes out"
+    },
+    "022_5a42fec3": {
+      "zh": "自己搭在公网 VPS，内网基站主动往上推",
+      "en": "Run the Caster on a public VPS and have the internal base push outward"
+    },
+    "023_8efaff83": {
+      "zh": "为什么用这个 Caster",
+      "en": "Why this Caster"
+    },
+    "024_608cef5b": {
+      "zh": "全程网页管理",
+      "en": "Managed entirely in the browser"
+    },
+    "025_c5686873": {
+      "zh": "加用户、加挂载点、看在线连接、看日志都在浏览器里点，不用改配置文件再重启。",
+      "en": "Adding users, adding mountpoints, watching live connections and reading logs are all clicks in the browser — no editing config files and restarting."
+    },
+    "026_4b76d9a7": {
+      "zh": "自动生成 STR",
+      "en": "Generates STR automatically"
+    },
+    "027_eadc24e3": {
+      "zh": "建好挂载点直接推流，服务端解析 RTCM 后自己补齐源表字段，不用手写 sourcetable。",
+      "en": "Create a mountpoint and push to it; the server parses RTCM and fills in the sourcetable fields itself, so you never hand-write a sourcetable."
+    },
+    "028_9f756d3f": {
+      "zh": "SQLite 单文件",
+      "en": "Single-file SQLite"
+    },
+    "029_ff62a846": {
+      "zh": "账号和挂载点都存在一个 <code>2rtk.db</code> 里，备份就是拷一个文件，换机器两分钟复活。",
+      "en": "Accounts and mountpoints live in one <code>2rtk.db</code>. Backup is copying one file, and moving machines takes two minutes."
+    },
+    "030_24747f8a": {
+      "zh": "2000+ 并发",
+      "en": "2000+ concurrent"
+    },
+    "031_8c0491fe": {
+      "zh": "线程池 + 环形缓冲 + 独立发送线程，实测 2000 连接不掉线，CPU 17% 左右。",
+      "en": "Thread pool plus ring buffers plus a dedicated sender thread: 2000 connections held in testing at around 17% CPU."
+    },
+    "032_ce961d93": {
+      "zh": "三种装法",
+      "en": "Three ways to install"
+    },
+    "033_6274a453": {
+      "zh": "一键脚本（含 systemd + Nginx）、Docker 一条命令、源码 venv 直接跑，按环境挑。",
+      "en": "A one-line script (systemd + Nginx included), a single Docker command, or the source in a venv — pick by environment."
+    },
+    "034_4f3442db": {
+      "zh": "无损升级",
+      "en": "Lossless upgrades"
+    },
+    "035_80420161": {
+      "zh": "<code>update.sh</code> 自动备份、停旧进程、健康检查、失败回滚，数据和账号都不动。",
+      "en": "<code>update.sh</code> backs up, stops the old process, health-checks and rolls back on failure, leaving data and accounts untouched."
+    },
+    "036_00cd8a6e": {
+      "zh": "一句话：<strong>2RTK NTRIP Caster 让你用最快、最简单的方式，部署一套完全属于你自己的 RTK 站点链路</strong>—— 自己的 RTK 基站、自己的 RTK CORS、自己的 NTRIP Caster，数据和账号都在你手里。 下面这一页只讲这一件事的完整流程。",
+      "en": "In one sentence: <strong>2RTK NTRIP Caster lets you deploy a complete RTK site chain of your own, in the fastest and simplest way</strong> — your own RTK base station, your own RTK CORS, your own NTRIP Caster, with the data and the accounts in your hands. This page covers the whole flow for exactly that."
+    },
+    "037_d7f63411": {
+      "zh": "不管你是在找「自建 RTK 基站」「自建 CORS / RTK CORS」「自建 RTK 网络」「自建 NTRIP Caster」， 还是想给自己的 RTK 设备搭一个私有的差分服务端，流程都是同一条，照着做一遍就够。",
+      "en": "Whether you are looking for “build your own RTK base station”, “build your own CORS / RTK CORS”, “build your own RTK network” or “build your own NTRIP Caster”, or you want a private correction service for your own RTK equipment, the process is the same one — work through it once and you are set."
+    },
+    "038_681878cf": {
+      "zh": "先准备一台服务器",
+      "en": "First, prepare a server"
+    },
+    "039_bcb1c5ee": {
+      "zh": "最低配置要求不高，但<strong>系统版本有一条硬红线</strong>。<strong>推荐直接使用云服务器</strong>—— 公网 IP、带宽和安全组都是现成的，不用自己折腾内网穿透：",
+      "en": "The minimum specification is modest, but <strong>there is a hard floor on the OS version</strong>. <strong>A cloud server is recommended</strong> — public IP, bandwidth and security groups come ready-made, with no internal-network tunnelling to fight:"
+    },
+    "040_22336e6b": {
+      "zh": "项目",
+      "en": "Item"
+    },
+    "041_a0c3ad05": {
+      "zh": "要求",
+      "en": "Requirement"
+    },
+    "042_26670dda": {
+      "zh": "说明",
+      "en": "Notes"
+    },
+    "043_1a1f6dff": {
+      "zh": "系统",
+      "en": "OS"
+    },
+    "044_0f8d06c1": {
+      "zh": "CentOS 8+ / RHEL 8+ 也能跑，但没有一键脚本；关键是 Python 3.9+",
+      "en": "CentOS 8+ / RHEL 8+ also works, but there is no install script; the real constraint is Python 3.9+"
+    },
+    "045_379ab19e": {
+      "zh": "2 核（x86_64 优先）",
+      "en": "2 cores (x86_64 preferred)"
+    },
+    "046_1759b7d3": {
+      "zh": "ARM 也能跑，性能按比例折算",
+      "en": "ARM works too, scale performance accordingly"
+    },
+    "047_d014ab77": {
+      "zh": "内存",
+      "en": "Memory"
+    },
+    "048_156839d9": {
+      "zh": "100 并发以下 1 GB 也够",
+      "en": "1 GB is enough up to about 100 concurrent connections"
+    },
+    "049_90312df4": {
+      "zh": "硬盘",
+      "en": "Disk"
+    },
+    "050_87197150": {
+      "zh": "主要是日志",
+      "en": "Mostly logs"
+    },
+    "051_6cbb7335": {
+      "zh": "端口",
+      "en": "Ports"
+    },
+    "052_f854a31d": {
+      "zh": "云厂商的安全组里要单独放行",
+      "en": "Must be opened separately in the cloud provider’s security group"
+    },
+    "053_91dbae22": {
+      "zh": "<b>Ubuntu 20.04 和 Debian 10 装不上。</b>它们自带 Python 3.8，而依赖里的 <code>pyrtcm==1.1.8</code> 要求 Python 3.9+。 一键脚本会直接检测并退出，不用浪费时间试。",
+      "en": "<b>Ubuntu 20.04 and Debian 10 will not work.</b> They ship Python 3.8, while the dependency <code>pyrtcm==1.1.8</code> requires Python 3.9+. The install script detects this and exits immediately, so do not waste time trying."
+    },
+    "054_23a2dec6": {
+      "zh": "按并发量估配置，别一上来就买大机器：",
+      "en": "Size by concurrency, not by buying the biggest machine up front:"
+    },
+    "055_fa059fba": {
+      "zh": "并发连接",
+      "en": "Concurrent connections"
+    },
+    "056_d014ab77": {
+      "zh": "内存",
+      "en": "Memory"
+    },
+    "057_90312df4": {
+      "zh": "硬盘",
+      "en": "Disk"
+    },
+    "058_ae436c28": {
+      "zh": "带宽",
+      "en": "Bandwidth"
+    },
+    "059_31f1db9b": {
+      "zh": "100 以内",
+      "en": "Under 100"
+    },
+    "060_15596e64": {
+      "zh": "1 核",
+      "en": "1 core"
+    },
+    "061_2be9f005": {
+      "zh": "2 核",
+      "en": "2 cores"
+    },
+    "062_ef6e0992": {
+      "zh": "4 核",
+      "en": "4 cores"
+    },
+    "063_7e323346": {
+      "zh": "8 核",
+      "en": "8 cores"
+    },
+    "064_56bd2a48": {
+      "zh": "2000 以上",
+      "en": "Over 2000"
+    },
+    "065_acd3a349": {
+      "zh": "16 核以上",
+      "en": "16+ cores"
+    },
+    "066_6b7b1d24": {
+      "zh": "16 GB 以上",
+      "en": "16 GB+"
+    },
+    "067_08c8934b": {
+      "zh": "100 GB 以上",
+      "en": "100 GB+"
+    },
+    "068_6425788e": {
+      "zh": "500 Mbps 以上",
+      "en": "500 Mbps+"
+    },
+    "069_65e30732": {
+      "zh": "<b>和 2RTK Server 装同一台机器要注意：</b>两者 Web 端口默认都是 <code>5757</code>。 如果要在一台机器上同时跑基站服务和 Caster，先改掉其中一个的 <code>[web] port</code>，否则第二个起不来。",
+      "en": "<b>Watch out when installing on the same machine as 2RTK Server:</b> both default their web port to <code>5757</code>. If you want the base station service and the Caster on one host, change one of the <code>[web] port</code> values first, or the second will not start."
+    },
+    "070_3edc3fa9": {
+      "zh": "三种装法，挑一种",
+      "en": "Three install methods, pick one"
+    },
+    "071_d454ef66": {
+      "zh": "<b>安装前先做这一步：回到云厂商后台，把 <code>2101</code> 和 <code>5757</code> 两个端口放行。</b>",
+      "en": "<b>Do this before installing: go back to the cloud provider console and open ports <code>2101</code> and <code>5757</code>.</b>"
+    },
+    "072_ea07aaa9": {
+      "zh": "在控制台找到这台服务器的<strong>安全组</strong>（也叫防火墙、防火墙规则），添加入方向规则：",
+      "en": "Find this server’s <strong>security group</strong> (also called firewall or firewall rules) in the console and add inbound rules:"
+    },
+    "073_d0661e7b": {
+      "zh": "<code>2101/tcp</code> — NTRIP 服务端口。基站往这里推流、流动站从这里拉流，不放行整条链路都连不上。",
+      "en": "<code>2101/tcp</code> — the NTRIP service port. Base stations push here and rovers pull from here; without it nothing connects."
+    },
+    "074_214f6dfa": {
+      "zh": "<code>5757/tcp</code> — Web 管理端口。不放行浏览器打不开后台。",
+      "en": "<code>5757/tcp</code> — the web admin port. Without it the browser cannot open the console."
+    },
+    "075_a5633665": {
+      "zh": "<code>80/443</code> — 可选。要用域名访问后台时再加。",
+      "en": "<code>80/443</code> — optional, add when you want to reach the console by domain."
+    },
+    "076_f0c80f0b": {
+      "zh": "系统自带的 UFW/firewalld 脚本会帮你放行，但<b>云厂商的安全组在脚本管不到的地方，必须你在控制台手动开</b>。 这一步漏掉，后面装得再顺也会一直连不上。",
+      "en": "The install script opens ports in UFW/firewalld for you, but <b>the cloud security group sits outside what the script can touch, so you must open it manually in the console</b>. Miss this and everything else will install perfectly and still never connect."
+    },
+    "077_16f763cd": {
+      "zh": "方式 A：一键脚本（推荐）",
+      "en": "Method A: the install script (recommended)"
+    },
+    "078_7ca846bb": {
+      "zh": "Debian 11+ / Ubuntu 22.04+ 上跑，脚本会自动装依赖、建目录、配 systemd、开防火墙、加 Nginx 反代。",
+      "en": "Run it on Debian 11+ / Ubuntu 22.04+. It installs dependencies, creates directories, configures systemd, opens the firewall and adds an Nginx reverse proxy."
+    },
+    "079_9961db1c": {
+      "zh": "脚本干的事：装 <code>python3-venv</code> / <code>nginx</code> / <code>git</code> → 源码放到 <code>/opt/2rtk</code> → 配置放 <code>/etc/2rtk/config.ini</code> → 日志放 <code>/var/log/2rtk</code> → 注册 systemd 服务 <code>2rtk</code> 并设开机自启 → UFW/firewalld 放行 2101/5757 → 写一份 Nginx 配置把 80 端口反代到 5757。",
+      "en": "What the script does: install <code>python3-venv</code> / <code>nginx</code> / <code>git</code> → source to <code>/opt/2rtk</code> → config to <code>/etc/2rtk/config.ini</code> → logs to <code>/var/log/2rtk</code> → register the systemd service <code>2rtk</code> with start on boot → open 2101/5757 in UFW/firewalld → write an Nginx config proxying port 80 to 5757."
+    },
+    "080_48e73aad": {
+      "zh": "<b>权限说明：</b>普通用户用 <code>sudo bash install.sh</code>；如果本来就是 root 登录（提示符是 <code>#</code>），直接 <code>bash install.sh</code>，不用加 sudo。",
+      "en": "<b>On permissions:</b> as a normal user run <code>sudo bash install.sh</code>; if you are already logged in as root (prompt is <code>#</code>), run <code>bash install.sh</code> without sudo."
+    },
+    "081_95ac6a7b": {
+      "zh": "方式 B：Docker",
+      "en": "Method B: Docker"
+    },
+    "082_845c369e": {
+      "zh": "不想动系统环境，一条命令起来。国内用腾讯云镜像（不用登录）：",
+      "en": "If you would rather not touch the system environment, one command brings it up. In mainland China use the Tencent Cloud mirror (no login needed):"
+    },
+    "083_a5173a2f": {
+      "zh": "正式用建议把三个目录挂出来，数据库和配置就落在宿主机上，删容器不丢数据：",
+      "en": "For real use, mount the three directories so the database and config live on the host and survive container deletion:"
+    },
+    "084_9207a19e": {
+      "zh": "仓库里还有 <code>docker-compose.yml</code>（开发）和 <code>docker-compose.prod.yml</code>（生产）可以直接用。",
+      "en": "The repository also ships <code>docker-compose.yml</code> (development) and <code>docker-compose.prod.yml</code> (production) you can use directly."
+    },
+    "085_90c7cb36": {
+      "zh": "方式 C：源码直接跑（不装服务）",
+      "en": "Method C: run from source (no service)"
+    },
+    "086_78d1b30c": {
+      "zh": "只是想在本机或测试机上试一下，用这种方式最快。需要 Python 3.9+：",
+      "en": "Fastest if you just want to try it on your laptop or a test box. Requires Python 3.9+:"
+    },
+    "087_fb60cf0c": {
+      "zh": "Web 面板在 <code>http://服务器IP:5757</code>；首次启动会自动生成 <code>data/.secret_key</code>，不用手动填。 登录、改密码的事在下面第 1 步和第 3 步。",
+      "en": "The web panel is at <code>http://server-ip:5757</code>. On first start it generates <code>data/.secret_key</code> automatically, so nothing to fill in. Login and password changes are steps 1 and 3 below."
+    },
+    "088_9c54a9c7": {
+      "zh": "装完先验三下",
+      "en": "Verify three things after installing"
+    },
+    "089_a0e873ca": {
+      "zh": "<code>/health</code> 不需要登录、也不查数据库，Docker 健康检查和监控探活都用它，接 Uptime Kuma 之类的直接填这个地址。",
+      "en": "<code>/health</code> needs no login and does not query the database, so it is what Docker health checks and uptime monitors use. Point Uptime Kuma or similar straight at it."
+    },
+    "090_8f9737cc": {
+      "zh": "<b>本文截图都取自英文界面。</b>控制台内置中英双语，右上角 <b>中文 / EN</b> 一键切换，选项记在浏览器本地（<code>localStorage</code>），换页不掉。 下面所有截图都是 <b>EN</b> 模式，方便你对着全局用户的界面比对；切回「中文」功能完全一样，只是文案不同。 记住对应关系就够用：Overview = 总览，Mount Points = 挂载点，Users = 用户，Live Data = 实时数据，Settings = 设置。",
+      "en": "<b>The screenshots in this article are all taken from the English UI.</b> The console is bilingual — <b>中文 / EN</b> in the top right switches the UI language, and the choice is stored in the browser (<code>localStorage</code>) so it survives page changes. Everything below is in <b>EN</b> mode so you can compare against the global-facing UI; switching to the other language behaves identically, only the wording differs. The main nav items are Overview, Mount Points, Users, Live Data and Settings."
+    },
+    "091_c23bfb1b": {
+      "zh": "第 1 步：登录",
+      "en": "Step 1: log in"
+    },
+    "092_66417e98": {
+      "zh": "装完打开 <code>http://服务器IP:5757</code>，落在管理员登录页。默认账号 <code>admin</code> / <code>admin123</code>， 登录框底下那行灰字就是告诉你这件事的——所以第一件事永远是改密码，见第 3 步。 账号或密码不对，标题下方会顶出一条红条「用户名或密码错误」；密码框只显示圆点，不会回显。",
+      "en": "After installing, open <code>http://server-ip:5757</code> and you land on the admin login. The default account is <code>admin</code> / <code>admin123</code>, and the grey line under the form tells you exactly that — which is why changing the password is always the first thing to do, see step 3. With a wrong account or password a red bar appears under the title saying the username or password is incorrect; the password field only shows dots and never echoes."
+    },
+    "093_d0106236": {
+      "zh": "登录页。右上角 <b>中文 / EN</b> 可切换界面语言，左下角是打赏入口",
+      "en": "The login page. <b>中文 / EN</b> in the top right switches the UI language; the donate link sits bottom left"
+    },
+    "094_e7e86a51": {
+      "zh": "<b>连错会被锁。</b>同一 IP + 用户名连续失败 5 次锁 300 秒（<code>[security]</code> 段可调）。 被锁时别反复点登录，等 5 分钟，或者直接上服务器本地改。 忘记管理员密码只能改库或重置配置，所以第 3 步别跳过。",
+      "en": "<b>Repeated failures lock you out.</b> Five consecutive failures for the same IP + username locks it for 300 seconds (adjustable in <code>[security]</code>). When locked, do not keep clicking login — wait five minutes, or fix it locally on the server. A forgotten admin password means editing the database or resetting the config, so do not skip step 3."
+    },
+    "095_6b16e4d1": {
+      "zh": "第 2 步：看懂总览",
+      "en": "Step 2: reading the overview"
+    },
+    "096_b4ae31ec": {
+      "zh": "登录后直接进总览，这一页是你以后最常看的地方——挂没挂、有没有人在拉、流还活着没，都在这里。",
+      "en": "Logging in takes you straight to the overview — the page you will look at most. Is it up, is anyone pulling, is the stream alive: all here."
+    },
+    "097_3172233a": {
+      "zh": "总览页。右上角「更新于 HH:MM:SS」说明数据是轮询刷新的，页面不用手动刷新",
+      "en": "The overview page. “Updated at HH:MM:SS” in the corner shows the data is polled, so you do not need to refresh"
+    },
+    "098_c7c8d9e1": {
+      "zh": "四个指标卡和左边那列运行状态，各是什么含义：",
+      "en": "What the four metric cards and the status column on the left mean:"
+    },
+    "099_1dfc810a": {
+      "zh": "指标",
+      "en": "Metric"
+    },
+    "100_104d11e4": {
+      "zh": "含义",
+      "en": "Meaning"
+    },
+    "101_deff230b": {
+      "zh": "怎么用它判断",
+      "en": "How to use it"
+    },
+    "102_66836c8f": {
+      "zh": "运行时长",
+      "en": "Uptime"
+    },
+    "103_5084a242": {
+      "zh": "进程启动到现在",
+      "en": "Since the process started"
+    },
+    "104_fefa02a8": {
+      "zh": "数字比你以为的小 → 服务重启过，去查日志",
+      "en": "Smaller than you expect → the service restarted; go read the log"
+    },
+    "105_68cfc79e": {
+      "zh": "在线挂载点",
+      "en": "Online mountpoints"
+    },
+    "106_b4d5ec63": {
+      "zh": "此刻有源在推的挂载点数",
+      "en": "Mountpoints with a source pushing right now"
+    },
+    "107_2173e813": {
+      "zh": "建了 3 个只显示 1，说明有 2 路基站掉线了",
+      "en": "You created 3 but only 1 shows → 2 base stations are down"
+    },
+    "108_2ebdad09": {
+      "zh": "在线用户",
+      "en": "Online users"
+    },
+    "109_462b28a1": {
+      "zh": "正在拉流的客户端连接数",
+      "en": "Clients currently pulling"
+    },
+    "110_34b24d9b": {
+      "zh": "流动站说连不上时先看这里是不是 0",
+      "en": "When a rover says it cannot connect, check whether this is 0 first"
+    },
+    "111_7734bf24": {
+      "zh": "数据传输",
+      "en": "Data transferred"
+    },
+    "112_09e5dc17": {
+      "zh": "启动以来累计下发的字节数",
+      "en": "Bytes sent since start"
+    },
+    "113_3ec4b04f": {
+      "zh": "不涨 = 没人在拉，或拉的都断了",
+      "en": "Not growing = nobody pulling, or everyone dropped"
+    },
+    "114_f142143d": {
+      "zh": "CPU / 内存",
+      "en": "CPU / memory"
+    },
+    "115_13f8a2a5": {
+      "zh": "本进程占用",
+      "en": "Used by this process"
+    },
+    "116_78d3c243": {
+      "zh": "2000 并发下也只有一两核、几百 MB，不是瓶颈",
+      "en": "Even at 2000 concurrent it is one or two cores and a few hundred MB — never the bottleneck"
+    },
+    "117_159f9ce7": {
+      "zh": "网络 ↑ ↓",
+      "en": "Network ↑ ↓"
+    },
+    "118_e9432134": {
+      "zh": "实时上行 / 下行速率",
+      "en": "Live upstream / downstream rate"
+    },
+    "119_8bc1c0a5": {
+      "zh": "↑ 是基站推上来的，↓ 是发给流动站的",
+      "en": "↑ is what bases push up, ↓ is what rovers receive"
+    },
+    "120_b3a53479": {
+      "zh": "活动连接",
+      "en": "Active connections"
+    },
+    "121_e512df94": {
+      "zh": "当前 NTRIP 会话数",
+      "en": "Current NTRIP sessions"
+    },
+    "122_e385b9b4": {
+      "zh": "推流 + 拉流都算；和在线挂载点数对不上是正常的",
+      "en": "Push and pull both count; it not matching the online mountpoint count is normal"
+    },
+    "123_3bd2de2f": {
+      "zh": "最大并发",
+      "en": "Max concurrent"
+    },
+    "124_9518229d": {
+      "zh": "配置的上限",
+      "en": "The configured ceiling"
+    },
+    "125_cd3762fa": {
+      "zh": "默认 5000，个人用基本碰不到",
+      "en": "5000 by default; personal use will never approach it"
+    },
+    "126_8534b526": {
+      "zh": "累计连接",
+      "en": "Cumulative connections"
+    },
+    "127_0c2a7ca1": {
+      "zh": "启动以来建立过的会话总数",
+      "en": "Sessions established since start"
+    },
+    "128_47059787": {
+      "zh": "客户端反复重连会让它涨得很快",
+      "en": "Clients that reconnect in a loop make this climb fast"
+    },
+    "129_4c7c52c7": {
+      "zh": "已拒绝",
+      "en": "Rejected"
+    },
+    "130_20701f71": {
+      "zh": "鉴权失败 / 超限被拒的次数",
+      "en": "Count of auth failures and over-limit refusals"
+    },
+    "131_5a9f563d": {
+      "zh": "<b>正常应该一直是 0</b>，涨了就是有人在撞密码或配置错",
+      "en": "<b>This should stay at 0</b>; if it climbs, someone is guessing passwords or a config is wrong"
+    },
+    "132_17893244": {
+      "zh": "下面的「在线 RTK 基准站」是唯一能看到<strong>单路基站实时速率</strong>的地方，一行一个挂载点：",
+      "en": "The “Online RTK base stations” list below is the only place showing <strong>per-station live rate</strong>, one mountpoint per row:"
+    },
+    "133_77a49f2c": {
+      "zh": "字段",
+      "en": "Field"
+    },
+    "134_104d11e4": {
+      "zh": "含义",
+      "en": "Meaning"
+    },
+    "135_fe2c50f5": {
+      "zh": "挂载点名称",
+      "en": "Mountpoint name"
+    },
+    "136_49c874d1": {
+      "zh": "例如 <code>2RTK</code>，就是客户端要填的那个名字",
+      "en": "For example <code>2RTK</code> — the name clients must enter"
+    },
+    "137_3b8feb17": {
+      "zh": "人数图标",
+      "en": "Users icon"
+    },
+    "138_9751962d": {
+      "zh": "当前有几个客户端在拉这路流",
+      "en": "How many clients are pulling this stream"
+    },
+    "139_f0e3fc62": {
+      "zh": "数据包",
+      "en": "Packets"
+    },
+    "140_bde46c19": {
+      "zh": "累计收到的 RTCM 帧数，<b>只要在涨就说明流是活的</b>",
+      "en": "RTCM frames received so far; <b>as long as it climbs, the stream is alive</b>"
+    },
+    "141_e6a32a1d": {
+      "zh": "已传输",
+      "en": "Transferred"
+    },
+    "142_e989e89a": {
+      "zh": "这路流累计转发了多少字节",
+      "en": "Bytes forwarded for this stream"
+    },
+    "143_8ec7c4ba": {
+      "zh": "速率",
+      "en": "Rate"
+    },
+    "144_2a695630": {
+      "zh": "实时码率。四系统 MSM4 大约 2～3 KB/s，MSM7 会翻几倍",
+      "en": "Live bitrate. Four-constellation MSM4 is roughly 2–3 KB/s; MSM7 multiplies that several times"
+    },
+    "145_93b672ff": {
+      "zh": "在线时长",
+      "en": "Online for"
+    },
+    "146_8391bcb0": {
+      "zh": "本次推流持续了多久；数字一直很小说明基站在反复断连",
+      "en": "How long this push has lasted; if it stays tiny, the base is reconnecting constantly"
+    },
+    "147_e9d5961a": {
+      "zh": "有源在推才是 online，否则这行根本不会出现",
+      "en": "A row only appears online when a source is pushing — otherwise it does not show at all"
+    },
+    "148_ba4f31df": {
+      "zh": "最底下是系统日志，连接建立、鉴权失败、挂载点增删都会实时推到这里，排错先看它。",
+      "en": "At the bottom is the system log. Connection establishment, auth failures, mountpoint additions and deletions all stream here in real time — read it first when troubleshooting."
+    },
+    "149_e8152b4d": {
+      "zh": "第 3 步：改管理员密码",
+      "en": "Step 3: change the admin password"
+    },
+    "150_f6b46752": {
+      "zh": "点顶部「设置」，这一页只有两块内容：改密码、重启程序。",
+      "en": "Click “Settings” at the top. The page holds only two things: change password, restart."
+    },
+    "151_52ec2c41": {
+      "zh": "设置页。新密码最少 6 个字符；改完当前登录不会掉线",
+      "en": "The settings page. The new password needs at least 6 characters; changing it does not log you out"
+    },
+    "152_4f3d26d7": {
+      "zh": "<strong>其余配置项都不在界面里，要改 <code>config.ini</code>。</strong>改完必须重启——页面上的「重启程序」按钮就是干这个的， 也可以走 systemd。重启会重载配置，并中断所有 NTRIP 会话几秒，流动站会自动重连，但别在测绘作业中途点。",
+      "en": "<strong>Every other setting lives in <code>config.ini</code>, not in the UI.</strong> After editing you must restart — the “Restart” button on this page does that, or use systemd. A restart reloads config and interrupts all NTRIP sessions for a few seconds; rovers reconnect automatically, but do not press it mid-survey."
+    },
+    "153_3d93d6e8": {
+      "zh": "装法",
+      "en": "Install method"
+    },
+    "154_51595603": {
+      "zh": "配置文件",
+      "en": "Config file"
+    },
+    "155_f4dbbc63": {
+      "zh": "数据库",
+      "en": "Database"
+    },
+    "156_409290e1": {
+      "zh": "一键脚本",
+      "en": "Install script"
+    },
+    "157_05511bbf": {
+      "zh": "源码",
+      "en": "From source"
+    },
+    "158_32681606": {
+      "zh": "项目根目录 <code>config.ini</code>",
+      "en": "<code>config.ini</code> in the project root"
+    },
+    "159_3f6043e9": {
+      "zh": "真正需要动的配置项就这么几个，其余保持默认：",
+      "en": "Only a handful of settings really need touching; leave the rest at defaults:"
+    },
+    "160_564aece4": {
+      "zh": "2101 NTRIP 服务端口，改完记得放行新端口",
+      "en": "2101 is the NTRIP service port; remember to open any new port you set"
+    },
+    "161_22ff47a5": {
+      "zh": "5757 Web 管理端口，和 2RTK Server 冲突时改这里",
+      "en": "5757 is the web admin port; change it here if it clashes with 2RTK Server"
+    },
+    "162_39adbcec": {
+      "zh": "2rtk.db 容器内写 <code>/app/data/2rtk.db</code> 并挂卷",
+      "en": "2rtk.db is written to <code>/app/data/2rtk.db</code> inside the container and mounted as a volume"
+    },
+    "163_1d5dc6a5": {
+      "zh": "admin123 首次启动创建的管理员口令",
+      "en": "admin123 is the admin password created on first start"
+    },
+    "164_321ba6e9": {
+      "zh": "源表的兜底位置，流里没有 1005/1006 时才会用到",
+      "en": "Fallback position for the sourcetable, used only when the stream carries no 1005/1006"
+    },
+    "165_8224465c": {
+      "zh": "[security] 登录限流",
+      "en": "[security] login rate limiting"
+    },
+    "166_e9b9b269": {
+      "zh": "5 同一 IP+用户名连错 5 次锁 300 秒",
+      "en": "5 failures for the same IP + username locks for 300 seconds"
+    },
+    "167_988b7db1": {
+      "zh": "<b>另外两处也顺手确认一下：</b><code>debug_mode</code> 生产环境应为 <code>false</code>（开调试会把内部信息和堆栈吐到页面上）； <code>secret_key</code> 留空时程序会自动生成随机值写到 <code>data/.secret_key</code>，不要填成示例值。 环境变量优先级高于配置文件，排查「改了没生效」时先看 systemd unit 里有没有 <code>Environment=</code> 覆盖。",
+      "en": "<b>Two more worth confirming:</b> <code>debug_mode</code> should be <code>false</code> in production (debugging dumps internals and stack traces onto the page); and leave <code>secret_key</code> empty so the program generates a random value into <code>data/.secret_key</code> — never paste the example value. Environment variables override the config file, so when “I changed it and nothing happened”, first check the systemd unit for an <code>Environment=</code> line overriding you."
+    },
+    "168_779ed842": {
+      "zh": "第 4 步：建用户",
+      "en": "Step 4: create users"
+    },
+    "169_667d3c85": {
+      "zh": "用户是给<strong>客户端</strong>用的账号。一个客户一个账号，出问题能单独停掉，也方便看是谁在拉。 点「用户」进用户管理，右上角「添加用户」：",
+      "en": "A user is an account for <strong>clients</strong>. One account per customer means you can cut off a single person when something goes wrong, and you can see who is pulling. Click “Users”, then “Add user” in the top right:"
+    },
+    "170_bb17b12a": {
+      "zh": "用户列表。状态只有在线 / 离线两种；「连接时间」是该用户本次接入的时刻，没连过显示 <code>-</code>",
+      "en": "The user list. Status is only online / offline; “Connection time” is when this user connected, showing <code>-</code> if never"
+    },
+    "171_d0f2b28c": {
+      "zh": "添加用户只有两个字段，没有邮箱、没有配额，越简单越不出错",
+      "en": "Adding a user takes two fields — no email, no quota. The simpler it is, the less there is to go wrong"
+    },
+    "172_db3f8cbe": {
+      "zh": "命名规则卡得比较死，输错了会直接弹红条告诉你哪一条不满足：",
+      "en": "The naming rules are strict, and a wrong entry pops a red bar naming the rule you broke:"
+    },
+    "173_77a49f2c": {
+      "zh": "字段",
+      "en": "Field"
+    },
+    "174_ed904c68": {
+      "zh": "规则",
+      "en": "Rule"
+    },
+    "175_a1aaf352": {
+      "zh": "用户名",
+      "en": "Username"
+    },
+    "176_eeb99ce3": {
+      "zh": "2 – 50 字符，只允许字母、数字、下划线、中横线",
+      "en": "2 – 50 characters; letters, digits, underscore and hyphen only"
+    },
+    "177_c839a8ff": {
+      "zh": "密码",
+      "en": "Password"
+    },
+    "178_c51cf190": {
+      "zh": "6 – 100 字符，同样只允许字母、数字、下划线、中横线",
+      "en": "6 – 100 characters, same allowed set"
+    },
+    "179_e2947412": {
+      "zh": "保留名",
+      "en": "Reserved name"
+    },
+    "180_e350b288": {
+      "zh": "不能和管理员同名（<code>admin</code>），否则改密码会改到管理员身上",
+      "en": "Cannot be the admin name (<code>admin</code>), otherwise changing its password changes the administrator’s"
+    },
+    "181_f1444f06": {
+      "zh": "密码只允许这几类字符，看着别扭，但换来的是不会因为特殊符号在客户端 XML / 命令行里被转义出错。 强度靠长度补：<code>Base01_2026</code> 这种比 <code>a!B2#</code> 好用得多。",
+      "en": "Passwords accept only those character classes. It looks awkward, but it buys you no escaping bugs in client XML or command lines. Compensate on strength with length: <code>Base01_2026</code> is far better than <code>a!B2#</code>."
+    },
+    "182_43ceb3f3": {
+      "zh": "<b>密码存的是 PBKDF2 哈希。</b>管理界面只能重设，看不到原值——忘了就让用户改密码，别指望能「查回来」。",
+      "en": "<b>Passwords are stored as PBKDF2 hashes.</b> The UI can only reset one, never show it — if a user forgets, have them change it; do not expect to “look it up”."
+    },
+    "183_4e60e3b4": {
+      "zh": "第 5 步：建挂载点",
+      "en": "Step 5: create mountpoints"
+    },
+    "184_ed4a0142": {
+      "zh": "挂载点（mountpoint）就是「一路流」的名字，基站往上推、流动站往下拉，都靠这个名字对上。",
+      "en": "A mountpoint is the name of one stream. Bases push to it and rovers pull from it, and both sides match on that name."
+    },
+    "185_6c98a041": {
+      "zh": "挂载点列表。<b>2RTK</b> 有源在推所以是绿色「在线」，另外两个没有源就是灰的「离线」",
+      "en": "The mountpoint list. <b>2RTK</b> has a source pushing so it is green “online”; the other two have no source and stay grey “offline”"
+    },
+    "186_ad3ee648": {
+      "zh": "列",
+      "en": "Column"
+    },
+    "187_26670dda": {
+      "zh": "说明",
+      "en": "Notes"
+    },
+    "188_8517da78": {
+      "zh": "挂载点",
+      "en": "Mountpoint"
+    },
+    "189_8b6fdcf6": {
+      "zh": "名字，2 – 50 字符，字母 / 数字 / 下划线 / 中横线",
+      "en": "Name, 2 – 50 characters, letters / digits / underscore / hyphen"
+    },
+    "190_62e951a6": {
+      "zh": "状态",
+      "en": "Status"
+    },
+    "191_b46b95cc": {
+      "zh": "<b>在线</b> = 此刻有源在推；<b>离线</b> = 建好了但没数据进来",
+      "en": "<b>Online</b> = a source is pushing right now; <b>Offline</b> = created but no data arriving"
+    },
+    "192_7e94aaa3": {
+      "zh": "连接数",
+      "en": "Connections"
+    },
+    "193_3fb5e1c4": {
+      "zh": "有几个客户端在拉这路流",
+      "en": "How many clients are pulling this stream"
+    },
+    "194_70de45c0": {
+      "zh": "所属用户",
+      "en": "Owner user"
+    },
+    "195_523f14c4": {
+      "zh": "绑定的账号，没绑就是「未指定」",
+      "en": "The bound account, or “unspecified”"
+    },
+    "196_412f54dc": {
+      "zh": "描述",
+      "en": "Description"
+    },
+    "197_ba5d40d7": {
+      "zh": "预留列，目前恒为 <code>-</code>，源表里的描述来自基站电文",
+      "en": "Reserved column, currently always <code>-</code>; the sourcetable description comes from the base station’s messages"
+    },
+    "198_f3ea6d34": {
+      "zh": "操作",
+      "en": "Actions"
+    },
+    "199_b059c142": {
+      "zh": "编辑（改名 / 改密码 / 改绑定）、删除",
+      "en": "Edit (rename / password / binding), delete"
+    },
+    "200_0980e512": {
+      "zh": "添加挂载点",
+      "en": "Adding a mountpoint"
+    },
+    "201_bdbb7053": {
+      "zh": "右上角「添加挂载点」，三个字段：",
+      "en": "Click “Add mountpoint” in the top right. Three fields:"
+    },
+    "202_38e92407": {
+      "zh": "名称是给客户端填的，密码是 NTRIP 1.0 的凭据；绑定用户下拉里列的就是第 4 步建好的账号",
+      "en": "The name is what clients type; the password is the NTRIP 1.0 credential; the bind-user dropdown lists the accounts from step 4"
+    },
+    "203_fe2c50f5": {
+      "zh": "挂载点名称",
+      "en": "Mountpoint name"
+    },
+    "204_faccd6e6": {
+      "zh": "2 – 50 字符，字母 / 数字 / 下划线 / 中横线，例如 BASE01",
+      "en": "2 – 50 characters, letters / digits / underscore / hyphen, e.g. BASE01"
+    },
+    "205_554ff79e": {
+      "zh": "挂载点密码",
+      "en": "Mountpoint password"
+    },
+    "206_b3318feb": {
+      "zh": "6 – 100 字符，NTRIP 1.0 推流和拉流都拿它认证",
+      "en": "6 – 100 characters; NTRIP 1.0 uses it for both push and pull"
+    },
+    "207_222d3d96": {
+      "zh": "绑定用户",
+      "en": "Bind user"
+    },
+    "208_4ff5589b": {
+      "zh": "可选。绑了之后 NTRIP 2.0 只允许这个账号推这个点",
+      "en": "Optional. Once bound, NTRIP 2.0 only allows that account to push this mountpoint"
+    },
+    "209_38178d09": {
+      "zh": "建好之后还能改。「编辑」弹窗和添加不一样的地方在于：<strong>密码留空表示不改</strong>，绑定用户是<strong>手填用户名</strong>而不是下拉，留空就是解除绑定。",
+      "en": "Everything stays editable. The edit dialog differs from the add dialog in that <strong>leaving the password blank means unchanged</strong>, and the bound user is <strong>typed in</strong> rather than chosen from a list — blank unbinds it."
+    },
+    "210_02570b95": {
+      "zh": "编辑弹窗的占位提示直接写清了规则：新密码留空 = 不改，绑定用户留空 = 不绑定",
+      "en": "The edit dialog states the rules right in the placeholders: blank new password = unchanged, blank bind user = unbound"
+    },
+    "211_c11da6be": {
+      "zh": "<b>绑定的作用范围不一样，这点容易踩坑：</b>推流（SOURCE）方向，只要挂载点绑了用户，NTRIP 2.0 就<strong>一定</strong>校验绑定关系； 拉流方向默认只校验账号密码，任何有效用户都能拉全部挂载点，想收紧得把 <code>[ntrip] download_enforce_user_binding</code> 设成 <code>true</code>。",
+      "en": "<b>The binding applies differently per direction — an easy trap:</b> for pushing (SOURCE), once a mountpoint has a bound user, NTRIP 2.0 <strong>always</strong> checks that binding. For pulling, only the username and password are validated by default, so any valid user can pull every mountpoint; to tighten that, set <code>[ntrip] download_enforce_user_binding</code> to <code>true</code>."
+    },
+    "212_8ff0ad02": {
+      "zh": "第 6 步：让基站把流推上来",
+      "en": "Step 6: make the base station push"
+    },
+    "213_521abec7": {
+      "zh": "Caster 起来只是空壳，挂载点要有源推进来才会变成「在线」。推流走 NTRIP 的 <code>SOURCE</code> 请求，两种认证方式：",
+      "en": "A running Caster is an empty shell; a mountpoint only turns “online” once a source pushes into it. Pushing uses the NTRIP <code>SOURCE</code> request, with two authentication styles:"
+    },
+    "214_f7391102": {
+      "zh": "NTRIP 版本",
+      "en": "NTRIP version"
+    },
+    "215_7b9b3b1c": {
+      "zh": "请求行",
+      "en": "Request line"
+    },
+    "216_4135fed8": {
+      "zh": "用哪个凭据",
+      "en": "Credential used"
+    },
+    "217_12d95391": {
+      "zh": "1.0（默认）",
+      "en": "1.0 (default)"
+    },
+    "218_af278507": {
+      "zh": "<code>SOURCE &lt;挂载点密码&gt; /&lt;挂载点&gt;</code>",
+      "en": "<code>SOURCE &lt;mountpoint password&gt; /&lt;mountpoint&gt;</code>"
+    },
+    "219_554ff79e": {
+      "zh": "挂载点密码",
+      "en": "Mountpoint password"
+    },
+    "220_6128a221": {
+      "zh": "<code>SOURCE /&lt;挂载点&gt; HTTP/1.1</code> + Basic",
+      "en": "<code>SOURCE /&lt;mountpoint&gt; HTTP/1.1</code> + Basic"
+    },
+    "221_1260e77f": {
+      "zh": "用户名 + 用户密码",
+      "en": "Username + user password"
+    },
+    "222_d2511e49": {
+      "zh": "基站侧用 <a href=\"/rtk-base/\">2RTK Server</a> 的话，在 <code>/config</code> 里勾上<strong>「上传到上游 Caster」</strong>， 填这四项保存即可：",
+      "en": "If the base side runs <a href=\"/rtk-base/\">2RTK Server</a>, tick <strong>“Upload to upstream Caster”</strong> in <code>/config</code> and fill in these four, then save:"
+    },
+    "223_07d35c54": {
+      "zh": "Caster 地址",
+      "en": "Caster address"
+    },
+    "224_99989e38": {
+      "zh": "你的服务器 IP 或域名 <code>caster_host</code>",
+      "en": "Your server IP or domain <code>caster_host</code>"
+    },
+    "225_6cbb7335": {
+      "zh": "端口",
+      "en": "Port"
+    },
+    "226_8517da78": {
+      "zh": "挂载点",
+      "en": "Mountpoint"
+    },
+    "227_daeb3ab0": {
+      "zh": "BASE01，和网页上建的完全一致 <code>caster_mountpoint</code>",
+      "en": "BASE01, exactly as created in the web UI <code>caster_mountpoint</code>"
+    },
+    "228_c839a8ff": {
+      "zh": "密码",
+      "en": "Password"
+    },
+    "229_1b7b4f47": {
+      "zh": "该挂载点的密码（NTRIP 2.0 则填用户账号密码）<code>caster_password</code>",
+      "en": "That mountpoint’s password (or the user account password for NTRIP 2.0) <code>caster_password</code>"
+    },
+    "230_87e8aabf": {
+      "zh": "手边没有基站，想先验证链路，可以用 RTKLIB 把一路现成的公共流中继过来：",
+      "en": "No base station at hand and want to verify the link? Relay an existing public stream with RTKLIB:"
+    },
+    "231_d4ce887b": {
+      "zh": "推上去后回<strong>总览</strong>看两处：挂载点列表里状态变成绿色「在线」，以及「在线 RTK 基准站」里多出一行， <strong>数据包</strong>那个数字一直在涨，就说明流真的通了。",
+      "en": "After pushing, check two places in the <strong>overview</strong>: the mountpoint list turning green “online”, and a new row in “Online RTK base stations” whose <strong>Packets</strong> number keeps climbing — that means the stream is genuinely flowing."
+    },
+    "232_91f3b1f7": {
+      "zh": "<b>挂载点必须先建。</b>Caster 不会因为收到一路新流就自动创建挂载点，名字对不上直接拒绝。 日志里出现「挂载点不存在」就是这个问题，不是密码错。",
+      "en": "<b>The mountpoint must exist first.</b> The Caster does not auto-create a mountpoint when a new stream arrives; a name mismatch is rejected outright. “Mountpoint does not exist” in the log is this, not a wrong password."
+    },
+    "233_3395f42d": {
+      "zh": "第 7 步：查看挂载点信息",
+      "en": "Step 7: inspect mountpoint details"
+    },
+    "234_ed1d5ce1": {
+      "zh": "点顶部「实时数据」，这里是给<strong>已经在推的</strong>站点做体检的地方。上面的 STR 数据表列出所有在线挂载点， 每一行左边是站点按钮，右边是它当前的源表原文：",
+      "en": "Click “Live Data”. This is where you examine a station that is <strong>already pushing</strong>. The STR table at the top lists every online mountpoint, with a station button on the left of each row and its current sourcetable line on the right:"
+    },
+    "235_31d0f866": {
+      "zh": "STR 数据表。按钮上的名字就是挂载点名，点它才开始解析；右边那串分号分隔的就是客户端看到的源表行",
+      "en": "The STR table. The button label is the mountpoint name; parsing starts when you click it, and the semicolon-separated string on the right is the sourcetable row clients see"
+    },
+    "236_277ede77": {
+      "zh": "点站点按钮后，右边「基准站信息」会实时解析这路流里的 RTCM 电文，把下面这些一项项填出来：",
+      "en": "After clicking a station button, “Base station information” on the right parses this stream’s RTCM messages in real time and fills in the fields below:"
+    },
+    "237_58110537": {
+      "zh": "基准站信息。这些值全部来自流里的电文解析，不是从配置抄的——接收机型号、固件、天线型号对不上，说明基站端配置有问题",
+      "en": "Base station information. Every value comes from parsing messages in the stream, not from config — if the receiver model, firmware or antenna do not match, the base end is misconfigured"
+    },
+    "238_77a49f2c": {
+      "zh": "字段",
+      "en": "Field"
+    },
+    "239_9a8d14ea": {
+      "zh": "来自哪条电文",
+      "en": "Comes from"
+    },
+    "240_9d65acb8": {
+      "zh": "站点编号、国家、城市、接收机 / 固件 / 天线",
+      "en": "Station ID, country, city, receiver / firmware / antenna"
+    },
+    "241_d37a2316": {
+      "zh": "<code>1005</code> / <code>1006</code>（天线描述）与 <code>1033</code>（接收机与天线描述）",
+      "en": "<code>1005</code> / <code>1006</code> (antenna description) and <code>1033</code> (receiver and antenna description)"
+    },
+    "242_3a38db33": {
+      "zh": "经度 / 纬度 / 高程",
+      "en": "Latitude / longitude / height"
+    },
+    "243_bf69f191": {
+      "zh": "<code>1005</code> / <code>1006</code> 的 ECEF 坐标反算并换算高程",
+      "en": "Back-calculated from the ECEF coordinates in <code>1005</code> / <code>1006</code>, with height conversion"
+    },
+    "244_44efc3fb": {
+      "zh": "同上，原始值直接给出来，方便和基站端比对",
+      "en": "Same as above, raw values shown for comparison against the base end"
+    },
+    "245_faf3f64a": {
+      "zh": "再往下是位置图和卫星状态，用来快速判断「这站的数据到底好不好」：",
+      "en": "Below that are the position map and satellite status, for a quick judgement of whether this station’s data is any good:"
+    },
+    "246_3228965f": {
+      "zh": "基准站位置。圆圈是示意覆盖范围；右上角可切「高德地图 / OpenStreetMap」，海外站点建议用 OSM",
+      "en": "Base station location. The circle is an indicative coverage area; switch between AMap and OpenStreetMap in the corner — OSM is recommended for stations outside China"
+    },
+    "247_9632ba12": {
+      "zh": "卫星数据可视化。柱子是各卫星的信噪比，PRN 号在下面；某个星座整排偏黄偏低，就去看基站那边的天线和遮挡",
+      "en": "Satellite data visualisation. Bars are per-satellite C/N0 with PRN numbers below; if one constellation is uniformly yellow and low, look at the antenna and obstructions at the base"
+    },
+    "248_9d244758": {
+      "zh": "<b>解析要等一会儿，而且一次只解析一个站。</b>点下去先显示「正在解析…」，十几秒到几十秒后才出坐标和卫星； 换一个站会接管解析，前一个自动停。别在作业时间反复点，它会占用一点服务端资源。",
+      "en": "<b>Parsing takes a moment, and only one station is parsed at a time.</b> Clicking shows “parsing…” for tens of seconds before coordinates and satellites appear; switching stations takes over and stops the previous one. Do not click repeatedly during a survey — it does consume some server resources."
+    },
+    "249_e69c8d4e": {
+      "zh": "源表原文长什么样",
+      "en": "What the raw sourcetable looks like"
+    },
+    "250_43f7a59b": {
+      "zh": "想不打开网页就确认客户端会看到什么，直接对 2101 端口发一个请求，它会把整个源表吐回来：",
+      "en": "To see what a client sees without opening the UI, send one request to port 2101 and it returns the whole sourcetable:"
+    },
+    "251_ffc4c101": {
+      "zh": "实际返回里 <code>STR</code> 是<b>一整行</b>，上面为了看得清才按字段折开；用 <code>curl</code> 拿到的是连续的一行。",
+      "en": "In the actual response <code>STR</code> is <b>one single line</b>; it is broken across fields above only for readability. What <code>curl</code> returns is one continuous line."
+    },
+    "252_b93c2321": {
+      "zh": "三行分别是 <code>CAS</code>（Caster 自身）、<code>NET</code>（运营者信息）、<code>STR</code>（每个在线挂载点一行）。 <code>STR</code> 中间的格式串、载波、星座列表，就是上面那张 STR 表里展示的内容； 末尾的 <code>19945</code> 是码率（bps），和你总览里看到的 2 KB/s 左右对得上。",
+      "en": "The three line types are <code>CAS</code> (the Caster itself), <code>NET</code> (operator information) and <code>STR</code> (one line per online mountpoint). The format string, carrier and constellation list inside <code>STR</code> are what the STR table above displays; the trailing <code>19945</code> is the bitrate in bps, which matches the ~2 KB/s in your overview."
+    },
+    "253_ae4f3ced": {
+      "zh": "源表是<strong>自动补的</strong>，不用手写：挂载点建好、基站把 RTCM 推上来之后，服务端用 <code>pyrtcm</code> 解析流里的电文， 自动读出坐标、国家、城市和电文类型，再回填进 STR 行。流里没有 <code>1005</code> / <code>1006</code> 时， 才会退回到 <code>[caster]</code> 里配的兜底经纬度——所以基站端一定要开这两条电文。",
+      "en": "The sourcetable is <strong>filled in automatically</strong>, never hand-written: once the mountpoint exists and the base pushes RTCM, the server parses messages with <code>pyrtcm</code>, reads coordinates, country, city and message types, and writes them into the STR line. Only when the stream carries no <code>1005</code> / <code>1006</code> does it fall back to the coordinates configured in <code>[caster]</code> — which is exactly why you must enable those two messages at the base."
+    },
+    "254_d17df0a9": {
+      "zh": "第 8 步：流动站怎么连",
+      "en": "Step 8: connecting a rover"
+    },
+    "255_d253bc2d": {
+      "zh": "手簿 / App / 接收机里选 NTRIP，填这几项：",
+      "en": "In the controller, app or receiver, choose NTRIP and fill in:"
+    },
+    "256_07d35c54": {
+      "zh": "Caster 地址",
+      "en": "Caster address"
+    },
+    "257_6cbb7335": {
+      "zh": "端口",
+      "en": "Port"
+    },
+    "258_8517da78": {
+      "zh": "挂载点",
+      "en": "Mountpoint"
+    },
+    "259_7e7cb84c": {
+      "zh": "用户名 / 密码",
+      "en": "Username / password"
+    },
+    "260_f3393467": {
+      "zh": "网页上建的用户账号（NTRIP 2.0）",
+      "en": "The user account created in the web UI (NTRIP 2.0)"
+    },
+    "261_f7391102": {
+      "zh": "NTRIP 版本",
+      "en": "NTRIP version"
+    },
+    "262_89b3e8ed": {
+      "zh": "优先选 2.0；老设备只有 1.0 时改用挂载点密码",
+      "en": "Prefer 2.0; only use the mountpoint password when the device is 1.0-only"
+    },
+    "263_6d2f13d5": {
+      "zh": "认证方式跟版本绑死，选错了就会一直 401：",
+      "en": "Authentication is tied to the version — choose wrongly and you get 401 forever:"
+    },
+    "264_4ff2c9c1": {
+      "zh": "客户端支持的版本",
+      "en": "Client support"
+    },
+    "265_1a4fbbd2": {
+      "zh": "要填什么",
+      "en": "What to enter"
+    },
+    "266_2b96bdcf": {
+      "zh": "用户名 + 用户密码（挂载点密码在这里不起作用）",
+      "en": "Username + user password (the mountpoint password does nothing here)"
+    },
+    "267_2d077218": {
+      "zh": "挂载点密码，用户名随便填或留空",
+      "en": "The mountpoint password; username can be anything or empty"
+    },
+    "268_0a2c8999": {
+      "zh": "<b>只支持 Basic，Digest 已经整个移除。</b>早期版本留过 Digest 实现但从没真正校验过 nonce， 现在收到 Digest 请求会回 401 并只声明 Basic。如果你的客户端被设成 Digest 认证，会连不上，改成 Basic 或换 NTRIP 2.0。",
+      "en": "<b>Basic only — Digest has been removed entirely.</b> An early version had a Digest implementation that never actually validated the nonce, so Digest requests now get a 401 declaring Basic only. If your client is set to Digest it will not connect; switch it to Basic or to NTRIP 2.0."
+    },
+    "269_65cd3068": {
+      "zh": "连上后先收到 <code>ICY 200 OK</code>（1.0）或 <code>HTTP/1.1 200 OK</code>（2.0），紧接着就是一串二进制 RTCM。 能连但久久不出固定解，八成是电文不匹配——去<a href=\"#info\">实时数据</a>点开这个站， 看 STR 行里的电文列表有没有你接收机需要的类型，再看卫星信噪比是不是整体偏低。",
+      "en": "Once connected you first receive <code>ICY 200 OK</code> (1.0) or <code>HTTP/1.1 200 OK</code> (2.0), immediately followed by binary RTCM. If it connects but never fixes, the messages almost certainly do not match — open the station under <a href=\"#info\">Live Data</a>, check whether the STR message list contains the types your receiver needs, and look at whether the satellite C/N0 is uniformly low."
+    },
+    "270_73f2518c": {
+      "zh": "升级、备份与回滚",
+      "en": "Upgrades, backups and rollback"
+    },
+    "271_65cc6af5": {
+      "zh": "<strong>在源码目录里跑，不要在 <code>/opt/2rtk</code> 里跑。</strong><code>/opt/2rtk/update.sh</code> 是安装时留下的一份旧拷贝，永远不自我更新。",
+      "en": "<strong>Run it from the source directory, not from <code>/opt/2rtk</code>.</strong> The <code>/opt/2rtk/update.sh</code> there is a stale copy left by the installer and never updates itself."
+    },
+    "272_8b2c3e20": {
+      "zh": "<code>update.sh</code> 会自动判断你是一键脚本装的还是 Docker 装的，然后：",
+      "en": "<code>update.sh</code> detects whether you installed by script or with Docker, then:"
+    },
+    "273_0a270edc": {
+      "zh": "备份 <code>config.ini</code> 和数据库；",
+      "en": "Backs up <code>config.ini</code> and the database;"
+    },
+    "274_ebfb8b5b": {
+      "zh": "找到真正在跑的那个 systemd 服务（哪怕你改过单元名），<code>stop</code> 掉，25 秒还没停就 <code>SIGKILL</code>；",
+      "en": "Finds the systemd service actually running (even if you renamed the unit), <code>stop</code>s it, and <code>SIGKILL</code>s if it is still alive after 25 seconds;"
+    },
+    "275_7c88738b": {
+      "zh": "顺手杀掉手工 <code>python main.py</code> 起的野进程，等 2101 / 5757 真的空出来；",
+      "en": "Kills any stray manual <code>python main.py</code> process and waits until 2101 / 5757 are genuinely free;"
+    },
+    "276_18a652ae": {
+      "zh": "替换代码 → 起服务 → 健康检查；失败就用备份回滚。",
+      "en": "Replaces the code → starts the service → health-checks; rolls back from the backup on failure."
+    },
+    "277_e91d9821": {
+      "zh": "Docker 部署同理：先 <code>stop</code> 再 <code>rm -f</code> 再 <code>up -d --force-recreate</code>。跳过删除这一步，就会出现 <code>container name is already in use</code>，或者旧容器继续占着 2101/5757。",
+      "en": "Docker is the same idea: <code>stop</code>, then <code>rm -f</code>, then <code>up -d --force-recreate</code>. Skip the removal and you get <code>container name is already in use</code>, or the old container keeps holding 2101/5757."
+    },
+    "278_0ca2805f": {
+      "zh": "源码目录删了也能救——临时拉一份新的再跑：",
+      "en": "Even if you deleted the source directory you can recover — pull a fresh copy and run it again:"
+    },
+    "279_549bcd1c": {
+      "zh": "备份只要两个文件",
+      "en": "A backup is just two files"
+    },
+    "280_49deaf7d": {
+      "zh": "文件",
+      "en": "File"
+    },
+    "281_163aec91": {
+      "zh": "内容",
+      "en": "Contents"
+    },
+    "282_df9d6e79": {
+      "zh": "端口、管理员口令、密钥、各类参数",
+      "en": "Ports, admin password, keys, every parameter"
+    },
+    "283_65d3814e": {
+      "zh": "全部用户、挂载点、密码哈希",
+      "en": "All users, mountpoints, password hashes"
+    },
+    "284_98678d70": {
+      "zh": "这两个拷走，换台机器重装一遍再放回去，账号和挂载点原样还在。日志不用备。",
+      "en": "Copy those two, reinstall on another machine, put them back, and every account and mountpoint is exactly as it was. Logs need no backup."
+    },
+    "285_72554c98": {
+      "zh": "安全清单",
+      "en": "Security checklist"
+    },
+    "286_d60da8f4": {
+      "zh": "<strong>改掉 admin 默认密码</strong>——文档里公开写着的口令，等于没有。",
+      "en": "<strong>Change the default admin password</strong> — a password published in documentation is no password at all."
+    },
+    "287_e460f580": {
+      "zh": "<strong>只开两个端口</strong>：2101 给 NTRIP，5757 给管理。SSH 别和面板一起暴露在 0.0.0.0。",
+      "en": "<strong>Open only two ports</strong>: 2101 for NTRIP, 5757 for administration. Never expose SSH alongside the panel on 0.0.0.0."
+    },
+    "288_978950ef": {
+      "zh": "<strong>管理端口不要裸奔公网</strong>：用 Nginx 反代到 443 加 HTTPS，再套一层 Basic 认证或限制来源 IP。",
+      "en": "<strong>Do not leave the admin port bare on the internet</strong>: reverse-proxy it through Nginx to 443 with HTTPS, then add Basic auth or an IP allow-list."
+    },
+    "289_12564fd4": {
+      "zh": "<strong>一个客户一个账号</strong>：停服务时只停一个人，不用改全局密码。",
+      "en": "<strong>One account per customer</strong>: suspending someone means stopping one account, not rotating a global password."
+    },
+    "290_20cbecd1": {
+      "zh": "<strong>收紧拉流范围</strong>：多客户多基站时，把 <code>download_enforce_user_binding</code> 打开，只允许拉自己绑定的点。",
+      "en": "<strong>Tighten pull scope</strong>: with several customers and base stations, enable <code>download_enforce_user_binding</code> so each account can only pull the mountpoints it is bound to."
+    },
+    "291_ad48abfb": {
+      "zh": "<strong>登录限流保持默认</strong>：5 次失败锁 300 秒，别为了省事关掉。",
+      "en": "<strong>Keep login rate limiting at defaults</strong>: 5 failures, 300-second lock. Do not disable it to save trouble."
+    },
+    "292_a11898b6": {
+      "zh": "<strong>盯住 <code>/health</code></strong>：定时 curl 一下，非 200 就告警。",
+      "en": "<strong>Watch <code>/health</code></strong>: curl it on a schedule and alert on anything that is not 200."
+    },
+    "293_0a58e126": {
+      "zh": "<b>套了反向代理记得改两个开关：</b><code>[security] trust_proxy_headers = true</code> 才会信任 <code>X-Forwarded-For</code>（否则日志里全是 127.0.0.1）；上了 HTTPS 再开 <code>session_cookie_secure = true</code>。 另外 <code>[websocket] cors_allowed_origins</code> 跨域时写死白名单，不要用 <code>*</code>。",
+      "en": "<b>Two switches to remember behind a reverse proxy:</b> <code>[security] trust_proxy_headers = true</code> so <code>X-Forwarded-For</code> is trusted (otherwise every log entry reads 127.0.0.1); and once on HTTPS, <code>session_cookie_secure = true</code>. Also pin <code>[websocket] cors_allowed_origins</code> to an explicit allow-list — never <code>*</code>."
+    },
+    "294_60ed63d1": {
+      "zh": "排错对照表",
+      "en": "Troubleshooting table"
+    },
+    "295_6a14cd9a": {
+      "zh": "现象",
+      "en": "Symptom"
+    },
+    "296_0fe5704f": {
+      "zh": "最可能的原因",
+      "en": "Most likely cause"
+    },
+    "297_9263e46a": {
+      "zh": "处理",
+      "en": "Fix"
+    },
+    "298_4a8da300": {
+      "zh": "安装脚本直接退出",
+      "en": "Install script exits immediately"
+    },
+    "299_4b044788": {
+      "zh": "系统版本低于 Debian 11 / Ubuntu 22.04",
+      "en": "OS older than Debian 11 / Ubuntu 22.04"
+    },
+    "300_ee3eee67": {
+      "zh": "换系统，Python 3.9 是硬要求",
+      "en": "Change OS; Python 3.9 is a hard requirement"
+    },
+    "301_708b7b67": {
+      "zh": "<code>systemctl status 2rtk</code> 一直 restart",
+      "en": "<code>systemctl status 2rtk</code> keeps restarting"
+    },
+    "302_ee219349": {
+      "zh": "依赖没装进 venv",
+      "en": "Dependencies not installed into the venv"
+    },
+    "303_a7e6a8c0": {
+      "zh": "<code>journalctl -u 2rtk -n 50</code> 看报错，再 <code>/opt/2rtk/venv/bin/pip install -r requirements.txt</code>",
+      "en": "Read the error with <code>journalctl -u 2rtk -n 50</code>, then <code>/opt/2rtk/venv/bin/pip install -r requirements.txt</code>"
+    },
+    "304_f4e29085": {
+      "zh": "5757 打不开",
+      "en": "Port 5757 unreachable"
+    },
+    "305_ab2024fc": {
+      "zh": "只在本机监听 / 安全组没开 / Nginx 没起",
+      "en": "Listening on localhost only / security group closed / Nginx down"
+    },
+    "306_0c7cff0f": {
+      "zh": "先 <code>ss -tlnp | grep :5757</code> 确认监听，再查安全组",
+      "en": "Confirm with <code>ss -tlnp | grep :5757</code>, then check the security group"
+    },
+    "307_72cc5e68": {
+      "zh": "2101 连不上",
+      "en": "Port 2101 unreachable"
+    },
+    "308_bd8c64e6": {
+      "zh": "云厂商安全组没放行",
+      "en": "Cloud security group does not allow it"
+    },
+    "309_8c23c36a": {
+      "zh": "控制台单独加 2101/tcp，ufw 只是本机一层",
+      "en": "Add 2101/tcp in the console — ufw is only the local layer"
+    },
+    "310_e42723d1": {
+      "zh": "旧进程或另一个服务占了端口",
+      "en": "A stale process or another service holds the port"
+    },
+    "311_09c30c8a": {
+      "zh": "<code>sudo fuser -k 2101/tcp</code>，或改 <code>[ntrip] port</code>",
+      "en": "<code>sudo fuser -k 2101/tcp</code>, or change <code>[ntrip] port</code>"
+    },
+    "312_78bebed2": {
+      "zh": "两个面板只能开一个",
+      "en": "Only one panel can run"
+    },
+    "313_e21fdfdc": {
+      "zh": "2RTK Server 和 Caster 都用了 5757",
+      "en": "2RTK Server and the Caster both use 5757"
+    },
+    "314_2adcbc01": {
+      "zh": "改其中一个的 <code>[web] port</code>",
+      "en": "Change one of the <code>[web] port</code> values"
+    },
+    "315_dbe78cb5": {
+      "zh": "基站推流被拒",
+      "en": "Base push rejected"
+    },
+    "316_ce67f8e3": {
+      "zh": "挂载点没建 / 名字大小写不一致 / 密码错",
+      "en": "Mountpoint missing / name case mismatch / wrong password"
+    },
+    "317_42fc314b": {
+      "zh": "看日志的拒绝原因，挂载点要先在网页上建好",
+      "en": "Read the rejection reason in the log; create the mountpoint in the UI first"
+    },
+    "318_ed4d99c2": {
+      "zh": "流动站 401",
+      "en": "Rover gets 401"
+    },
+    "319_54340e35": {
+      "zh": "客户端选了 Digest / 用户名密码填了挂载点密码",
+      "en": "Client set to Digest, or the mountpoint password was used as the user password"
+    },
+    "320_a636e566": {
+      "zh": "改 Basic 或切 NTRIP 2.0，账号用网页建的用户",
+      "en": "Switch to Basic or NTRIP 2.0, and use the account created in the UI"
+    },
+    "321_d8dae738": {
+      "zh": "能连上但收不到数据",
+      "en": "Connects but receives no data"
+    },
+    "322_3cf0b459": {
+      "zh": "该挂载点没有源在线",
+      "en": "No source online for that mountpoint"
+    },
+    "323_39673705": {
+      "zh": "首页看 Mount Point Details 是否 online",
+      "en": "Check whether Mount Point Details shows online"
+    },
+    "324_0af4b502": {
+      "zh": "源表里位置是错的",
+      "en": "Sourcetable position is wrong"
+    },
+    "325_b24441cf": {
+      "zh": "流里没有 1005/1006，用了模板默认经纬度",
+      "en": "The stream has no 1005/1006, so the template default coordinates are used"
+    },
+    "326_5cae6c11": {
+      "zh": "基站端打开 1005/1006 输出，或改 <code>[caster]</code> 经纬度",
+      "en": "Enable 1005/1006 output at the base, or edit the <code>[caster]</code> coordinates"
+    },
+    "327_87026107": {
+      "zh": "升级后起不来",
+      "en": "Will not start after upgrading"
+    },
+    "328_5717f163": {
+      "zh": "旧实例还占着端口",
+      "en": "The old instance still holds the port"
+    },
+    "329_4d1f5a0a": {
+      "zh": "用 <code>update.sh</code> 升，别手动 <code>git pull</code> 后只 restart",
+      "en": "Upgrade with <code>update.sh</code>, not a manual <code>git pull</code> plus restart"
+    },
+    "330_6b052abd": {
+      "zh": "Docker 报 name already in use",
+      "en": "Docker says name already in use"
+    },
+    "331_5340c2b3": {
+      "zh": "同名容器还在",
+      "en": "A container with that name still exists"
+    },
+    "332_75e16b2d": {
+      "zh": "<code>docker rm -f ntrip-caster</code> 再 <code>run</code>",
+      "en": "<code>docker rm -f ntrip-caster</code>, then <code>run</code> again"
+    },
+    "333_907a5f96": {
+      "zh": "时间戳乱、解算异常",
+      "en": "Timestamps scrambled, solutions abnormal"
+    },
+    "334_7f78ac6a": {
+      "zh": "服务器时间漂移",
+      "en": "Server clock drift"
+    },
+    "335_72599bf4": {
+      "zh": "开 <code>systemd-timesyncd</code> 或 chrony 校时",
+      "en": "Enable <code>systemd-timesyncd</code> or chrony"
+    },
+    "336_be8b9f09": {
+      "zh": "基站侧还没弄好？",
+      "en": "Base side not sorted out yet?"
+    },
+    "337_b419e70e": {
+      "zh": "Caster 只是中转，流从哪来要看基站。用 Armbian 盒子 + RTK 模块在家搭一台，或者先拿本站测试服务器验证流动站配置。",
+      "en": "The Caster only relays — where the stream comes from is the base station’s job. Build one at home with an Armbian box plus an RTK module, or verify your rover configuration against the test server on this site first."
+    },
+    "338_4c7c45eb": {
+      "zh": "<a href=\"/rtk-base/\">→ RTK 基站搭建</a> · <a href=\"/test-caster/\">→ 免费 NTRIP Caster 测试服务器</a>",
+      "en": "<a href=\"/rtk-base/\">→ RTK base station setup</a> · <a href=\"/test-caster/\">→ Free NTRIP Caster test server</a>"
+    }
+  },
+  "title_en": "Build an NTRIP Caster: install 2RTK NTRIP Caster on a VPS, step by step | 2RTK",
+  "desc_en": "Stand up your own NTRIP Caster from scratch on a VPS with the open-source 2RTK NTRIP Caster (Python, web admin, Apache-2.0): server sizing, port and security-group setup, three install methods, first login, admin password, users, mountpoints, pushing from a base station, reading the sourcetable, rover connection, upgrades, backups, a security checklist and a troubleshooting table.",
+  "extras": {
+    "服务端教程": "Server guide",
+    "不想自建，点此去使用测试服务器": "No self-hosting? Use the test server instead",
+    "Server（源）": "Server (source)",
+    "基站侧，主动推": "base side, pushes",
+    "占用 1 个上行连接": "uses 1 uplink",
+    "Caster（中枢）": "Caster (hub)",
+    "收 1 份，发 N 份": "receives 1, sends N",
+    "鉴权 + 源表": "auth + sourcetable",
+    "Client（流动站）": "Client (rover)",
+    "主动拉": "pulls",
+    "按挂载点选流": "picks a stream by mountpoint",
+    "shell · 国内服务器（GitCode）": "shell · server in mainland China (GitCode)",
+    "shell · 海外服务器（GitHub）": "shell · overseas server (GitHub)",
+    "shell · Docker 快速试跑": "shell · quick Docker trial",
+    "shell · 带持久化": "shell · with persistence",
+    "shell · 源码运行": "shell · run from source",
+    "shell · 自检": "shell · self-check",
+    "shell · 中继测试": "shell · relay test",
+    "# 国内（腾讯云镜像，免登录）": "# mainland China (Tencent Cloud mirror, no login)",
+    "# 海外（Docker Hub）": "# overseas (Docker Hub)",
+    "# 先把配置模板抠出来": "# first extract the config template",
+    "# 然后改掉里面的 admin 密码": "# then change the admin password inside it",
+    "# 服务在跑没": "# is the service running",
+    "# 两个端口有没有在听": "# are both ports listening",
+    "# 期望 {\"status\":\"ok\",\"version\":\"2.3.4\",...}": "# expected {\"status\":\"ok\",\"version\":\"2.3.4\",...}",
+    "# 从公共源拉一路，转推到自己的 Caster": "# pull one public stream and relay it into your own Caster",
+    "shell · 读源表": "shell · read the sourcetable",
+    "http://你的域名:2101/": "http://YOUR-DOMAIN:2101/",
+    "SOURCETABLE 的实际返回（未在线挂载点不会出现）": "An actual SOURCETABLE response (offline mountpoints do not appear)",
+    "shell · 升级": "shell · upgrade",
+    "# 当初 clone 的目录": "# the directory you originally cloned into",
+    "# 先把 update.sh 自己更新到最新": "# first bring update.sh itself up to date",
+    "shell · 强制更新 / 指定源": "shell · force update / pick the source",
+    "# 不比版本，直接更": "# skip the version check, update directly",
+    "# 源码模式走 GitHub": "# source mode via GitHub",
+    "# 源码模式走 GitCode": "# source mode via GitCode",
+    "# Docker 模式走腾讯云镜像": "# Docker mode via the Tencent Cloud mirror",
+    "shell · 没有源码目录": "shell · no source directory",
+    "你的域名": "YOUR-DOMAIN",
+    "挂载点密码": "MOUNTPOINT_PASSWORD"
+  }
+}

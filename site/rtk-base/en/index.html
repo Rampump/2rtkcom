@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-alt-path="/rtk-base/">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Build your own RTK base station in four steps: Armbian box + RTK module + 2RTK Server | 2RTK</title>
+  <meta name="description" content="A complete walkthrough of building an RTK base station from scratch: an Armbian TV box, a base-capable RTK module and a sky-view antenna. Install 2RTK Server with one command, configure serial and your NTRIP Caster, verify the stream, then use the appendices for antenna choice and mounting, flashing Armbian, one-click coordinate calibration, relay mode, the built-in local Caster and radio output." />
+  <meta name="keywords" content="RTK基准站,自建RTK基准站,RTK基站搭建,Armbian,机顶盒刷Armbian,玩客云,树莓派,2RTK Server,LG290P,RTCM,NTRIP,Caster,基准站标定,数传电台" />
+  <meta name="author" content="2RTK" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta name="theme-color" content="#080b10" />
+  <link rel="canonical" href="__SITE_ORIGIN__/rtk-base/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="__SITE_ORIGIN__/rtk-base/" />
+  <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/rtk-base/en/" />
+  <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/rtk-base/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="2RTK" />
+  <meta property="og:title" content="Build your own RTK base station in four steps: Armbian box + RTK module + 2RTK Server | 2RTK" />
+  <meta property="og:description" content="A complete walkthrough of building an RTK base station from scratch: an Armbian TV box, a base-capable RTK module and a sky-view antenna. Install 2RTK Server with one command, configure serial and your NTRIP Caster, verify the stream, then use the appendices for antenna choice and mounting, flashing Armbian, one-click coordinate calibration, relay mode, the built-in local Caster and radio output." />
+  <meta property="og:url" content="__SITE_ORIGIN__/rtk-base/en/" />
+  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        var alt = root.getAttribute('data-alt-path');
+        var q = new URLSearchParams(location.search).get('lang');
+        var stored = null;
+        try { stored = localStorage.getItem('2rtk-lang'); } catch (e) { /* 隐私模式 */ }
+
+        var pref = (q === 'zh' || q === 'en') ? q : ((stored === 'zh' || stored === 'en') ? stored : null);
+        if (q === 'zh' || q === 'en') {
+          try { localStorage.setItem('2rtk-lang', q); } catch (e) {}
+        }
+
+        if (!pref) {
+          // 没有任何明确偏好：非中文浏览器看中文页时改送英文版
+          var browserZh = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0;
+          if (!browserZh && cur === 'zh' && alt) {
+            location.replace(alt + location.search + location.hash);
+          }
+          return;
+        }
+
+        // 有明确偏好：两个方向都跟随，避免「改回 ?lang=zh 没反应」
+        if (pref !== cur && alt) {
+          location.replace(alt + location.search + location.hash);
+        }
+      } catch (e) { /* 任何异常都保持当前语言，绝不白屏 */ }
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
+  <style>
+    /* 本页专用：章节分组横幅（主线 / 附篇） */
+    .band { margin: 56px 0 8px; padding-top: 26px; border-top: 1px solid var(--border); }
+    .band .band-kicker { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .band h2 { border: 0; padding: 0; margin: 0; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label="2RTK.COM home">2RTK<span class="brand-tld">.COM</span></a>
+      <span class="brand-sub">Free RTK base station map · Setup guides · NTRIP Caster</span>
+    </div>
+    <nav class="nav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/en/" class="is-current" aria-current="page">Base setup</a>
+      <a href="/caster/en/">Caster setup</a>
+      <a href="/about/en/">About</a>
+      <a href="/test-caster/en/">Test server</a>
+      <button id="langSwitch" class="lang-switch" type="button">中文</button>
+</nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Home base station · four steps</span>
+    <h1>Build your own RTK base station in four steps</h1>
+    <p class="lead">An old TV box flashed with Armbian, an RTK module that can enter base-station mode, and an antenna that can see the sky. Install the open-source <strong>2RTK Server</strong>, enter your Caster address, and your rover can get centimetre-level positioning the same day.</p>
+    <p class="lead" style="margin-top:10px">This page covers only <strong>from unboxing to output data</strong>, in four steps with no detours. Flashing, coordinate calibration, relay, the local Caster and radios are not on the main line — they live in the <a href="#manual">appendices</a>.</p>
+    <div class="chips">
+      <span class="chip">Armbian / Debian</span>
+      <span class="chip">512 MB RAM is enough</span>
+      <span class="chip">2RTK Server v3.1.3</span>
+      <span class="chip">RTCM 3.x</span>
+      <span class="chip">3 hardware photos + 6 UI screenshots</span>
+    </div>
+  </div>
+
+  <div class="doc">
+    <article class="prose">
+
+      <h2 id="what">First, what this program does</h2>
+      <p>Its job is simple: <strong>turn a GNSS module into an RTK base station that runs on its own</strong>. It reads RTCM 3 correction data from the module’s serial port, pushes it over the network to your Caster, and field controllers, drones, agricultural machinery and survey poles can use it.</p>
+      <p>Concretely it does this:</p>
+      <ul>
+        <li><strong>Reads the module and passes it on.</strong> Supports CH340, CP2102, FT232 style USB-to-serial adapters as well as modules with native USB.</li>
+        <li><strong>Three outputs, usable simultaneously.</strong> Push to a cloud NTRIP Caster; serve a local Caster on the box for the LAN; or feed corrections into a data radio.</li>
+        <li><strong>Gets the base coordinates right.</strong> Calibration drives the module through a whole command sequence by itself — connect to CORS, wait for a fix, average, write back — and restores the module if it fails.</li>
+        <li><strong>Rolls back on failure.</strong> If any step goes wrong the module returns to its pre-calibration state instead of being left half-configured.</li>
+        <li><strong>One web page for everything.</strong> Configuration, coordinates, satellites, logs and firmware checks are all clicks in a browser — no terminal needed.</li>
+      </ul>
+
+      <p>Three operating modes; during setup you will only use the first:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Mode</th><th>What it does</th><th>When to use it</th></tr></thead>
+          <tbody>
+            <tr><td><code>serial</code></td><td>Reads the module over serial and distributes it via NTRIP</td><td><strong>The normal running state of a base station</strong></td></tr>
+            <tr><td><code>relay</code></td><td>Pulls a stream from someone else’s Caster and re-publishes it</td><td>No module yet, or providing a backup for an existing base. See <a href="#relay">relay mode</a></td></tr>
+            <tr><td><code>none</code></td><td>Reads the module and displays locally, no output</td><td>Bench-testing a module. See <a href="#done">when you see this, the station is working</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>The whole chain has only five segments, and the box in the middle does no computing:</p>
+      <div class="flow flow-5">
+        <div class="node"><b>Antenna</b><span>outdoors   <br>needs sky view</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>RTK module</b><span>USB serial<br>emits RTCM 3</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Armbian box</b><span>runs 2RTK Server<br>3–5 W draw</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>your Caster</b><span>cloud / local<br>or radio</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>rover</b><span>controller / drone<br>machine / pole</span></div>
+      </div>
+      <p>An easy mistake: <strong>the module computes the coordinates, the box only moves bytes.</strong> The base coordinates in RTCM are broadcast by the module itself; the box neither edits nor guesses them. That is why the host requirements are so low — a 1 GHz ARM with 512 MB of RAM is enough.</p>
+
+      <h2 id="outline">The build: four steps</h2>
+      <p>Go in order; each step verifies itself, so you never have to guess backwards.</p>
+      <div class="flow flow-5">
+        <div class="node"><b>① Parts</b><span>box + module<br>+ USB cable + antenna</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>② Wiring</b><span>connect and power<br>antenna outdoors</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>③ Install</b><span>on the box<br>one command</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>④ Web config</b><span>serial + Caster<br>save & restart</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>data out</b><span>status page<br>RTCM flowing</span></div>
+      </div>
+
+      <div class="table-wrap compact">
+        <table>
+          <colgroup><col style="width:22%" /><col style="width:44%" /><col style="width:34%" /></colgroup>
+          <thead><tr><th>Step</th><th>What you do</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td><strong>① Gather the parts</strong></td><td>Box, module, cable, antenna — with Armbian already flashed</td><td>Desk</td></tr>
+            <tr><td><strong>② Wire up, mount the antenna</strong></td><td>Connect per the diagram, power up, put the antenna where it sees sky</td><td>Desk + outside the window</td></tr>
+            <tr><td><strong>③ Install 2RTK Server</strong></td><td>One command pasted on the box; it starts on boot afterwards</td><td>Box terminal</td></tr>
+            <tr><td><strong>④ Configure in the browser</strong></td><td>Pick the serial port, enter the Caster, save and restart, read the status page</td><td>Browser</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>The one prerequisite: the box must already run Linux.</strong> The stock Android cannot run this program. If your box is still on the factory system, read <a href="#host">appendix 2: flashing the box to Armbian</a> first, then come back to ① (gathering parts and wiring do not conflict — you can do both at once).</p>
+      </div>
+
+      <section id="s-step1">
+        <h2 id="step1">Step 1: gather the parts</h2>
+        <p>Just four things. Lay them out and take one photo:</p>
+
+        <figure class="fig">
+          <img src="/images/base/hw-01-materials.jpg" alt="实物图：整套硬件——机顶盒、RTK module、USB cable、四臂螺旋天线及带磁吸底座的馈线" loading="lazy" decoding="async" width="960" height="720" />
+          <figcaption>Left to right: <strong>the set-top box</strong> (Armbian already flashed), <strong>the RTK module</strong>, <strong>a USB data cable</strong>, and <strong>a four-arm helix antenna</strong> with a magnetic-base pigtail. This set is a <strong>temporary test</strong> configuration.</figcaption>
+        </figure>
+
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th>Part</th><th>What to check when choosing</th></tr></thead>
+            <tbody>
+              <tr><td>Set-top box</td><td>Any model that can run Armbian; 1 GB RAM and 8 GB storage (TF card or eMMC) is enough. Raspberry Pi and Orange Pi work the same way</td></tr>
+              <tr><td>RTK module</td><td>Must support base-station mode. <strong>LG290P is the only model validated on real hardware by this project</strong></td></tr>
+              <tr><td>USB cable</td><td><strong>It must be a data cable</strong> — a charge-only cable never shows up as a serial port</td></tr>
+              <tr><td>Antenna</td><td>Temporary testing: four-arm helix with magnetic base. Permanent install: a GNSS survey mushroom head on a mast; how to choose is in <a href="#antenna-outdoor">appendix 1: choosing an antenna</a></td></tr>
+              <tr><td>Power</td><td>A 5 V regulated supply. A poor supply makes the box reboot repeatedly and the module re-acquire satellites each time</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Temporary vs long-term: the parts differ</h3>
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th></th><th>Temporary test (validate today)</th><th>Long-term (fixed station)</th></tr></thead>
+            <tbody>
+              <tr><td>Antenna</td><td>Four-arm helix with magnetic base</td><td>GNSS survey mushroom head; a choke ring is better</td></tr>
+              <tr><td>Placement</td><td>Stuck outside the window, or on a ledge sticking out</td><td>Top of a mast on the roof or in open ground</td></tr>
+              <tr><td>Feedline</td><td>Its own short cable is fine</td><td>50 Ω low-loss coax, as short as possible, waterproofed connectors</td></tr>
+              <tr><td>Coordinates</td><td>Whatever the module self-converges to; get it working first</td><td>Calibrate properly, see <a href="#calibrate">getting the coordinates right</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s-step2">
+        <h2 id="step2">Step 2: connect it and put the antenna outdoors</h2>
+
+        <h3>First confirm one thing: the module must be in base-station mode</h3>
+        <p>This is the step most often skipped, yet it decides whether any data appears. Most modules ship as rovers; only after switching to base mode and giving it an accurate coordinate will it emit RTCM corrections. Otherwise the box reads a stream of position messages and the Caster receives nothing at all.</p>
+        <p>Two ways, pick one:</p>
+        <ul>
+          <li><strong>Survey and configure with the vendor tool.</strong> Use the module maker’s configuration software (Quectel QGNSS, u-blox u-center and the like), connect to the module, let it converge to a coordinate, then set the work mode to Base and the output to RTCM 3.x. Follow the vendor manual for the exact menus — they differ per vendor.</li>
+          <li><strong>Use this program’s one-click calibration.</strong> If you would rather not read the manual, take this path: after installing the program, open the calibration page, choose a method and press start; the program switches the mode, takes the coordinate and writes it back, leaving a properly configured base station. It requires the program to be installed (steps 3 and 4), so come back to this after installing. See <a href="#calibrate">appendix 3: getting the coordinates right (one-click calibration)</a>.</li>
+        </ul>
+        <p>The only real difference: with the vendor tool you do it by hand and see every step; this program’s calibration does the editing for you and also stores the coordinate in the system. Coordinate accuracy depends on how long you wait — tens of minutes gives decimetres; centimetres needs CORS or a longer observation.</p>
+
+        <p>Put the module into base mode first, then wire and power it. There is only one main connection; if the module has its own Type-C port, one USB data cable straight into the box is enough:</p>
+
+        <div class="code-block">
+          <div class="code-head"><span>Wiring order (module with its own USB port)</span></div>
+          <pre>  ┌──────────────┐   USB cable   ┌─────────────┐
+  │  Armbian    │ ─────────────► │ GNSS unit   │
+  │              │                │  (LG290P)   │
+  └──────────────┘                └──────┬──────┘
+                                         │ SMA
+                                         ▼
+                                  ┌─────────────┐
+                                  │  Antenna    │
+                                  │ outdoors    │
+                                  └─────────────┘</pre>
+        </div>
+
+        <div class="note">
+          <p><b>What if the module has no USB port?</b> Then you need a USB-to-serial adapter (CH340, CP2102 or FT232 all work): wire it with the module powered off — <code>TX → RX</code>, <code>RX → TX</code>, <code>GND → GND</code>, with <code>VCC</code> per the module datasheet — then plug the adapter into the box’s USB port. When buying the adapter, confirm it is 3.3 V level so you do not fry the module’s serial port.</p>
+        </div>
+
+        <figure class="fig">
+          <img src="/images/base/hw-03-wiring.jpg" alt="实物图：机顶盒、USB 线、RTK module、天线连好并加电，右侧拼接了螺旋天线放在窗外的画面" loading="lazy" decoding="async" width="960" height="720" />
+          <figcaption>Wired and powered: set-top box → USB data cable → RTK module → antenna pigtail. The inset on the right is the <strong>temporary test</strong> arrangement — a four-arm helix with a magnetic base stuck outside the window, sky straight above.</figcaption>
+        </figure>
+
+        <ol class="steps">
+          <li><h3>Place the antenna first, then power the box</h3> <p> The module needs to “see” satellites before it can produce data. A module on the desk might pick up seven or eight satellites all crowded in one direction, and the program then shows “satellites but no position” forever — the point where beginners most often blame the software. </p> <p> <strong>Temporary test:</strong> stick the magnetic base outside the window, or on a protruding ledge or air-conditioner unit, with no large reflective wall around.<br /> <strong>Running long-term:</strong> fix it to a mast on the roof or in open ground; the details are in <a href="#antenna-outdoor">appendix 1: choosing and mounting an antenna</a>. </p></li>
+          <li><h3>USB cable to the module, module to the box</h3> <p> If the module has its own Type-C or Micro-USB port, find a <strong>data cable</strong>, plug one end into the module and the other into the box’s USB port — that is all. Screw the antenna pigtail onto the module’s SMA connector until fully seated; do not just rest it on. </p> <p> Only modules <strong>without</strong> a USB port (pin header or GH connector only) need a USB-to-serial board; wiring is in the note above. </p> <p>Then confirm on the box that the system sees the port:</p> <div class="code-block"> <div class="code-head"><span>shell · check whether the serial port appeared</span></div> <pre>ls -l /dev/ttyUSB* /dev/ttyACM*</pre> </div> <div class="code-block"> <div class="code-head"><span>Example output</span></div> <pre>crw-rw---- 1 root dialout 188, 0 Nov 11 05:20 /dev/ttyUSB0</pre> </div> <p> <code>ttyUSB0</code> is a USB-to-serial chip (CH340, CP2102 and similar); <code>ttyACM0</code> is a module with native USB that enumerates directly. Both names are normal — remember which one you have. </p> <p> If nothing appears, check in order: swap the <strong>data cable</strong> (many charge cables carry only power), try another USB port, and run <code>dmesg | tail -20</code> to see whether the system reacted the moment you plugged it in. </p></li>
+          <li><h3>Finally, the network cable and power</h3> <p> Power up the box and plug in the network cable (or join Wi-Fi). Wait a minute or two, find its IP in the router’s admin page — you will need it for the configuration page shortly. </p></li>
+        </ol>
+
+        <div class="warn">
+          <p><b>Outside the window is only for verifying that the program works, never a long-term arrangement.</b> A magnetic base clamped to the window frame shifts in the wind, and glass plus wall block a large chunk of low-elevation satellites — the satellite count stays low and the fix comes and goes.</p>
+          <p>For permanent use the antenna must move to the roof or open ground, fixed to a mast. After moving it, <strong>every previously calibrated coordinate is void</strong> — survey again at the new position, see <a href="#calibrate">appendix 3: getting the coordinates right</a>.</p>
+        </div>
+      </section>
+
+      <section id="s-step3">
+        <h2 id="step3">Step 3: install with one command on the box</h2>
+        <p>The project is open source at <a href="https://gitcode.com/rampump/NTRIPserver" target="_blank" rel="noopener">gitcode.com/rampump/NTRIPserver</a> — faster than GitHub from mainland China, and the script falls back to GitHub anyway. SSH into the box, or attach a keyboard and monitor and open a terminal, then paste this line:</p>
+
+        <div class="code-block">
+          <div class="code-head"><span>shell · one-command install (GitCode first, GitHub fallback)</span></div>
+          <pre>sudo apt-get install -y git &amp;&amp; sudo rm -rf /tmp/2rtk-install &amp;&amp; (sudo git clone --depth 1 https://gitcode.com/rampump/NTRIPserver.git /tmp/2rtk-install || (sudo rm -rf /tmp/2rtk-install &amp;&amp; sudo git clone --depth 1 https://github.com/Rampump/2RTKserver.git /tmp/2rtk-install)) &amp;&amp; sudo bash /tmp/2rtk-install/install.sh</pre>
+        </div>
+
+        <p>The script does the following in order, unattended:</p>
+        <ol>
+          <li>Installs system dependencies (<code>python3</code>, <code>python3-venv</code>, <code>python3-pip</code>).</li>
+          <li>Creates a virtualenv at <code>/opt/2RTKserver/venv</code> and installs requirements from <code>requirements.txt</code>.</li>
+          <li>Copies the program to <code>/opt/2RTKserver/</code>.</li>
+          <li>Registers and starts the <code>2rtkserver</code> systemd service — <strong>it starts on boot afterwards, with nothing to launch by hand</strong>.</li>
+        </ol>
+
+        <figure class="fig ui">
+          <img src="/images/base/install-01-deps.webp" alt="终端截图：安装脚本正在安装系统依赖" loading="lazy" decoding="async" width="1400" height="1474" />
+          <figcaption>Installing dependencies. On a weak ARM box this takes several minutes; appearing stuck is normal.</figcaption>
+        </figure>
+
+        <figure class="fig ui">
+          <img src="/images/base/install-02-done.webp" alt="终端截图：安装完成，末尾输出访问地址" loading="lazy" decoding="async" width="1400" height="1056" />
+          <figcaption>Installation complete. The URL is printed at the end — that is the page you open in the next step.</figcaption>
+        </figure>
+
+        <p>To confirm the service really came up, run:</p>
+        <div class="code-block">
+          <div class="code-head"><span>shell · check service status</span></div>
+          <pre>systemctl status 2rtkserver</pre>
+        </div>
+        <p>If it says <code>active (running)</code>, carry on. If <code>failed</code>, check <code>journalctl -u 2rtkserver -n 50</code> first; the usual cause is a Python version that is too old — on Debian 11 / Ubuntu 22.04 or newer you will basically never hit it.</p>
+      </section>
+
+      <section id="s-step4">
+        <h2 id="step4">Step 4: open the page, configure serial and Caster</h2>
+        <p>From a computer or phone on the same network, open in a browser:</p>
+        <dl class="kv">
+          <div class="kv-row"><dt>Web UI</dt><dd><code>http://box-ip:5757</code></dd></div>
+          <div class="kv-row"><dt>Fixed address</dt><dd><code>http://2rtk.local:5757</code> (Android phones do not resolve <code>.local</code>; use the IP)</dd></div>
+          <div class="kv-row"><dt>Default account</dt><dd><code>admin</code> / <code>admin</code> — <span class="tag tag-bad">change it right after logging in</span></dd></div>
+        </dl>
+
+        <figure class="fig ui">
+          <img src="/images/base/web-01-login.webp" alt="登录页截图：用户名和密码输入框" loading="lazy" decoding="async" width="2800" height="2000" />
+          <figcaption>The login page. Default is <code>admin</code> / <code>admin</code>; the first thing to do after logging in is change the password.</figcaption>
+        </figure>
+
+        <p>After logging in, go to <strong>Settings</strong> in the left nav; the page URL is <code>/config</code>. Fill in four blocks in order.</p>
+
+        <h3>① Set the mode to <code>serial</code></h3>
+        <figure class="fig wide">
+          <img src="/images/base/web-05-config-serial.webp" alt="运行设置页截图：Mode 与 Serial 两块，模式此时还是 none" loading="lazy" decoding="async" width="1628" height="398" />
+          <figcaption>Mode and Serial are at the top of the page. The mode is still <code>none</code>, so nothing has happened yet.</figcaption>
+        </figure>
+        <p><code>serial</code> means: read the module over serial and distribute it via NTRIP. This is the only mode a base station needs.</p>
+
+        <h3>② Choose the serial port</h3>
+        <p>Click “Scan serial ports”; the program enumerates every serial device on the system and fills the ones it recognises into the dropdown:</p>
+        <figure class="fig wide">
+          <img src="/images/base/web-06-scan-ports.webp" alt="扫描串口截图：识别到的端口出现在下拉框里" loading="lazy" decoding="async" width="1628" height="398" />
+          <figcaption>After scanning, the detected port appears in the dropdown — just select it.</figcaption>
+        </figure>
+        <p>If you know the port you can also type <code>/dev/ttyUSB0</code> or <code>/dev/ttyACM0</code> directly — the one you saw with <code>ls</code> in step 2.</p>
+
+        <h3>③ Enter the baud rate</h3>
+        <figure class="fig wide">
+          <img src="/images/base/web-07-serial-filled.webp" alt="运行设置页截图：串口与波特率已填好" loading="lazy" decoding="async" width="1628" height="398" />
+          <figcaption>This example uses <code>/dev/ttyUSB0</code> + 115200 — the port physically plugged into the box.</figcaption>
+        </figure>
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th>Module</th><th>Typical baud rate</th></tr></thead>
+            <tbody>
+              <tr><td>Quectel LG290P</td><td>115200 or 460800</td></tr>
+              <tr><td>u-blox ZED-F9P</td><td>38400 (irrelevant when using a native USB port)</td></tr>
+              <tr><td>Unicore UM980</td><td>115200</td></tr>
+              <tr><td>Quectel LC29H</td><td>115200</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Not sure? Enter 115200. It must be correct for data to flow; with the wrong value not a single byte moves on the status page.</p>
+
+        <h3>④ Enter the cloud Caster</h3>
+        <p>Scroll down the same page to the <em>NTRIP Caster Upload</em> block. Five fields:</p>
+
+        <figure class="fig wide">
+          <img src="/images/base/web-08-output-caster.webp" alt="Settings 页面中的上游 NTRIP Caster 配置区域" loading="lazy" decoding="async" width="1628" height="467" />
+          <figcaption>The upstream Caster block. <strong>It is off by default</strong> — remember to flip the switch after filling it in.</figcaption>
+        </figure>
+
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+            <tbody>
+              <tr><td>Address</td><td>The Caster’s domain or IP. Your own server if self-hosted; whatever RTK2GO gives you if using theirs</td></tr>
+              <tr><td>Port</td><td>Usually <code>2101</code>; a few services use another — follow what they give you</td></tr>
+              <tr><td>Mountpoint</td><td>The name your base has on the Caster. Rovers find the base by this name</td></tr>
+              <tr><td>Username / password</td><td>The <strong>source account</strong> the Caster issued you — not a rover account; the permissions differ, so do not mix them up</td></tr>
+              <tr><td>Upload interval</td><td>How many seconds between pushes. The default is fine unless the Caster explicitly asks otherwise</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>No Caster to push to? Two options: validate the chain with <a href="/test-caster/">2RTK’s free test server</a>, or build your own — see <a href="/caster/">building an NTRIP Caster</a>. For LAN-only use you can also enable the box’s built-in local Caster, see the <a href="#local-caster">appendices</a>.</p>
+
+        <h3>⑤ Save, restart, watch the numbers move</h3>
+        <p>Fill everything in, scroll to the bottom and save; the page restarts the service. Then go back to the <strong>status page</strong> (home, <code>/</code>) and within 10–20 seconds you should see:</p>
+        <ol>
+          <li>The satellite count climbing, usually twenty or thirty;</li>
+          <li>A computed position with real latitude and longitude values;</li>
+          <li>The RTCM output block listing message types such as <code>1005</code>, <code>1074</code>, <code>1094</code>, <code>1114</code>, <code>1124</code>, <code>1134</code>;</li>
+          <li>The Caster row’s connection status lit up.</li>
+        </ol>
+      </section>
+
+      <section id="s-done">
+        <h2 id="done">When you see this, the station is working</h2>
+        <p>The status page is the program’s main view; day to day it is all you need. Mode, serial port, satellite count, position, RTCM output and uptime are all on it, pushed over WebSocket — the numbers tick by themselves, no refresh.</p>
+
+        <figure class="fig ui">
+          <img src="/images/base/web-03-status-overview.webp" alt="状态页截图：模式、卫星数、位置和 RTCM 输出" loading="lazy" decoding="async" width="2800" height="1640" />
+          <figcaption>A healthy status page: mode <code>serial</code>, dozens of satellites, a position, RTCM being broadcast.</figcaption>
+        </figure>
+
+        <div class="fig-grid">
+          <figure class="fig ui">
+            <img src="/images/base/web-04-satellites.webp" alt="状态页卫星卡片：已跟踪卫星数与各星座分布" loading="lazy" decoding="async" width="740" height="746" />
+            <figcaption>The satellite card: tracked / visible counts per constellation.</figcaption>
+          </figure>
+          <figure class="fig ui">
+            <img src="/images/base/web-05-caster-cards.webp" alt="状态页出口卡片：上游 Caster 与本地 Caster 的连接状态" loading="lazy" decoding="async" width="740" height="594" />
+            <figcaption>The output card: one status light per output.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/web-06-log.webp" alt="状态页系统日志：最近的连接、断开与报错" loading="lazy" decoding="async" width="2280" height="516" />
+          <figcaption>Below that is the system log. Look here first when something breaks — it records every connection, disconnection and error in time order.</figcaption>
+        </figure>
+
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th>Symptom</th><th>Check first</th></tr></thead>
+            <tbody>
+              <tr><td>Satellite count is 0</td><td>Wrong serial port or baud rate. Go back to step 4 ②③ — it only counts if both are right</td></tr>
+              <tr><td>Satellites but no position</td><td>The antenna is blocked. Move it outside the window or to the roof and give it a minute or two to re-acquire</td></tr>
+              <tr><td>Position but Caster not lit</td><td>One of address / port / mountpoint / source account is wrong, or that mountpoint is already taken by someone else on the Caster</td></tr>
+              <tr><td>Everything normal but the rover never fixes</td><td>The rover is on the wrong mountpoint, or is too far from the base (accuracy degrades beyond 20–30 km)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tip">
+          <p><b>That completes the main line.</b> The coordinate is still a rough value computed by the module, decimetres to metres — for centimetre work such as auto-steer or stakeout you need it calibrated, see the next section.</p>
+        </div>
+      </section>
+
+      <div class="band">
+        <span class="band-kicker">Reference · later chapters</span>
+        <h2 id="manual">Appendices</h2>
+      </div>
+
+      <section id="s-antenna-outdoor">
+        <h2 id="antenna-outdoor">Appendix 1: choosing, mounting and accepting an antenna</h2>
+        <p>The antenna is the part most easily fudged in this system: it has no screen, reports no errors and never appears in the log, yet it decides eight-tenths of how many satellites the base sees and how stable the coordinate is. This section covers three things in order — <strong>how to choose before buying</strong>, <strong>what matters while mounting</strong>, and <strong>how to judge the result afterwards</strong>.</p>
+
+        <h3>Before buying: active or passive</h3>
+        <p>A passive antenna is only the radiating element, so all the loss between antenna and module lands on the receiver. An active antenna adds a low-noise amplifier (LNA) inside the antenna housing, amplifying the signal in place before it travels the long cable. The difference: <strong>with the amplifier ahead of the feedline, cable loss no longer directly degrades the system noise figure.</strong></p>
+        <p>As a buying rule that reduces to one sentence: <strong>if the feedline is longer than 10 cm, go active.</strong> A base antenna on the roof with the box indoors and a dozen metres of cable between them leaves no doubt — it must be active. The cost is a little extra current (3–20 mA), fed up the coax from the module’s RF port, so no extra wire.</p>
+
+        <figure class="fig">
+          <img src="/images/base/ant-01-active-chain.webp" alt="示意图：有源天线内部的 LNA 位于馈线之前，接收机端还有第二级 LNA" loading="lazy" decoding="async" width="1400" height="492" />
+          <figcaption>The signal chain of an active antenna: element → LNA (inside the housing) → coax → LNA at the receiver. System noise is set by the first stage, so moving the amplifier into the antenna housing beats any remedy at the receiver end. (Source: u-blox UBX-15030289 R03)</figcaption>
+        </figure>
+
+        <p>The second trap is how gain is quoted. <strong>A vendor stating only “40 dB total gain” gives you an unusable number.</strong> Active antenna gain is the sum of two parts: the antenna’s own gain (dBic) plus the amplifier gain (dB). A “hot amplifier, poor element” combination still shows a handsome total, but the energy arriving at the element was never there and cannot be added later. Ask for these three numbers:</p>
+
+        <div class="table-wrap compact">
+          <table>
+            <colgroup><col style="width:32%" /><col style="width:30%" /><col style="width:38%" /></colgroup>
+            <thead><tr><th>Spec</th><th>Pass mark</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Antenna gain (dBic)</td><td>Above 4 dBic is good</td><td>This is the energy the element actually captures; no amplifier can add it</td></tr>
+              <tr><td>LNA gain (dB)</td><td>15 dB is enough; no need to exceed 26 dB</td><td>15 dB covers 5 m of feedline; more is meaningless for the module</td></tr>
+              <tr><td>LNA noise figure (NF)</td><td>Below 2 dB</td><td>System noise is set by the first stage, so this matters more than gain</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>More amplifier is not always better: a short feedline with 35 dB or more can saturate the module’s front end, showing up as “all satellites present but C/N0 will not rise”, or in bad cases no satellites at all.</p>
+
+        <h3>Four antenna types, pick one</h3>
+        <div class="table-wrap compact">
+          <table>
+            <colgroup><col style="width:26%" /><col style="width:36%" /><col style="width:38%" /></colgroup>
+            <thead><tr><th>Type</th><th>Strengths</th><th>Weaknesses / where it fits</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Four-arm helix</strong><br />(the one you have)</td><td>Omnidirectional, no aiming; cheap and rugged</td><td>Low gain, and it collects surrounding reflections too. Use it for temporary tests, not permanent stations</td></tr>
+              <tr><td><strong>Ceramic patch / survey mushroom head</strong></td><td>High gain over the upper hemisphere, so low-elevation satellites come in; very stable on a proper metal ground plane</td><td>Must sit level; performance depends on the ground plane beneath. The default for permanent base stations</td></tr>
+              <tr><td><strong>Choke-ring antenna</strong><br />(disc or multi-ring)</td><td>Suppresses ground-reflected multipath, stable phase centre</td><td>Expensive, heavy, large. Only worth it for survey stations needing centimetre repeatability</td></tr>
+              <tr><td><strong>The module’s own small ceramic patch</strong></td><td>Tiny and very cheap</td><td>Linear polarisation throws away 3 dB, few satellites, heavy drift. Do not use it on a base</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>One counter-intuitive point about helix antennas deserves its own paragraph: in cluttered surroundings a helix often “sees more satellites” because it receives from all directions. But most of the extras are <strong>reflections</strong> with uncertain paths, and they make the solution worse — <strong>more satellites is not a better fix</strong>. A permanent base wants a clean upper hemisphere, which is why it ends up on a mushroom head: not because it sees more, but because what it sees is clean.</p>
+
+        <h3>Placement: start with these rules</h3>
+        <p>An RTK base antenna is not like a TV antenna: it wants <strong>the whole sky</strong>, not one direction. So judge a position only by these:</p>
+        <ul>
+          <li><strong>The antenna face lies flat, it does not “look at” anything.</strong> Patch and mushroom antennas must be <strong>parallel to the horizon</strong> facing straight up; tilted mounting cuts half the sky away yourself.</li>
+          <li><strong>No obstruction above 10° elevation.</strong> Walls, trees, billboards, solar panels all count.</li>
+          <li><strong>It will not move after installation.</strong> Move the antenna one centimetre and the base coordinate is wrong by one centimetre, permanently.</li>
+          <li><strong>Keep away from metal and high-power equipment.</strong> Rooftop water tanks, air-conditioner units and lightning rods all affect the signal.</li>
+        </ul>
+
+        <figure class="fig">
+          <img src="/images/base/ant-06-placement-choices.webp" alt="示意图：三组天线摆放的对与错——车顶对车内、楼顶立杆对女儿墙边、卡车顶对货箱之后" loading="lazy" decoding="async" width="1400" height="1224" />
+          <figcaption>The left column is recommended, the right column is “only if you have no choice”. Of the three pairs the middle one matters most for a base: the antenna must clear the roof and stay away from taller buildings nearby. The right-hand arrangement — a mast inside the parapet, tight against a tall building — blocks the same sky and additionally collects a pile of reflections. The car and truck pairs follow the same logic: through glass, through a cargo box wall, the signal simply does not arrive. (Source: u-blox UBX-15030289 R03)</figcaption>
+        </figure>
+
+        <h3>The proper rooftop installation</h3>
+        <figure class="fig">
+          <img src="/images/base/hw-02-antenna-mount.webp" alt="实物图：GNSS 测量蘑菇头天线在室外立杆上的永久固定示范" loading="lazy" decoding="async" width="960" height="720" />
+          <figcaption>This is how a permanent base is mounted: a mushroom antenna screwed onto the top of a mast, the mast fixed to load-bearing structure, the whole thing rigid. Not the same as the magnetic-base helix in your hand.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li><h3>Find load-bearing structure, not railings</h3> <p> The inner face of a parapet, the outer wall of a stairwell, a water-tank frame — fixed concrete or solid brick. Railings, corrugated steel and ventilation ducts are out; they sway in any wind. </p></li>
+          <li><h3>Plumb mast, expansion bolts into the wall</h3> <p> Galvanised steel or aluminium tube 40–50 mm in diameter, one to one and a half metres long. Fix it with expansion bolts and a bracket — not a clamp gripping another pipe. The mast top must <strong>clear the parapet by at least half a metre</strong>, otherwise the wall still blocks low-elevation satellites. </p></li>
+          <li><h3>Screw the antenna on, seal the threads</h3> <p> A mushroom antenna has a 5/8-inch or M8 threaded hole in its base; screw it onto the adapter at the mast top. Waterproof the threads and connector completely — the number one killer of outdoor base stations is water ingress, not software. </p></li>
+          <li><h3>Run the feedline down with a drip loop</h3> <p> Where the feedline comes down and before it enters the building, loop it downward (a drip loop) so rain cannot run along the cable indoors. Use low-loss coax such as LMR400, keep the run under 10 metres where possible, and waterproof every connector. </p></li>
+          <li><h3>Lightning protection and grounding</h3> <p> If the antenna stands above surrounding buildings, provide an air termination: fit a coaxial surge arrestor, ground the housing, and aim for earth resistance below 4 Ω. If that is too much trouble, at minimum <strong>unplug the feedline when it thunders</strong> — that beats everything else. </p></li>
+        </ol>
+
+        <h3>The metal underneath: how big a ground plane is enough</h3>
+        <p>A patch antenna does not work alone; it rides on a piece of metal called the ground plane. That plane is not just a ground connection — it determines the antenna’s gain, how clean the polarisation is and how strong the back lobe gets. Which is why the round base a mushroom head ships with is not decoration but part of the antenna: <strong>do not remove it, do not swap in a smaller one</strong>.</p>
+
+        <figure class="fig">
+          <img src="/images/base/ant-02-patch-placement.webp" alt="示意图：贴片天线摆在地盘正中、略偏、贴边三种情况的对比" loading="lazy" decoding="async" width="1400" height="517" />
+          <figcaption>The same patch sits best in the middle of the plane; slightly off-centre is tolerable, but at the edge the antenna is effectively cut in half — gain drops, the pattern skews, the back lobe grows. (Source: u-blox UBX-15030289 R03)</figcaption>
+        </figure>
+
+        <figure class="fig">
+          <img src="/images/base/ant-03-groundplane.webp" alt="曲线图：地平面尺寸与天线增益、轴比的关系" loading="lazy" decoding="async" width="1371" height="556" />
+          <figcaption>The horizontal axis is ground-plane side length. Left: gain rises with plane size then flattens quickly; right: axial ratio (how close the polarisation is to ideal circular) is lowest around 50 mm and worsens beyond that. So bigger is not better — <strong>50×50 to 70×70 mm is the sweet spot for a bare patch</strong>. (The source page misprints the last axis label as 200 mm; per the text it should be 110 mm — a documentation typo that does not change the conclusion.)</figcaption>
+        </figure>
+
+        <p>A ground plane that is too small has another side effect: the back lobe grows and the lower half starts receiving too — exactly the multipath reflected from ground and walls. Which explains why permanent stations happily use a bulky choke-ring unit: the ring of slots is there to shut the lower hemisphere off.</p>
+
+        <h3>Interference: what makes it deaf</h3>
+        <p>By the time a GPS signal reaches the ground it is more than ten dB below thermal noise, which makes it extremely sensitive to strong signals nearby. The figure below shows the same thing from two angles: the top zooms to around 1575 MHz, where an interference spike tens of dB above the signal sits right on frequency; the bottom widens to 0–2000 MHz, revealing the cellular bands (850 / 900 / 1800 / 1900) several orders of magnitude above GPS.</p>
+
+        <figure class="fig">
+          <img src="/images/base/ant-05-jamming.webp" alt="频谱示意图：上为落在 GPS 频点上的带内干扰，下为手机基站等带外强信号" loading="lazy" decoding="async" width="1400" height="819" />
+          <figcaption>Top: in-band interference sitting directly on 1575 MHz. Bottom: out-of-band interference from cellular, Wi-Fi and the like, which can saturate the front end from close enough. Note how short the little blue GPS bar is. (Source: u-blox UBX-15030289 R03)</figcaption>
+        </figure>
+
+        <p>On your own roof, these are the things to watch for:</p>
+        <div class="table-wrap compact">
+          <table>
+            <colgroup><col style="width:34%" /><col style="width:66%" /></colgroup>
+            <thead><tr><th>Interferer</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td>Cellular / 4G base antennas</td><td>They can transmit 2 W while the module’s RF input tolerates −5 dBm. Too close and no filter can save you</td></tr>
+              <tr><td>Rooftop routers, cameras, walkie-talkies</td><td>Off the GPS band, but strong signals still saturate the front end — showing up as a drop in satellites overall</td></tr>
+              <tr><td>Switching supplies, inverters, solar controllers</td><td>Broadband noise; the closer the antenna the worse, the kind of “invisible but constantly losing points”</td></tr>
+              <tr><td>The box itself, USB 3.0 drives</td><td>CPU clock harmonics reach 1.5 GHz and can exceed the noise floor</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A quantified rule: <strong>keep the antenna more than a metre from these devices and they essentially stop mattering</strong>. If a metre is impossible, raise the mast — raising is far cheaper and more reliable than filtering.</p>
+
+        <h3>Antenna height: what is actually measured</h3>
+        <p>A concept worth getting straight: the coordinate in RTCM is <strong>not</strong> the foot of the mast and not the roof surface, but the antenna’s <strong>phase centre (APC)</strong> — a virtual point inside the antenna that shifts a few millimetres with the incidence angle.</p>
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th>Your coordinate refers to</th><th>How to get to the phase centre</th></tr></thead>
+            <tbody>
+              <tr><td>A ground control point (mark centre)</td><td>Add the antenna height: measure from the control point to the antenna reference point (ARP), then add the phase-centre offset from the antenna datasheet</td></tr>
+              <tr><td>Mast top (antenna base)</td><td>Add the phase-centre height from the datasheet, typically a few centimetres</td></tr>
+              <tr><td>An antenna position someone surveyed directly with a rover</td><td>Already the phase centre; use it as is</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn">
+          <p><b>Measure vertical height, never slant height.</b> A slant measurement times a cosine adds one more conversion and one more chance to err. Measure twice and have someone else check — a few centimetres of error is a few centimetres of systematic error in RTK, and it cannot be fixed afterwards.</p>
+        </div>
+
+        <h3>Accepting the installation: look only at C/N0</h3>
+        <p>Once everything is mounted, resist the urge to look at coordinates — look at <strong>C/N0</strong> (carrier-to-noise ratio, in dBHz). It is the only number that directly tells you whether this antenna is any good, and every satellite message the module reports carries it. This program’s status page shows the satellite <strong>count</strong> but not per-satellite strength; for that, connect the vendor tool (u-center, QGNSS and similar) and open the satellite C/N0 list.</p>
+        <div class="table-wrap compact">
+          <table>
+            <colgroup><col style="width:38%" /><col style="width:62%" /></colgroup>
+            <thead><tr><th>Average C/N0 of the strongest satellites</th><th>Verdict</th></tr></thead>
+            <tbody>
+              <tr><td>Above 50 dBHz</td><td>Excellent. Antenna, position and feedline are all right</td></tr>
+              <tr><td>Around 47</td><td>Normal for an off-the-shelf active antenna; a pass</td></tr>
+              <tr><td>Above 44</td><td>The pass mark. Below this the module cannot reach its rated performance</td></tr>
+              <tr><td>40～44</td><td>Barely usable — check obstructions, whether connectors are tight, whether the antenna is tilted</td></tr>
+              <tr><td>Below 40</td><td>A problem. Suspect the antenna and feedline first, not the module</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Compare the <strong>average of the strong, high-elevation satellites</strong>; do not apply an all-sky average — the low-elevation ones are naturally weak and will skew the conclusion.</p>
+        <p>To find out how much sky a position actually blocks, numbers will not tell you — you have to draw it. Record <strong>12 hours</strong> with u-center’s Sky View, rotate the antenna <strong>180° horizontally</strong>, record another 12 hours; only both halves together give the full north-south sky view. Below are two devices recorded on the same day:</p>
+
+        <figure class="fig">
+          <img src="/images/base/ant-04-skyview.webp" alt="对比图：遮挡重的天线巡天图（大片空洞）与遮挡少的天线巡天图（整圈有信号）" loading="lazy" decoding="async" width="1400" height="503" />
+          <figcaption>Left: a poorly chosen position — a large empty sector to the north, half the sky wasted. Right: little obstruction, signal all the way round; greener means stronger. (Source: u-blox UBX-15030289 R03)</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Cold start 30–40 seconds</strong>: with a good sky view, that is power-on to first fix (average over a dozen attempts).</li>
+          <li><strong>C/N0 jumping around</strong>: check the connectors first. Screw SMA fully home and waterproof every outdoor joint — that helps more than changing antennas.</li>
+        </ul>
+        <div class="tip">
+          <p><b>In one line: if the installation fails the test, suspect the antenna and feedline first.</b> No receiver, however expensive, rescues a bad antenna — it is the opening line of that u-blox document, and the one worth remembering on a roof.</p>
+        </div>
+      </section>
+
+      <section id="s-host">
+        <h2 id="host">Appendix 2: flashing the box to Armbian</h2>
+        <p>Boxes ship with Android, and 2RTK Server only runs on Linux. Once flashing succeeds everything afterwards is mouse clicks, so this step is worth time spent picking the right image.</p>
+
+        <h3>1. Identify the model, find the right image</h3>
+        <p>Open it up and read the SoC marking, or look up the SoC for the box model. With the SoC in hand, find the board on Armbian’s <em>Download</em> page. For boards without an official target, such as the OneCloud (S805), use a community-maintained Armbian image; a Raspberry Pi is easiest of all — official Raspberry Pi OS 64-bit works too, since 2RTK Server only needs a Debian family plus Python 3.8 or newer.</p>
+
+        <h3>2. Write the image</h3>
+        <p>Use balenaEtcher or Rufus to write the <code>.img</code> to an SD card or USB stick — fewer pitfalls than <code>dd</code> on the command line. Some Amlogic boxes need the vendor’s USB burning tool, or a short-circuit to enter flashing mode first; follow community posts for this, since tutorials for the same model are broadly interchangeable.</p>
+
+        <h3>3. First boot</h3>
+        <p>Insert the card, plug in the network cable, power up. Wait two or three minutes, find its IP in the router admin page, then SSH in (Armbian asks you to change the root password and create a normal user on first login). Then confirm three things:</p>
+        <div class="code-block">
+          <div class="code-head"><span>shell · environment self-check</span></div>
+          <pre>uname -m                 <span class="cmt"># should be aarch64 or armv7l</span>
+python3 --version        <span class="cmt"># 3.8 or newer</span>
+df -h /                  <span class="cmt"># keep at least 2 GB free</span>
+free -m                  <span class="cmt"># 512 MB runs it, 1 GB is safer</span></pre>
+        </div>
+        <p>If all three check out, go back to <a href="#step1">step 1: gather the parts</a>.</p>
+
+        <div class="note">
+          <p><b>Bricked it?</b> Amlogic boxes are almost always recoverable: re-enter flashing mode with the short-circuit trick and use USB_Burning_Tool. Do not throw it away — search the model plus “unbrick” first.</p>
+        </div>
+      </section>
+
+      <section id="s-calibrate">
+        <h2 id="calibrate">Appendix 3: getting the coordinates right (one-click calibration)</h2>
+        <p>By step 4 the station is producing data, but the coordinate it broadcasts is probably inaccurate — either a metre-level self-converged value from the module or something typed hastily into the vendor software. <strong>A base coordinate off by a metre puts every rover off by a metre</strong>, and no software fixes that afterwards.</p>
+        <p>This is what 2RTK Server adds over “configure the module with the vendor tool and be done”: the program drives the module through a whole command sequence itself — switch to rover, connect to CORS, wait for a fix, average, write back, switch to base — and restores the module on failure. You only pick a method on the web page and press start.</p>
+        <div class="note">
+          <p><strong>Keep two things apart.</strong> “Make the module a base station” is a <strong>mode</strong> question — Base or Rover. “Calibration” is a <strong>coordinate</strong> question — which point the base claims to stand on. Calibration handles only the latter; the mode was already settled by <code>serial</code> in step 4.</p>
+        </div>
+        <p><strong>The order is up to you.</strong> Do it now, or let the station run on a rough coordinate for a few days and calibrate later. The one requirement: the antenna must already be firmly fixed and must not move during the process.</p>
+
+        <h3>Four methods, pick one</h3>
+        <figure class="fig ui wide">
+          <img src="/images/base/cal-04-methods.webp" alt="标定页面截图：四种标定方式的选项" loading="lazy" decoding="async" width="2200" height="836" />
+          <figcaption>The four methods on the calibration page (<code>/calibrate</code>). Choose one and press start; the program runs the whole flow itself.</figcaption>
+        </figure>
+        <p>The four differ in one thing: <strong>where the coordinate comes from</strong> — from CORS, from the module’s own long averaging, from someone else’s survey, or typed in by you. The actions afterwards are identical: write the coordinate into the module, then switch it back to base.</p>
+
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th>Method</th><th>Coordinate source</th><th>Suits</th><th>Accuracy</th></tr></thead>
+            <tbody>
+              <tr><td><strong>① CORS one-click fix</strong></td><td>Differential solution from a known CORS / NTRIP service</td><td>Modules supporting both Rover and Base mode (e.g. LG290P)</td><td>Centimetres; accuracy and datum set by the CORS</td></tr>
+              <tr><td><strong>② Survey-in only</strong></td><td>The module’s own long static average</td><td>Any module that can act as a rover alone; no CORS account</td><td>Decimetres; seconds to tens of minutes</td></tr>
+              <tr><td><strong>③ External coordinate</strong></td><td>A result already calibrated by another module or station</td><td>You have a known coordinate surveyed repeatedly at this point, or several modules share one point</td><td>Equal to the accuracy of the referenced coordinate</td></tr>
+              <tr><td><strong>④ Manual entry</strong></td><td>Numbers you type in</td><td>Coordinate comes from a survey drawing or control-point schedule</td><td>Depends entirely on the data — a typo makes everything wrong</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>① CORS one-click fix: the program walks the whole round for you</h4>
+        <p>This is the most accurate path and the one the program executes most completely. It requires <strong>a module supporting both rover and base modes</strong> — the LG290P is one, and the only model validated on real hardware. What the program actually does:</p>
+        <div class="flow flow-5">
+          <div class="node"><b>① Switch to rover</b><span>module as Rover<br>ready for corrections</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><b>② Connect CORS</b><span>log into NTRIP<br>subscribe mountpoint</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><b>③ Wait for a fix</b><span>single fix<br>converge to Fixed</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><b>④ Survey</b><span>average under Fixed<br>centimetre point</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><b>⑤ Write back, switch Base</b><span>coordinate into module<br>RTCM starts flowing</span></div>
+        </div>
+        <p>So the only thing you need to prepare is <strong>a working CORS account, or NTRIP Caster site details</strong> — address, port, account, password, mountpoint. <strong>The resulting accuracy and datum are entirely determined by that correction source</strong>: connect to a provincial CGCS2000 CORS and you get centimetre coordinates in CGCS2000; connect to some virtual reference station service and the result follows that service. The program does not judge — it moves the CORS’s answer into the module.</p>
+        <p>Without a CORS account there is a workaround: the cloud Caster configured in step 4 works as a calibration reference too, provided its upstream is itself a correction source. Still, a local or provincial CORS is simplest — one application lasts a long time.</p>
+
+        <h4>② Survey-in only: no service, just patience</h4>
+        <p>Use this without a CORS account, or when the module can only be a rover and cannot switch to base. The idea matches the first half of ① — treat the module as a rover and observe statically at the fixed point — except that <strong>there is no external correction data</strong>, so the module averages its own carrier phase over a long period and squeezes the random error down.</p>
+        <p>The program does less here: put the module into Survey-in mode, wait until it has run long enough and passed the convergence threshold, <strong>record the resulting coordinate locally</strong>, then write it into the config. “Record locally” is the key — once stored, <strong>that coordinate can be used directly by another module</strong>, which is exactly the source data for method ③ below.</p>
+        <div class="note">
+          <p><b>Trade time for accuracy.</b> A few minutes yields metres to decimetres; to be stable within a decimetre it must run quietly for ten minutes to an hour or more, with the antenna untouched and power uninterrupted. Which is why it ranks behind ① — with the same waiting, a CORS connection would already be Fixed.</p>
+        </div>
+
+        <h4>③ External coordinate: survey once, share across modules</h4>
+        <p>This one is for “someone already surveyed it for you”. Once the base antenna position is fixed, the coordinate is a constant; there is no need to re-survey every time you swap a module — reuse the previous result. Typical cases:</p>
+        <ul>
+          <li>Survey the point accurately with ① or ② first (say an LG290P over CORS), and the result is stored in the system;</li>
+          <li>Later, when you swap modules, change machines, or press a base-only module that cannot switch to rover into service, reference that stored coordinate directly;</li>
+          <li>Two devices on the same mast for redundancy share one coordinate, so you never get two bases reporting two different points.</li>
+        </ul>
+        <p>The program reads the saved local coordinate records, you confirm which one to use, and it writes that into the module and switches to base — no scanning or convergence. The cost is clear: <strong>accuracy equals that referenced coordinate</strong>, and if the antenna ever moves the record is immediately void, so back to ① or ②.</p>
+
+        <h4>④ Manual entry: your call</h4>
+        <p>If you already have the coordinate, do not take the long way round — a control point from a survey drawing, a known point from a schedule, a position supplied by the client: type it in, fastest. The program only validates the format, writes it into the module, switches to base and stores a record for reference.</p>
+        <p>This is the fallback of the four: unsupported module, unreachable CORS, Survey-in that will not converge — all end up here. But it is also the only method <strong>with no validation at all</strong> — one wrong digit and the station still produces data perfectly, only every rover result is wrong with it, and wrong very quietly. Before typing, double-check degrees-minutes-seconds versus decimal degrees, and never mix the two.</p>
+
+        <div class="warn">
+          <p><b>Only the LG290P has been validated on real hardware.</b> With another model, survey the antenna coordinate in rover mode first and store it in the system (② or ③), then use that coordinate to set the module as a base. That way, even if automatic calibration misbehaves on your model, you still hold a real coordinate.</p>
+        </div>
+
+        <h3>In practice: a few clicks and done</h3>
+        <p>Restating the prerequisite: <strong>the antenna is already firmly fixed, sees the sky, and must not move throughout</strong>. The coordinate is the antenna’s position; move the antenna and the number immediately describes a different point.</p>
+        <p>The UI flow is the same for all four; only the method and its parameter card differ. Taking CORS as the example, end to end:</p>
+        <ol>
+          <li>Open <code>/calibrate</code>, click <strong>Scan serial ports</strong> and wait for <code>/dev/ttyUSB0</code> or <code>/dev/ttyACM0</code> to be listed;</li>
+          <li>Click <strong>Identify module</strong>; the program reads model, firmware and current mode, confirming it recognises the module;</li>
+          <li>Choose <strong>CORS one-click fix</strong> and enter the address, port, account, password and mountpoint from the service provider;</li>
+          <li>Click <strong>Start</strong> and leave the rest to it — scan, switch mode, wait for a fix, average, write back, switch to Base.</li>
+        </ol>
+        <p>For ② ③ ④ only step 3 changes to the matching option and the parameter card asks for less. No intervention throughout.</p>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/cal-05-cors.webp" alt="标定页面：CORS 方式的参数填写区域" loading="lazy" decoding="async" width="2200" height="902" />
+          <figcaption>The parameter card for CORS: address, port, account, password, mountpoint — exactly what the provider gives you.</figcaption>
+        </figure>
+
+        <figure class="fig-grid">
+          <figure class="fig ui">
+            <img src="/images/base/cal-02-scan-done.webp" alt="标定进行中截图：串口扫描完成" loading="lazy" decoding="async" width="2200" height="1224" />
+            <figcaption>Serial scan complete.</figcaption>
+          </figure>
+          <figure class="fig ui">
+            <img src="/images/base/cal-03-detected.webp" alt="标定进行中截图：识别到模块型号" loading="lazy" decoding="async" width="2200" height="1324" />
+            <figcaption>Module identified, switching mode.</figcaption>
+          </figure>
+        </figure>
+
+        <figure class="fig ui">
+          <img src="/images/base/cal-08-run.webp" alt="标定进行中截图：流程推进、取平均" loading="lazy" decoding="async" width="2200" height="1192" />
+          <figcaption>Running the full command sequence, now averaging. Do not move the antenna or cut power during this.</figcaption>
+        </figure>
+
+        <div class="note">
+          <p><b>Calibration failed?</b> The page states which step failed, and the module is restored to its pre-calibration state — the station does not stop because of it. Common causes: wrong CORS account, blocked antenna preventing a fix, unsupported module model.</p>
+        </div>
+      </section>
+
+      <section id="s-relay">
+        <h2 id="relay">Appendix 4: relay mode — borrowing someone else’s base</h2>
+        <p><code>relay</code> mode does not read from a module; it pulls a stream from another Caster and redistributes it. Three situations call for it:</p>
+        <ul>
+          <li><strong>No module yet.</strong> Use a public stream to validate the Caster, firewall and rover parts of the chain first.</li>
+          <li><strong>Backing up an existing base.</strong> If the upstream fails, downstream can still get data elsewhere.</li>
+          <li><strong>Distributing one stream to multiple consumers.</strong> No need for everyone to connect to the original Caster.</li>
+        </ul>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/web-16-relay-mode.webp" alt="Settings 页面：Mode 选择 relay" loading="lazy" decoding="async" width="1400" height="875" />
+          <figcaption>Switch Mode to <code>relay</code> and an upstream Caster section appears below.</figcaption>
+        </figure>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/web-17-relay-mounts-loaded.webp" alt="中继配置：读取到上游 Caster 的挂载点列表" loading="lazy" decoding="async" width="1400" height="875" />
+          <figcaption>After entering the upstream address and account you can list its mountpoints and pick one directly.</figcaption>
+        </figure>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/web-19-relay-live.webp" alt="状态页：中继模式正在转发数据" loading="lazy" decoding="async" width="1400" height="435" />
+          <figcaption>Once running, the status page shows the upstream connection and bytes forwarded.</figcaption>
+        </figure>
+      </section>
+
+      <section id="s-local-caster">
+        <h2 id="local-caster">Appendix 5: enabling the built-in local Caster</h2>
+        <p>The program is itself a Caster, listening on port <code>2102</code> with the mountpoint name fixed as <code>2RTK</code>. Suited to LAN use, or when you would rather not depend on any external service. The prerequisite is that <strong>the rover and the box are on the same network</strong>.</p>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/web-21-local-caster-on.webp" alt="Settings 页面：本地 Caster 开关已打开" loading="lazy" decoding="async" width="1400" height="875" />
+          <figcaption>Enable the local Caster in Settings, save and restart.</figcaption>
+        </figure>
+
+        <p>Point the rover at <code>http://box-ip:2102/2RTK</code> — no extra account needed.</p>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/web-22-lc-live.webp" alt="状态页：本地 Caster 已连接并有数据" loading="lazy" decoding="async" width="1400" height="435" />
+          <figcaption>The status page shows the local Caster running and how many clients are connected.</figcaption>
+        </figure>
+      </section>
+
+      <section id="s-radio">
+        <h2 id="radio">Appendix 6: connecting a data radio</h2>
+        <p>Attach a transparent data radio to the second serial port and send RTCM over the air. Suited to the field with no network at all, or to survey crews who habitually work with radios. Once the radio pair is set up, rovers receive directly with no server involved.</p>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/web-10-output-radio.webp" alt="Settings 页面：数传电台出口配置" loading="lazy" decoding="async" width="1628" height="745" />
+          <figcaption>The radio output lives in the lower half of the same Settings page, independent of the Caster block.</figcaption>
+        </figure>
+
+        <figure class="fig ui wide">
+          <img src="/images/base/web-23-radio-config.webp" alt="Settings 页面：电台串口与波特率设置" loading="lazy" decoding="async" width="1400" height="875" />
+          <figcaption>Enter the serial port and baud rate from the radio’s manual; it does not affect the module side.</figcaption>
+        </figure>
+      </section>
+
+      <section id="s-trouble">
+        <h2 id="trouble">Appendix 7: if something breaks, check these first</h2>
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th>Symptom</th><th>Cause</th><th>What to do</th></tr></thead>
+            <tbody>
+              <tr><td>Browser cannot open <code>:5757</code></td><td>Wrong IP, or the service is not running</td><td>Check the IP in the router; run <code>systemctl status 2rtkserver</code> on the box</td></tr>
+              <tr><td><code>2rtk.local</code> fails but the IP works</td><td>A local proxy (Clash, v2rayN, VPN) hijacks <code>.local</code></td><td>Add <code>*.local</code> to the direct-connection list, or just always use the IP</td></tr>
+              <tr><td>Satellite count stays 0</td><td>Wrong serial port or baud rate</td><td>Scan again; confirm you entered the port <code>ls</code> showed</td></tr>
+              <tr><td>Satellites but no position</td><td>Antenna obstructed</td><td>Move it outside the window or to the roof, then restart the service to re-acquire</td></tr>
+              <tr><td>Caster never connects</td><td>One of address / port / account / mountpoint is wrong</td><td>First try <code>curl -s --max-time 10 http://caster-address:2101/</code> locally to see whether it is reachable</td></tr>
+              <tr><td>Data stops after running a while</td><td>Unstable USB power, or the module was knocked over by a supply glitch</td><td>Use a USB hub with its own supply, or a better 5 V supply</td></tr>
+              <tr><td>Coordinates drift slowly every day</td><td>Self-converged coordinates are decimetre-level by nature</td><td>Normal. If you need accuracy, run <a href="#calibrate">one-click calibration</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <p>Most “mysterious” problems yield to one action: <strong>cut power, wait ten seconds, power up again</strong>. The module needs a complete re-acquisition, and many “the Caster is broken” reports are really a module state machine that was never cleared.</p>
+        </div>
+        <div class="danger">
+          <p><b>Do not expose ports <code>5757</code> and <code>2102</code> directly to the internet.</b> This web UI is meant for a trusted LAN. For remote access use a VPN, or a reverse proxy with an authentication layer.</p>
+        </div>
+      </section>
+
+      <div class="next-up">
+        <p class="next-up-title">Next</p>
+        <p>The base station runs, but the data still needs somewhere to be aggregated and distributed. The next page covers building an NTRIP Caster on a cloud server, with mountpoints, accounts and permissions under control.</p>
+        <p><a class="btn btn-primary" href="/caster/">Building an NTRIP Caster →</a></p>
+      </div>
+    </article>
+
+    <nav class="toc" data-toc aria-label="On this page"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">2RTK<span style="color:var(--accent)">.COM</span></div>
+    <div class="footer-links">
+      <a href="/">Base station map</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/en/">RTK base setup</a>
+      <a href="/caster/en/">NTRIP Caster setup</a>
+      <a href="/test-caster/en/">Test server</a>
+      <a href="/about/en/">About</a>
+      <a href="mailto:i@jia.im">i@jia.im</a>
+    </div>
+    <div>
+      2rtk.com indexes free public RTK base stations · provides a free NTRIP Caster for testing · data refreshed every 6 hours<br />
+      If your station is listed and you would rather it were not, or you believe your rights are being infringed, contact i@jia.im
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/i18n.js?v=__BUILD_ID__" defer></script>
+<script src="/assets/site.js?v=__BUILD_ID__" defer></script>
+</body>
+</html>

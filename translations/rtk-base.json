@@ -1,0 +1,1582 @@
+{
+  "slug": "rtk-base",
+  "blocks": {
+    "000_e273b4df": {
+      "zh": "四步搭一台自己的 RTK 基准站",
+      "en": "Build your own RTK base station in four steps"
+    },
+    "001_2be0d8ce": {
+      "zh": "一台刷好 Armbian 的旧电视盒子，一个能进基准站模式的 RTK 模块，一根能看见天空的天线。 装好开源的 <strong>2RTK Server</strong>，填上你的 Caster 地址，流动站当天就能拿到厘米级定位。",
+      "en": "An old TV box flashed with Armbian, an RTK module that can enter base-station mode, and an antenna that can see the sky. Install the open-source <strong>2RTK Server</strong>, enter your Caster address, and your rover can get centimetre-level positioning the same day."
+    },
+    "002_a1a53e63": {
+      "zh": "这一页只讲<strong>从拆包装到出数据</strong>，四步，中间不绕路。 刷机、坐标标定、中继、本地 Caster、电台这些都不在主线里，放在<a href=\"#manual\">附篇</a>单独讲。",
+      "en": "This page covers only <strong>from unboxing to output data</strong>, in four steps with no detours. Flashing, coordinate calibration, relay, the local Caster and radios are not on the main line — they live in the <a href=\"#manual\">appendices</a>."
+    },
+    "003_3d949167": {
+      "zh": "先说清：这个程序能干什么",
+      "en": "First, what this program does"
+    },
+    "004_ffde1ad6": {
+      "zh": "它的活很简单——<strong>把一块 GNSS 模块变成一台能自己跑起来的 RTK 基准站</strong>。 从模块的串口读出 RTCM 3 差分数据，通过网络推给你的 Caster，野外的手簿、无人机、农机、测绘杆就能用上了。",
+      "en": "Its job is simple: <strong>turn a GNSS module into an RTK base station that runs on its own</strong>. It reads RTCM 3 correction data from the module’s serial port, pushes it over the network to your Caster, and field controllers, drones, agricultural machinery and survey poles can use it."
+    },
+    "005_9d57fd16": {
+      "zh": "具体做的事有这些：",
+      "en": "Concretely it does this:"
+    },
+    "006_86c4d0ea": {
+      "zh": "<strong>读模块、转出去。</strong>支持 CH340、CP2102、FT232 这类 USB 转串口，也支持原生 USB 的模块。",
+      "en": "<strong>Reads the module and passes it on.</strong> Supports CH340, CP2102, FT232 style USB-to-serial adapters as well as modules with native USB."
+    },
+    "007_fc7ead07": {
+      "zh": "<strong>三个出口，可以同时开。</strong>推到云端 NTRIP Caster；盒子里自带一台本地 Caster 服务局域网；或者把差分打进数传电台。",
+      "en": "<strong>Three outputs, usable simultaneously.</strong> Push to a cloud NTRIP Caster; serve a local Caster on the box for the LAN; or feed corrections into a data radio."
+    },
+    "008_e1401db0": {
+      "zh": "<strong>把基站坐标修准。</strong>标定功能会自己驱动模块走完一整套命令，接 CORS、等固定解、取平均、写回，失败了还会把模块恢复原样。",
+      "en": "<strong>Gets the base coordinates right.</strong> Calibration drives the module through a whole command sequence by itself — connect to CORS, wait for a fix, average, write back — and restores the module if it fails."
+    },
+    "009_cce7cb50": {
+      "zh": "<strong>失败自动回滚。</strong>哪一步出问题，模块回到标定前的状态，不会留在半残配置里。",
+      "en": "<strong>Rolls back on failure.</strong> If any step goes wrong the module returns to its pre-calibration state instead of being left half-configured."
+    },
+    "010_db7f1fb4": {
+      "zh": "<strong>一个网页管全部。</strong>配置、坐标、卫星、日志、固件检查，全在浏览器里点，不用登终端。",
+      "en": "<strong>One web page for everything.</strong> Configuration, coordinates, satellites, logs and firmware checks are all clicks in a browser — no terminal needed."
+    },
+    "011_529f412a": {
+      "zh": "三种运行模式，搭建阶段你只会用到第一种：",
+      "en": "Three operating modes; during setup you will only use the first:"
+    },
+    "012_ed0eea8f": {
+      "zh": "模式",
+      "en": "Mode"
+    },
+    "013_c11d5120": {
+      "zh": "作用",
+      "en": "What it does"
+    },
+    "014_37ce088f": {
+      "zh": "什么时候用",
+      "en": "When to use it"
+    },
+    "015_c222db2d": {
+      "zh": "从串口读模块，通过 NTRIP 分发出去",
+      "en": "Reads the module over serial and distributes it via NTRIP"
+    },
+    "016_2e2b047e": {
+      "zh": "<strong>基准站的正常运行状态</strong>",
+      "en": "<strong>The normal running state of a base station</strong>"
+    },
+    "017_0c0934b4": {
+      "zh": "从别人的 Caster 拉一路流，再重新转发",
+      "en": "Pulls a stream from someone else’s Caster and re-publishes it"
+    },
+    "018_03e9bb56": {
+      "zh": "手头还没模块，或给已有基站做备份。见<a href=\"#relay\">中继模式</a>",
+      "en": "No module yet, or providing a backup for an existing base. See <a href=\"#relay\">relay mode</a>"
+    },
+    "019_2c07c0ef": {
+      "zh": "只读模块在本地显示，不对外输出",
+      "en": "Reads the module and displays locally, no output"
+    },
+    "020_d4082169": {
+      "zh": "台面测模块好坏。见<a href=\"#done\">看到这些，站就已经在干活了</a>",
+      "en": "Bench-testing a module. See <a href=\"#done\">when you see this, the station is working</a>"
+    },
+    "021_701deb56": {
+      "zh": "整条链路只有五段，中间那台盒子并不参与计算：",
+      "en": "The whole chain has only five segments, and the box in the middle does no computing:"
+    },
+    "022_6ef69a23": {
+      "zh": "容易搞错的一点：<strong>算坐标的是模块，盒子只负责搬字节。</strong> RTCM 里的基站坐标是模块自己广播的，盒子既不改也不猜。所以主机要求低得很——1 GHz 的 ARM、512 MB 内存就够。",
+      "en": "An easy mistake: <strong>the module computes the coordinates, the box only moves bytes.</strong> The base coordinates in RTCM are broadcast by the module itself; the box neither edits nor guesses them. That is why the host requirements are so low — a 1 GHz ARM with 512 MB of RAM is enough."
+    },
+    "023_bf4c17c4": {
+      "zh": "搭建流程：四步",
+      "en": "The build: four steps"
+    },
+    "024_c07cb691": {
+      "zh": "按顺序来，每一步都能自己验证，不用回头猜。",
+      "en": "Go in order; each step verifies itself, so you never have to guess backwards."
+    },
+    "025_d13bfa13": {
+      "zh": "步骤",
+      "en": "Step"
+    },
+    "026_19771c63": {
+      "zh": "做什么",
+      "en": "What you do"
+    },
+    "027_a2e70b6e": {
+      "zh": "在哪做",
+      "en": "Where"
+    },
+    "028_584e955b": {
+      "zh": "<strong>① 准备材料</strong>",
+      "en": "<strong>① Gather the parts</strong>"
+    },
+    "029_28e4224a": {
+      "zh": "凑齐盒子、模块、线、天线，盒子事先刷好 Armbian",
+      "en": "Box, module, cable, antenna — with Armbian already flashed"
+    },
+    "030_65fdeb92": {
+      "zh": "桌面",
+      "en": "Desk"
+    },
+    "031_66483e09": {
+      "zh": "<strong>② 接线、架天线</strong>",
+      "en": "<strong>② Wire up, mount the antenna</strong>"
+    },
+    "032_0c4d6109": {
+      "zh": "按图连起来加电，天线放到能看见天空的地方",
+      "en": "Connect per the diagram, power up, put the antenna where it sees sky"
+    },
+    "033_3becf488": {
+      "zh": "桌面 + 窗外",
+      "en": "Desk + outside the window"
+    },
+    "034_1adaa70d": {
+      "zh": "<strong>③ 装 2RTK Server</strong>",
+      "en": "<strong>③ Install 2RTK Server</strong>"
+    },
+    "035_f98b7b3e": {
+      "zh": "盒子上粘一条命令，装完就开机自启",
+      "en": "One command pasted on the box; it starts on boot afterwards"
+    },
+    "036_0e4655e1": {
+      "zh": "盒子终端",
+      "en": "Box terminal"
+    },
+    "037_f1072f75": {
+      "zh": "<strong>④ 网页配置</strong>",
+      "en": "<strong>④ Configure in the browser</strong>"
+    },
+    "038_44442c12": {
+      "zh": "选串口、填 Caster，保存重启，看状态页",
+      "en": "Pick the serial port, enter the Caster, save and restart, read the status page"
+    },
+    "039_88d650dd": {
+      "zh": "浏览器",
+      "en": "Browser"
+    },
+    "040_4b796692": {
+      "zh": "<strong>唯一的前置条件：盒子里得先有 Linux。</strong>出厂安卓是跑不了这个程序的。 如果你的盒子还是原厂系统，先看<a href=\"#host\">附篇二：把盒子刷成 Armbian</a>，刷完回来接着做①（材料和接线不冲突，可以同时干）。",
+      "en": "<strong>The one prerequisite: the box must already run Linux.</strong> The stock Android cannot run this program. If your box is still on the factory system, read <a href=\"#host\">appendix 2: flashing the box to Armbian</a> first, then come back to ① (gathering parts and wiring do not conflict — you can do both at once)."
+    },
+    "041_96576303": {
+      "zh": "第一步：准备材料",
+      "en": "Step 1: gather the parts"
+    },
+    "042_a7150cae": {
+      "zh": "就四样东西，摊开拍一张：",
+      "en": "Just four things. Lay them out and take one photo:"
+    },
+    "043_d824cc31": {
+      "zh": "从左到右：<strong>机顶盒</strong>（已刷 Armbian）、<strong>RTK 模块</strong>、<strong>USB 数据线</strong>、 <strong>四臂螺旋天线</strong>（带磁吸底座的馈线）。这套是<strong>临时测试</strong>用的配置。",
+      "en": "Left to right: <strong>the set-top box</strong> (Armbian already flashed), <strong>the RTK module</strong>, <strong>a USB data cable</strong>, and <strong>a four-arm helix antenna</strong> with a magnetic-base pigtail. This set is a <strong>temporary test</strong> configuration."
+    },
+    "044_47b48a95": {
+      "zh": "器件",
+      "en": "Part"
+    },
+    "045_4290cf49": {
+      "zh": "挑的时候注意什么",
+      "en": "What to check when choosing"
+    },
+    "046_c0f7a8dc": {
+      "zh": "机顶盒",
+      "en": "Set-top box"
+    },
+    "047_24037d6e": {
+      "zh": "能刷 Armbian 的型号，1 GB 内存、8 GB 存储（TF 卡或 eMMC）就够。树莓派、香橙派也一样",
+      "en": "Any model that can run Armbian; 1 GB RAM and 8 GB storage (TF card or eMMC) is enough. Raspberry Pi and Orange Pi work the same way"
+    },
+    "048_1d680dcb": {
+      "zh": "RTK 模块",
+      "en": "RTK module"
+    },
+    "049_b9ef7703": {
+      "zh": "必须能设成基准站模式。<strong>LG290P 是本程序唯一做过真机验证的型号</strong>",
+      "en": "Must support base-station mode. <strong>LG290P is the only model validated on real hardware by this project</strong>"
+    },
+    "050_0a17fd71": {
+      "zh": "USB 线",
+      "en": "USB cable"
+    },
+    "051_197bcb2a": {
+      "zh": "<strong>必须是数据线</strong>，只供电的充电线插上去系统里看不到串口",
+      "en": "<strong>It must be a data cable</strong> — a charge-only cable never shows up as a serial port"
+    },
+    "052_fe7a4c49": {
+      "zh": "天线",
+      "en": "Antenna"
+    },
+    "053_7fc621f9": {
+      "zh": "临时测试：四臂螺旋 + 磁吸底座。永久固定：换 GNSS 测量蘑菇头 + 立杆，怎么挑见<a href=\"#antenna-outdoor\">附篇一：天线怎么选</a>",
+      "en": "Temporary testing: four-arm helix with magnetic base. Permanent install: a GNSS survey mushroom head on a mast; how to choose is in <a href=\"#antenna-outdoor\">appendix 1: choosing an antenna</a>"
+    },
+    "054_c8079cb7": {
+      "zh": "供电",
+      "en": "Power"
+    },
+    "055_dca9e15f": {
+      "zh": "5 V 稳压电源。劣质电源会让盒子反复重启，模块跟着重新搜星",
+      "en": "A 5 V regulated supply. A poor supply makes the box reboot repeatedly and the module re-acquire satellites each time"
+    },
+    "056_cb281e47": {
+      "zh": "临时测试 vs 长期跑，材料不一样",
+      "en": "Temporary vs long-term: the parts differ"
+    },
+    "057_1e922fc6": {
+      "zh": "临时测试（当天验证）",
+      "en": "Temporary test (validate today)"
+    },
+    "058_b1d68641": {
+      "zh": "长期跑（固定站）",
+      "en": "Long-term (fixed station)"
+    },
+    "059_fe7a4c49": {
+      "zh": "天线",
+      "en": "Antenna"
+    },
+    "060_551aac70": {
+      "zh": "四臂螺旋，带磁吸底座",
+      "en": "Four-arm helix with magnetic base"
+    },
+    "061_50a2c222": {
+      "zh": "GNSS 测量蘑菇头，带扼流圈更好",
+      "en": "GNSS survey mushroom head; a choke ring is better"
+    },
+    "062_08e1438f": {
+      "zh": "放哪",
+      "en": "Placement"
+    },
+    "063_11b96392": {
+      "zh": "吸在窗外，或者伸出去的窗台上",
+      "en": "Stuck outside the window, or on a ledge sticking out"
+    },
+    "064_ab4bd1d3": {
+      "zh": "楼顶或开阔地带的立杆顶端",
+      "en": "Top of a mast on the roof or in open ground"
+    },
+    "065_0df43aa8": {
+      "zh": "馈线",
+      "en": "Feedline"
+    },
+    "066_e91f7b8f": {
+      "zh": "自带短线即可",
+      "en": "Its own short cable is fine"
+    },
+    "067_b5ab588d": {
+      "zh": "50 Ω 低损耗同轴，越短越好，接头做防水",
+      "en": "50 Ω low-loss coax, as short as possible, waterproofed connectors"
+    },
+    "068_be459dad": {
+      "zh": "坐标",
+      "en": "Coordinates"
+    },
+    "069_b0065e91": {
+      "zh": "模块自收敛的够用，先跑通再说",
+      "en": "Whatever the module self-converges to; get it working first"
+    },
+    "070_c744bb83": {
+      "zh": "用标定定准，见<a href=\"#calibrate\">坐标怎么定准</a>",
+      "en": "Calibrate properly, see <a href=\"#calibrate\">getting the coordinates right</a>"
+    },
+    "071_c11e1f08": {
+      "zh": "第二步：连起来，把天线放到室外",
+      "en": "Step 2: connect it and put the antenna outdoors"
+    },
+    "072_745f874f": {
+      "zh": "先确认一件事：模块得是基准站模式",
+      "en": "First confirm one thing: the module must be in base-station mode"
+    },
+    "073_dc212767": {
+      "zh": "这一步最容易被跳过，但它决定了后面有没有数据。模块出厂默认多半是流动站， 得先切成基准站模式、给它一个准确坐标，它才会往外吐 RTCM 差分数据。 否则盒子读到的是一串位置报文，Caster 那边什么都收不到。",
+      "en": "This is the step most often skipped, yet it decides whether any data appears. Most modules ship as rovers; only after switching to base mode and giving it an accurate coordinate will it emit RTCM corrections. Otherwise the box reads a stream of position messages and the Caster receives nothing at all."
+    },
+    "074_d14df60b": {
+      "zh": "两种做法，挑一种：",
+      "en": "Two ways, pick one:"
+    },
+    "075_776366e3": {
+      "zh": "<strong>官方工具测坐标、设模式。</strong>用模块厂家给的配置软件（Quectel 的 QGNSS、 u-blox 的 u-center 这类）连上模块，先让它收敛出一个坐标，再把工作模式设成基地站 / Base， 输出选 RTCM 3.x。具体菜单照厂家手册走，各家不一样。",
+      "en": "<strong>Survey and configure with the vendor tool.</strong> Use the module maker’s configuration software (Quectel QGNSS, u-blox u-center and the like), connect to the module, let it converge to a coordinate, then set the work mode to Base and the output to RTCM 3.x. Follow the vendor manual for the exact menus — they differ per vendor."
+    },
+    "076_1d8abf26": {
+      "zh": "<strong>用本程序一键标定。</strong>懒得翻手册就走这条：装好程序之后打开标定页， 选一个方式点开始，程序会自己切模式、取坐标、写回模块，完事模块就是配好的基准站。 前提是程序已经装好（第三步、第四步），所以这条路要等装完再回来做。做法见<a href=\"#calibrate\">附篇三：坐标怎么定准（一键标定）</a>。",
+      "en": "<strong>Use this program’s one-click calibration.</strong> If you would rather not read the manual, take this path: after installing the program, open the calibration page, choose a method and press start; the program switches the mode, takes the coordinate and writes it back, leaving a properly configured base station. It requires the program to be installed (steps 3 and 4), so come back to this after installing. See <a href=\"#calibrate\">appendix 3: getting the coordinates right (one-click calibration)</a>."
+    },
+    "077_2c139c67": {
+      "zh": "两条路的区别就一点：官方工具是你自己动手，看得见每一步在干什么； 本程序的标定是它替你改，还能顺手把坐标存进系统里。坐标精度取决于你等多久—— 十几分钟是分米级，要到厘米级得靠 CORS 或长一点的观测。",
+      "en": "The only real difference: with the vendor tool you do it by hand and see every step; this program’s calibration does the editing for you and also stores the coordinate in the system. Coordinate accuracy depends on how long you wait — tens of minutes gives decimetres; centimetres needs CORS or a longer observation."
+    },
+    "078_2e78506c": {
+      "zh": "模块设成基准站以后再接线、上电。接线只有一根主线，模块自带 Type-C 口的， 一根 USB 数据线直接捅到盒子上就行：",
+      "en": "Put the module into base mode first, then wire and power it. There is only one main connection; if the module has its own Type-C port, one USB data cable straight into the box is enough:"
+    },
+    "079_ec45bb7d": {
+      "zh": "<b>模块没有 USB 口怎么办？</b>那就需要一个 USB 转串口（CH340、CP2102、FT232 都行）： 模块断电状态下接线，<code>TX → RX</code>、<code>RX → TX</code>、<code>GND → GND</code>， <code>VCC</code> 供电按模块数据手册来，接好再把转接头插进盒子的 USB 口。 买转接板的时候顺手确认一下它是 3.3 V 电平，别把模块的串口烧了。",
+      "en": "<b>What if the module has no USB port?</b> Then you need a USB-to-serial adapter (CH340, CP2102 or FT232 all work): wire it with the module powered off — <code>TX → RX</code>, <code>RX → TX</code>, <code>GND → GND</code>, with <code>VCC</code> per the module datasheet — then plug the adapter into the box’s USB port. When buying the adapter, confirm it is 3.3 V level so you do not fry the module’s serial port."
+    },
+    "080_77a5fe08": {
+      "zh": "连好加电的样子：机顶盒 → USB 数据线 → RTK 模块 → 天线馈线。右边拼的那张是<strong>临时测试</strong>的做法—— 四臂螺旋天线带磁吸底座，吸在窗外，抬头就是天。",
+      "en": "Wired and powered: set-top box → USB data cable → RTK module → antenna pigtail. The inset on the right is the <strong>temporary test</strong> arrangement — a four-arm helix with a magnetic base stuck outside the window, sky straight above."
+    },
+    "081_f11505a2": {
+      "zh": "<h3>天线先放好，再开盒子</h3> <p> 模块要能「看见」卫星才出得了数据。天线放桌上的话，卫星只收到七八颗、还挤在一个方向， 程序里会一直显示「有卫星、没位置」——新手最容易在这里怀疑软件。 </p> <p> <strong>临时测试：</strong>磁吸底座吸在窗外，或者伸出去的窗台、空调外机上，四周别有大面积墙体反光。<br /> <strong>要长期跑：</strong>到楼顶或开阔地带立杆固定，具体做法见<a href=\"#antenna-outdoor\">附篇一：天线怎么选、怎么固定</a>。 </p>",
+      "en": "<h3>Place the antenna first, then power the box</h3> <p> The module needs to “see” satellites before it can produce data. A module on the desk might pick up seven or eight satellites all crowded in one direction, and the program then shows “satellites but no position” forever — the point where beginners most often blame the software. </p> <p> <strong>Temporary test:</strong> stick the magnetic base outside the window, or on a protruding ledge or air-conditioner unit, with no large reflective wall around.<br /> <strong>Running long-term:</strong> fix it to a mast on the roof or in open ground; the details are in <a href=\"#antenna-outdoor\">appendix 1: choosing and mounting an antenna</a>. </p>"
+    },
+    "082_ac2f0b07": {
+      "zh": "<h3>USB 线接模块，模块接盒子</h3> <p> 模块自带 Type-C 或 Micro-USB 口的，找一根<strong>数据线</strong>，一头插模块、一头插盒子的 USB 口， 就这么简单。天线馈线拧到模块的 SMA 座上，拧到底，别只搭上。 </p> <p> 模块<strong>没有</strong> USB 口的（只有排针或 GH 座），才需要 USB 转串口板， 接线见上面那个注记。 </p> <p>顺手在盒子上确认系统认得这个口：</p> <div class=\"code-block\"> <div class=\"code-head\"><span>shell · 看串口有没有出来</span></div> <pre>ls -l /dev/ttyUSB* /dev/ttyACM*</pre> </div> <div class=\"code-block\"> <div class=\"code-head\"><span>输出示例</span></div> <pre>crw-rw---- 1 root dialout 188, 0 Nov 11 05:20 /dev/ttyUSB0</pre> </div> <p> <code>ttyUSB0</code> 是 USB 转串口芯片（CH340、CP2102 这类）；<code>ttyACM0</code> 是模块自己带 USB 接口、 直接枚举出来的。两个名字都正常，记住是哪个。 </p> <p> 什么都没有，按顺序排查：换根<strong>数据线</strong>（很多充电线只有电源两根芯）、换个 USB 口、 用 <code>dmesg | tail -20</code> 看插上那一刻系统有没有反应。 </p>",
+      "en": "<h3>USB cable to the module, module to the box</h3> <p> If the module has its own Type-C or Micro-USB port, find a <strong>data cable</strong>, plug one end into the module and the other into the box’s USB port — that is all. Screw the antenna pigtail onto the module’s SMA connector until fully seated; do not just rest it on. </p> <p> Only modules <strong>without</strong> a USB port (pin header or GH connector only) need a USB-to-serial board; wiring is in the note above. </p> <p>Then confirm on the box that the system sees the port:</p> <div class=\"code-block\"> <div class=\"code-head\"><span>shell · check whether the serial port appeared</span></div> <pre>ls -l /dev/ttyUSB* /dev/ttyACM*</pre> </div> <div class=\"code-block\"> <div class=\"code-head\"><span>Example output</span></div> <pre>crw-rw---- 1 root dialout 188, 0 Nov 11 05:20 /dev/ttyUSB0</pre> </div> <p> <code>ttyUSB0</code> is a USB-to-serial chip (CH340, CP2102 and similar); <code>ttyACM0</code> is a module with native USB that enumerates directly. Both names are normal — remember which one you have. </p> <p> If nothing appears, check in order: swap the <strong>data cable</strong> (many charge cables carry only power), try another USB port, and run <code>dmesg | tail -20</code> to see whether the system reacted the moment you plugged it in. </p>"
+    },
+    "083_09499a5f": {
+      "zh": "<h3>最后插网线和电源</h3> <p> 盒子上电，网线插上（或者连好 Wi-Fi）。等一两分钟，从路由器后台找到它的 IP， 待会儿配置页面要用。 </p>",
+      "en": "<h3>Finally, the network cable and power</h3> <p> Power up the box and plug in the network cable (or join Wi-Fi). Wait a minute or two, find its IP in the router’s admin page — you will need it for the configuration page shortly. </p>"
+    },
+    "084_dceb95f6": {
+      "zh": "<b>放窗外只用来验证程序通不通，不能当长期方案。</b>磁吸底座夹在窗框上，风一吹就挪位置， 玻璃和墙体还会挡掉一大片低仰角卫星，卫星数上不去、固定解时有时无。",
+      "en": "<b>Outside the window is only for verifying that the program works, never a long-term arrangement.</b> A magnetic base clamped to the window frame shifts in the wind, and glass plus wall block a large chunk of low-elevation satellites — the satellite count stays low and the fix comes and goes."
+    },
+    "085_047d8d18": {
+      "zh": "长期使用必须把天线挪到楼顶或开阔地带，立杆固定死。换位置以后，<strong>之前标定的坐标全部作废</strong>， 要在新位置重新测一次，见<a href=\"#calibrate\">附篇三：坐标怎么定准</a>。",
+      "en": "For permanent use the antenna must move to the roof or open ground, fixed to a mast. After moving it, <strong>every previously calibrated coordinate is void</strong> — survey again at the new position, see <a href=\"#calibrate\">appendix 3: getting the coordinates right</a>."
+    },
+    "086_7f863c5b": {
+      "zh": "第三步：在盒子上一条命令装好",
+      "en": "Step 3: install with one command on the box"
+    },
+    "087_169e2d47": {
+      "zh": "项目开源在 <a href=\"https://gitcode.com/rampump/NTRIPserver\" target=\"_blank\" rel=\"noopener\">gitcode.com/rampump/NTRIPserver</a>， 国内访问比 GitHub 稳，脚本里也做了 GitHub 回退。SSH 登进盒子，或者接个键盘显示器打开终端，粘这一行：",
+      "en": "The project is open source at <a href=\"https://gitcode.com/rampump/NTRIPserver\" target=\"_blank\" rel=\"noopener\">gitcode.com/rampump/NTRIPserver</a> — faster than GitHub from mainland China, and the script falls back to GitHub anyway. SSH into the box, or attach a keyboard and monitor and open a terminal, then paste this line:"
+    },
+    "088_61485ce6": {
+      "zh": "脚本会依次做完这些事，中途不用管：",
+      "en": "The script does the following in order, unattended:"
+    },
+    "089_2eb8dc93": {
+      "zh": "装系统依赖（<code>python3</code>、<code>python3-venv</code>、<code>python3-pip</code>）。",
+      "en": "Installs system dependencies (<code>python3</code>, <code>python3-venv</code>, <code>python3-pip</code>)."
+    },
+    "090_e1b2f546": {
+      "zh": "在 <code>/opt/2RTKserver/venv</code> 建虚拟环境，按 <code>requirements.txt</code> 装依赖。",
+      "en": "Creates a virtualenv at <code>/opt/2RTKserver/venv</code> and installs requirements from <code>requirements.txt</code>."
+    },
+    "091_3a0d2bb8": {
+      "zh": "把程序复制到 <code>/opt/2RTKserver/</code>。",
+      "en": "Copies the program to <code>/opt/2RTKserver/</code>."
+    },
+    "092_aa97ff74": {
+      "zh": "注册并启动 <code>2rtkserver</code> 的 systemd 服务——<strong>装完就开机自启，不用你手动拉</strong>。",
+      "en": "Registers and starts the <code>2rtkserver</code> systemd service — <strong>it starts on boot afterwards, with nothing to launch by hand</strong>."
+    },
+    "093_d0b6c9fd": {
+      "zh": "装依赖。性能弱的 ARM 盒子这一步要好几分钟，卡着不动是正常的。",
+      "en": "Installing dependencies. On a weak ARM box this takes several minutes; appearing stuck is normal."
+    },
+    "094_1b4fd299": {
+      "zh": "安装完成。末尾会打印访问地址，也就是下一步要打开的那个页面。",
+      "en": "Installation complete. The URL is printed at the end — that is the page you open in the next step."
+    },
+    "095_62066f30": {
+      "zh": "想确认服务真的起来了，跑一句：",
+      "en": "To confirm the service really came up, run:"
+    },
+    "096_33f397e1": {
+      "zh": "看到 <code>active (running)</code> 就往下走。<code>failed</code> 的话先看 <code>journalctl -u 2rtkserver -n 50</code>， 常见原因是 Python 版本太低——Debian 11 / Ubuntu 22.04 以上基本不会遇到。",
+      "en": "If it says <code>active (running)</code>, carry on. If <code>failed</code>, check <code>journalctl -u 2rtkserver -n 50</code> first; the usual cause is a Python version that is too old — on Debian 11 / Ubuntu 22.04 or newer you will basically never hit it."
+    },
+    "097_da5c2a73": {
+      "zh": "第四步：打开网页，配串口和 Caster",
+      "en": "Step 4: open the page, configure serial and Caster"
+    },
+    "098_0660f303": {
+      "zh": "在同一个网络里的电脑或手机上，浏览器打开：",
+      "en": "From a computer or phone on the same network, open in a browser:"
+    },
+    "099_81b68be7": {
+      "zh": "Web 界面",
+      "en": "Web UI"
+    },
+    "100_04f395db": {
+      "zh": "<code>http://盒子的IP:5757</code>",
+      "en": "<code>http://box-ip:5757</code>"
+    },
+    "101_c5a009d5": {
+      "zh": "固定地址",
+      "en": "Fixed address"
+    },
+    "102_25353daf": {
+      "zh": "<code>http://2rtk.local:5757</code>（安卓手机不认 <code>.local</code>，用 IP）",
+      "en": "<code>http://2rtk.local:5757</code> (Android phones do not resolve <code>.local</code>; use the IP)"
+    },
+    "103_8b0e7548": {
+      "zh": "默认账号",
+      "en": "Default account"
+    },
+    "104_7ee69962": {
+      "zh": "<code>admin</code> / <code>admin</code> —— <span class=\"tag tag-bad\">登录后立刻改</span>",
+      "en": "<code>admin</code> / <code>admin</code> — <span class=\"tag tag-bad\">change it right after logging in</span>"
+    },
+    "105_09d2d22b": {
+      "zh": "登录页。默认 <code>admin</code> / <code>admin</code>，登录后第一件事就是改密码。",
+      "en": "The login page. Default is <code>admin</code> / <code>admin</code>; the first thing to do after logging in is change the password."
+    },
+    "106_15c1200e": {
+      "zh": "登录后进左侧的 <strong>Settings（运行设置）</strong>，页面地址是 <code>/config</code>。往下按顺序填四块。",
+      "en": "After logging in, go to <strong>Settings</strong> in the left nav; the page URL is <code>/config</code>. Fill in four blocks in order."
+    },
+    "107_9e4cf9e0": {
+      "zh": "① 模式选 <code>serial</code>",
+      "en": "① Set the mode to <code>serial</code>"
+    },
+    "108_0f6ca6c9": {
+      "zh": "页面最上方就是 Mode 和 Serial。此时模式还是 <code>none</code>，所以什么都没动。",
+      "en": "Mode and Serial are at the top of the page. The mode is still <code>none</code>, so nothing has happened yet."
+    },
+    "109_41b980d1": {
+      "zh": "<code>serial</code> 的意思是：从串口读模块，通过 NTRIP 分发出去。这是基准站唯一要用的模式。",
+      "en": "<code>serial</code> means: read the module over serial and distribute it via NTRIP. This is the only mode a base station needs."
+    },
+    "110_ad22a0d5": {
+      "zh": "② 选串口",
+      "en": "② Choose the serial port"
+    },
+    "111_ef293f3b": {
+      "zh": "点「扫描串口」，程序会枚举系统里所有串口设备，识别到的直接填进下拉框：",
+      "en": "Click “Scan serial ports”; the program enumerates every serial device on the system and fills the ones it recognises into the dropdown:"
+    },
+    "112_0fa900b8": {
+      "zh": "扫描之后，识别到的端口出现在下拉框里，选它就行。",
+      "en": "After scanning, the detected port appears in the dropdown — just select it."
+    },
+    "113_f266d610": {
+      "zh": "知道端口也可以直接手填 <code>/dev/ttyUSB0</code> 或 <code>/dev/ttyACM0</code>，就是第二步里 <code>ls</code> 看到的那个。",
+      "en": "If you know the port you can also type <code>/dev/ttyUSB0</code> or <code>/dev/ttyACM0</code> directly — the one you saw with <code>ls</code> in step 2."
+    },
+    "114_32d4b1ee": {
+      "zh": "③ 填波特率",
+      "en": "③ Enter the baud rate"
+    },
+    "115_7adc3277": {
+      "zh": "本例填的是 <code>/dev/ttyUSB0</code> + 115200，也就是盒子上插着的那个口。",
+      "en": "This example uses <code>/dev/ttyUSB0</code> + 115200 — the port physically plugged into the box."
+    },
+    "116_c1bebd4a": {
+      "zh": "模块",
+      "en": "Module"
+    },
+    "117_5bee80ba": {
+      "zh": "常见波特率",
+      "en": "Typical baud rate"
+    },
+    "118_2ef06dfd": {
+      "zh": "115200 或 460800",
+      "en": "115200 or 460800"
+    },
+    "119_928fd368": {
+      "zh": "38400（走原生 USB 口时不看这个值）",
+      "en": "38400 (irrelevant when using a native USB port)"
+    },
+    "120_462b8de6": {
+      "zh": "不确定就填 115200。正常出数据时这个值必须对，填错了状态页里一个字节都不会动。",
+      "en": "Not sure? Enter 115200. It must be correct for data to flow; with the wrong value not a single byte moves on the status page."
+    },
+    "121_c1df57d4": {
+      "zh": "④ 填云端 Caster",
+      "en": "④ Enter the cloud Caster"
+    },
+    "122_3f28aaf1": {
+      "zh": "同一页往下滚，找到 <em>NTRIP Caster Upload</em> 这一块。要填的就是五项：",
+      "en": "Scroll down the same page to the <em>NTRIP Caster Upload</em> block. Five fields:"
+    },
+    "123_61de513a": {
+      "zh": "上游 Caster 这一块。<strong>默认是关着的</strong>，填完记得把开关打开。",
+      "en": "The upstream Caster block. <strong>It is off by default</strong> — remember to flip the switch after filling it in."
+    },
+    "124_77a49f2c": {
+      "zh": "字段",
+      "en": "Field"
+    },
+    "125_bf97ccb0": {
+      "zh": "填什么",
+      "en": "What to enter"
+    },
+    "126_67d2d797": {
+      "zh": "地址",
+      "en": "Address"
+    },
+    "127_1c70ac32": {
+      "zh": "Caster 的域名或 IP。自己搭的填自己服务器；用 RTK2GO 就填它给的地址",
+      "en": "The Caster’s domain or IP. Your own server if self-hosted; whatever RTK2GO gives you if using theirs"
+    },
+    "128_6cbb7335": {
+      "zh": "端口",
+      "en": "Port"
+    },
+    "129_847fa99c": {
+      "zh": "一般是 <code>2101</code>，少数服务会另指一个，按对方给的填",
+      "en": "Usually <code>2101</code>; a few services use another — follow what they give you"
+    },
+    "130_8517da78": {
+      "zh": "挂载点",
+      "en": "Mountpoint"
+    },
+    "131_1eb59ff0": {
+      "zh": "你的基站在 Caster 上叫什么名字。流动站就是靠这个名字找基站",
+      "en": "The name your base has on the Caster. Rovers find the base by this name"
+    },
+    "132_7e7cb84c": {
+      "zh": "用户名 / 密码",
+      "en": "Username / password"
+    },
+    "133_75023516": {
+      "zh": "Caster 给你开的<strong>源账号</strong>，不是流动站账号，权限不一样，别搞混",
+      "en": "The <strong>source account</strong> the Caster issued you — not a rover account; the permissions differ, so do not mix them up"
+    },
+    "134_f3010581": {
+      "zh": "上传间隔",
+      "en": "Upload interval"
+    },
+    "135_9701b505": {
+      "zh": "多少秒推一次。默认值就够，除非 Caster 那边明确要求",
+      "en": "How many seconds between pushes. The default is fine unless the Caster explicitly asks otherwise"
+    },
+    "136_f68be0e5": {
+      "zh": "没有 Caster 可推？两种办法：先用 <a href=\"/test-caster/\">2RTK 的免费测试服务器</a>试通链路， 或者自己搭一台，见 <a href=\"/caster/\">NTRIP Caster 搭建</a>。只给局域网用的话，也可以开盒子里自带的本地 Caster，见<a href=\"#local-caster\">附篇</a>。",
+      "en": "No Caster to push to? Two options: validate the chain with <a href=\"/test-caster/\">2RTK’s free test server</a>, or build your own — see <a href=\"/caster/\">building an NTRIP Caster</a>. For LAN-only use you can also enable the box’s built-in local Caster, see the <a href=\"#local-caster\">appendices</a>."
+    },
+    "137_59169501": {
+      "zh": "⑤ 保存重启，看数字动起来",
+      "en": "⑤ Save, restart, watch the numbers move"
+    },
+    "138_e8a5ccc6": {
+      "zh": "填完拉到底点保存，页面会重启服务。然后回到<strong>状态页</strong>（首页 <code>/</code>），10～20 秒内应该看到：",
+      "en": "Fill everything in, scroll to the bottom and save; the page restarts the service. Then go back to the <strong>status page</strong> (home, <code>/</code>) and within 10–20 seconds you should see:"
+    },
+    "139_02833915": {
+      "zh": "卫星数往上涨，一般二三十颗；",
+      "en": "The satellite count climbing, usually twenty or thirty;"
+    },
+    "140_58426b55": {
+      "zh": "位置解算出来，经纬度有了具体数值；",
+      "en": "A computed position with real latitude and longitude values;"
+    },
+    "141_74af9735": {
+      "zh": "RTCM 输出区列出 <code>1005</code>、<code>1074</code>、<code>1094</code>、<code>1114</code>、<code>1124</code>、<code>1134</code> 这些报文类型；",
+      "en": "The RTCM output block listing message types such as <code>1005</code>, <code>1074</code>, <code>1094</code>, <code>1114</code>, <code>1124</code>, <code>1134</code>;"
+    },
+    "142_c427f44c": {
+      "zh": "Caster 那一栏的连接状态亮起来。",
+      "en": "The Caster row’s connection status lit up."
+    },
+    "143_520251fb": {
+      "zh": "看到这些，站就已经在干活了",
+      "en": "When you see this, the station is working"
+    },
+    "144_0ac8d1e2": {
+      "zh": "状态页是这个程序的主视图，平时看它就够了。模式、串口、卫星数、位置、RTCM 输出、运行时长都在上面， 走 WebSocket 推送，数字会自己跳，不用刷新。",
+      "en": "The status page is the program’s main view; day to day it is all you need. Mode, serial port, satellite count, position, RTCM output and uptime are all on it, pushed over WebSocket — the numbers tick by themselves, no refresh."
+    },
+    "145_3d9210f9": {
+      "zh": "正常出数据的状态页：模式 <code>serial</code>、卫星数几十颗、位置有了、RTCM 在播发。",
+      "en": "A healthy status page: mode <code>serial</code>, dozens of satellites, a position, RTCM being broadcast."
+    },
+    "146_a556b819": {
+      "zh": "卫星卡片：按星座列出已跟踪 / 可见数量。",
+      "en": "The satellite card: tracked / visible counts per constellation."
+    },
+    "147_63d91f7e": {
+      "zh": "出口卡片：每个出口一个状态灯。",
+      "en": "The output card: one status light per output."
+    },
+    "148_c868ff1d": {
+      "zh": "下方是系统日志。出问题先看这里，它按时间顺序记下了每次连接、断开和报错。",
+      "en": "Below that is the system log. Look here first when something breaks — it records every connection, disconnection and error in time order."
+    },
+    "149_6a14cd9a": {
+      "zh": "现象",
+      "en": "Symptom"
+    },
+    "150_ce336e9f": {
+      "zh": "先查什么",
+      "en": "Check first"
+    },
+    "151_0be3a768": {
+      "zh": "卫星数是 0",
+      "en": "Satellite count is 0"
+    },
+    "152_b3123974": {
+      "zh": "串口或波特率错了。回第四步②③，两次都填对才算数",
+      "en": "Wrong serial port or baud rate. Go back to step 4 ②③ — it only counts if both are right"
+    },
+    "153_4a13c69d": {
+      "zh": "有卫星、没位置",
+      "en": "Satellites but no position"
+    },
+    "154_98e0cab4": {
+      "zh": "天线被挡了。搬到窗外或楼顶，等一两分钟重新搜星",
+      "en": "The antenna is blocked. Move it outside the window or to the roof and give it a minute or two to re-acquire"
+    },
+    "155_9470f542": {
+      "zh": "有位置、Caster 不亮",
+      "en": "Position but Caster not lit"
+    },
+    "156_2cf84aec": {
+      "zh": "地址 / 端口 / 挂载点 / 源账号有一项不对，或者在 Caster 上这个挂载点已被别人占用",
+      "en": "One of address / port / mountpoint / source account is wrong, or that mountpoint is already taken by someone else on the Caster"
+    },
+    "157_306ea27e": {
+      "zh": "全部正常但流动站拿不到固定解",
+      "en": "Everything normal but the rover never fixes"
+    },
+    "158_22f85938": {
+      "zh": "流动站连的挂载点不对，或者它离基站太远（超过 20～30 km 精度会掉）",
+      "en": "The rover is on the wrong mountpoint, or is too far from the base (accuracy degrades beyond 20–30 km)"
+    },
+    "159_25b553c2": {
+      "zh": "<b>到这儿主线就完了。</b>坐标现在还是模块自己算的粗值，精度在分米到米级—— 给农机自动驾驶、放样这种要求厘米级的活，得把坐标定准，见下一节。",
+      "en": "<b>That completes the main line.</b> The coordinate is still a rough value computed by the module, decimetres to metres — for centimetre work such as auto-steer or stakeout you need it calibrated, see the next section."
+    },
+    "160_b3387007": {
+      "zh": "附篇",
+      "en": "Appendices"
+    },
+    "161_7a8daeb8": {
+      "zh": "附篇一：天线怎么选、怎么固定、怎么验收",
+      "en": "Appendix 1: choosing, mounting and accepting an antenna"
+    },
+    "162_fa08cf55": {
+      "zh": "天线是这套系统里最容易被糊弄过去的零件：它不上屏幕、不报错、也不进日志， 但基站能收到几颗星、坐标稳到什么程度，八成由它决定。这一节按顺序讲三件事—— <strong>买之前怎么挑</strong>、<strong>装的时候注意什么</strong>、<strong>装完怎么判断合不合格</strong>。",
+      "en": "The antenna is the part most easily fudged in this system: it has no screen, reports no errors and never appears in the log, yet it decides eight-tenths of how many satellites the base sees and how stable the coordinate is. This section covers three things in order — <strong>how to choose before buying</strong>, <strong>what matters while mounting</strong>, and <strong>how to judge the result afterwards</strong>."
+    },
+    "163_78ec851f": {
+      "zh": "买之前：有源还是无源",
+      "en": "Before buying: active or passive"
+    },
+    "164_dfd35d14": {
+      "zh": "无源天线只有振子，信号从天线到模块这一路的损耗，全算在接收机头上； 有源天线在天线壳子里加了一级低噪声放大器（LNA），信号先在原地放大，再走那段长线。 差别就在这：<strong>放大器放在馈线之前，后面的线损就不再直接恶化整机的噪声系数。</strong>",
+      "en": "A passive antenna is only the radiating element, so all the loss between antenna and module lands on the receiver. An active antenna adds a low-noise amplifier (LNA) inside the antenna housing, amplifying the signal in place before it travels the long cable. The difference: <strong>with the amplifier ahead of the feedline, cable loss no longer directly degrades the system noise figure.</strong>"
+    },
+    "165_09909cfb": {
+      "zh": "换成买天线时的判断标准，就一句话：<strong>馈线超过 10 cm，就该上有源天线。</strong> 基站的天线在楼顶、盒子在屋里，中间十几米线，这条没什么可犹豫的——必须是有源。 代价是多喂一点电（3～20 mA），这口电由模块 RF 口顺着同轴送上去，不用另外拉线。",
+      "en": "As a buying rule that reduces to one sentence: <strong>if the feedline is longer than 10 cm, go active.</strong> A base antenna on the roof with the box indoors and a dozen metres of cable between them leaves no doubt — it must be active. The cost is a little extra current (3–20 mA), fed up the coax from the module’s RF port, so no extra wire."
+    },
+    "166_d102396f": {
+      "zh": "有源天线的信号链：振子 → LNA（在天线壳子里）→ 同轴 → 接收机端的 LNA。 整机噪声由第一级说了算，所以把放大器挪到天线壳子里，比在接收机那头做任何补救都管用。 （图源：u-blox UBX-15030289 R03）",
+      "en": "The signal chain of an active antenna: element → LNA (inside the housing) → coax → LNA at the receiver. System noise is set by the first stage, so moving the amplifier into the antenna housing beats any remedy at the receiver end. (Source: u-blox UBX-15030289 R03)"
+    },
+    "167_0dcb9005": {
+      "zh": "第二个坑是增益怎么读。<strong>厂商只标一个「总增益 40 dB」，这个数没法用。</strong> 有源天线的增益是两段相加：天线本体增益（dBic）＋ 放大器增益（dB）。 「放大器猛、振子烂」的组合，总数字照样漂亮，但源头收到的能量本来就少，后面补不回来。 挑的时候要这三个数：",
+      "en": "The second trap is how gain is quoted. <strong>A vendor stating only “40 dB total gain” gives you an unusable number.</strong> Active antenna gain is the sum of two parts: the antenna’s own gain (dBic) plus the amplifier gain (dB). A “hot amplifier, poor element” combination still shows a handsome total, but the energy arriving at the element was never there and cannot be added later. Ask for these three numbers:"
+    },
+    "168_918c2ced": {
+      "zh": "要看",
+      "en": "Spec"
+    },
+    "169_01141608": {
+      "zh": "合格线",
+      "en": "Pass mark"
+    },
+    "170_c98bd1e6": {
+      "zh": "为什么",
+      "en": "Why"
+    },
+    "171_257e596b": {
+      "zh": "天线本体增益（dBic）",
+      "en": "Antenna gain (dBic)"
+    },
+    "172_b4e6d053": {
+      "zh": "4 dBic 以上算好",
+      "en": "Above 4 dBic is good"
+    },
+    "173_ddb80da3": {
+      "zh": "这是振子真正收进多少能量，放大器补不了这一项",
+      "en": "This is the energy the element actually captures; no amplifier can add it"
+    },
+    "174_c29ec22b": {
+      "zh": "LNA 增益（dB）",
+      "en": "LNA gain (dB)"
+    },
+    "175_717def53": {
+      "zh": "15 dB 就够，不必超过 26 dB",
+      "en": "15 dB is enough; no need to exceed 26 dB"
+    },
+    "176_f97dc6fa": {
+      "zh": "15 dB 推到 5 米馈线已经够用；再高对模块没有意义",
+      "en": "15 dB covers 5 m of feedline; more is meaningless for the module"
+    },
+    "177_65cd5dd7": {
+      "zh": "LNA 噪声系数（NF）",
+      "en": "LNA noise figure (NF)"
+    },
+    "178_d0ef873d": {
+      "zh": "2 dB 以下",
+      "en": "Below 2 dB"
+    },
+    "179_87684a20": {
+      "zh": "整机噪声由第一级决定，这项比增益更值钱",
+      "en": "System noise is set by the first stage, so this matters more than gain"
+    },
+    "180_a87d5666": {
+      "zh": "放大器也不是越猛越好：短馈线配 35 dB 以上的增益，可能把模块前端顶到饱和， 表现是「星都在、C/N0 上不去」，严重的干脆搜不到星。",
+      "en": "More amplifier is not always better: a short feedline with 35 dB or more can saturate the module’s front end, showing up as “all satellites present but C/N0 will not rise”, or in bad cases no satellites at all."
+    },
+    "181_39613101": {
+      "zh": "四种天线，挑一种",
+      "en": "Four antenna types, pick one"
+    },
+    "182_e4e46c72": {
+      "zh": "类型",
+      "en": "Type"
+    },
+    "183_a3f612ac": {
+      "zh": "强在哪",
+      "en": "Strengths"
+    },
+    "184_d8769e71": {
+      "zh": "弱在哪 / 用在哪",
+      "en": "Weaknesses / where it fits"
+    },
+    "185_c517cd58": {
+      "zh": "<strong>四臂螺旋</strong><br />（你手上那根）",
+      "en": "<strong>Four-arm helix</strong><br />(the one you have)"
+    },
+    "186_36c1ff9b": {
+      "zh": "全向，不用对准方向；便宜、皮实",
+      "en": "Omnidirectional, no aiming; cheap and rugged"
+    },
+    "187_fa77b2a1": {
+      "zh": "增益低，还会把四周的反射信号一起收进来。临时测试用它，长期站不用",
+      "en": "Low gain, and it collects surrounding reflections too. Use it for temporary tests, not permanent stations"
+    },
+    "188_4abce266": {
+      "zh": "<strong>陶瓷贴片 / 测量蘑菇头</strong>",
+      "en": "<strong>Ceramic patch / survey mushroom head</strong>"
+    },
+    "189_2dba9a17": {
+      "zh": "上半球增益高，低仰角的星也收得住；配好金属地盘后很稳",
+      "en": "High gain over the upper hemisphere, so low-elevation satellites come in; very stable on a proper metal ground plane"
+    },
+    "190_d832df3a": {
+      "zh": "必须水平放置，性能依赖脚下地盘。长期跑的基站默认选它",
+      "en": "Must sit level; performance depends on the ground plane beneath. The default for permanent base stations"
+    },
+    "191_35fbb03b": {
+      "zh": "<strong>扼流圈天线</strong><br />（带圆盘或多环）",
+      "en": "<strong>Choke-ring antenna</strong><br />(disc or multi-ring)"
+    },
+    "192_3c5fd8fa": {
+      "zh": "压掉地面反射的多路径，相位中心稳",
+      "en": "Suppresses ground-reflected multipath, stable phase centre"
+    },
+    "193_3a2a420c": {
+      "zh": "贵、重、大。要厘米级重复性的测绘站才值这个钱",
+      "en": "Expensive, heavy, large. Only worth it for survey stations needing centimetre repeatability"
+    },
+    "194_104f98ca": {
+      "zh": "<strong>模块自带的小陶瓷块</strong>",
+      "en": "<strong>The module’s own small ceramic patch</strong>"
+    },
+    "195_6c73745c": {
+      "zh": "极小、极便宜",
+      "en": "Tiny and very cheap"
+    },
+    "196_acd2393b": {
+      "zh": "线性极化白丢 3 dB，星少、漂移大。别用在基站上",
+      "en": "Linear polarisation throws away 3 dB, few satellites, heavy drift. Do not use it on a base"
+    },
+    "197_04f3ca5b": {
+      "zh": "关于螺旋天线有个反直觉的点，值得单独说：在遮挡多的环境里，螺旋往往「看到的星更多」， 因为它四面八方都收。但多出来的那些多半是<strong>反射信号</strong>，路径不确定， 解算时反而把结果拖坏——<strong>星多不等于解好</strong>。 永久基站要的是干净的上半球视野，所以最后落到蘑菇头上：不是因为它星多，是因为它收得干净。",
+      "en": "One counter-intuitive point about helix antennas deserves its own paragraph: in cluttered surroundings a helix often “sees more satellites” because it receives from all directions. But most of the extras are <strong>reflections</strong> with uncertain paths, and they make the solution worse — <strong>more satellites is not a better fix</strong>. A permanent base wants a clean upper hemisphere, which is why it ends up on a mushroom head: not because it sees more, but because what it sees is clean."
+    },
+    "198_d6ad4bc6": {
+      "zh": "放哪儿：先看这几条",
+      "en": "Placement: start with these rules"
+    },
+    "199_5b82c5cd": {
+      "zh": "RTK 基站的天线跟电视天线不一样：它要的是<strong>整片天空</strong>，不是某个方向。 所以判断位置好不好，只看这几条：",
+      "en": "An RTK base antenna is not like a TV antenna: it wants <strong>the whole sky</strong>, not one direction. So judge a position only by these:"
+    },
+    "200_508a2ec1": {
+      "zh": "<strong>天线面是「躺着」的，不是「看着」的。</strong>贴片和蘑菇头的天线面必须<strong>平行于地平线</strong>、朝正上方；歪着装，等于自己砍掉一半天空。",
+      "en": "<strong>The antenna face lies flat, it does not “look at” anything.</strong> Patch and mushroom antennas must be <strong>parallel to the horizon</strong> facing straight up; tilted mounting cuts half the sky away yourself."
+    },
+    "201_77640b57": {
+      "zh": "<strong>仰角 10° 以上没有遮挡。</strong>墙、树、广告牌、光伏板都算遮挡。",
+      "en": "<strong>No obstruction above 10° elevation.</strong> Walls, trees, billboards, solar panels all count."
+    },
+    "202_b08d9977": {
+      "zh": "<strong>装上之后不会动。</strong>天线挪一厘米，基站的坐标就错一厘米，而且是永久的。",
+      "en": "<strong>It will not move after installation.</strong> Move the antenna one centimetre and the base coordinate is wrong by one centimetre, permanently."
+    },
+    "203_2b76b0f3": {
+      "zh": "<strong>离金属和大功率设备远一点。</strong>屋顶水箱、空调外机、避雷针都会影响信号。",
+      "en": "<strong>Keep away from metal and high-power equipment.</strong> Rooftop water tanks, air-conditioner units and lightning rods all affect the signal."
+    },
+    "204_9f3a6592": {
+      "zh": "左列是推荐位置，右列是「实在没办法才用」。三组里对基站最有意义的是<strong>中间那组</strong>： 天线要高过屋顶、还要离旁边更高的楼远一点。右边那种把杆子立在女儿墙内侧、紧贴着高楼的装法， 挡掉的是同一片天空，还额外收进一堆反射信号。车和卡车两组道理一样——隔着玻璃、隔着货箱挡板，信号就是进不来。 （图源：u-blox UBX-15030289 R03）",
+      "en": "The left column is recommended, the right column is “only if you have no choice”. Of the three pairs the middle one matters most for a base: the antenna must clear the roof and stay away from taller buildings nearby. The right-hand arrangement — a mast inside the parapet, tight against a tall building — blocks the same sky and additionally collects a pile of reflections. The car and truck pairs follow the same logic: through glass, through a cargo box wall, the signal simply does not arrive. (Source: u-blox UBX-15030289 R03)"
+    },
+    "205_690e912e": {
+      "zh": "楼顶的规范做法",
+      "en": "The proper rooftop installation"
+    },
+    "206_e212e831": {
+      "zh": "这就是长期跑基站的装法：蘑菇头天线拧在立杆顶端，立杆固定到承重结构上，整体不晃。 跟你手上那个带磁吸底座的螺旋天线不是一回事。",
+      "en": "This is how a permanent base is mounted: a mushroom antenna screwed onto the top of a mast, the mast fixed to load-bearing structure, the whole thing rigid. Not the same as the magnetic-base helix in your hand."
+    },
+    "207_96b12598": {
+      "zh": "<h3>找承重结构，别找栏杆</h3> <p> 女儿墙内侧、楼梯间外墙、水箱支架这类固定的混凝土或实心砖结构。栏杆、彩钢瓦、通风管一律不要 ——风一大它们自己就在晃。 </p>",
+      "en": "<h3>Find load-bearing structure, not railings</h3> <p> The inner face of a parapet, the outer wall of a stairwell, a water-tank frame — fixed concrete or solid brick. Railings, corrugated steel and ventilation ducts are out; they sway in any wind. </p>"
+    },
+    "208_a2a47855": {
+      "zh": "<h3>立杆垂直，膨胀螺丝打进墙里</h3> <p> 直径 40～50 mm 的镀锌钢管或铝管，长度一米到一米五。用膨胀螺丝配支架固定，别用抱箍夹在管子上。 立杆顶端要<strong>高出女儿墙至少半米</strong>，不然低仰角的卫星还是被墙挡着。 </p>",
+      "en": "<h3>Plumb mast, expansion bolts into the wall</h3> <p> Galvanised steel or aluminium tube 40–50 mm in diameter, one to one and a half metres long. Fix it with expansion bolts and a bracket — not a clamp gripping another pipe. The mast top must <strong>clear the parapet by at least half a metre</strong>, otherwise the wall still blocks low-elevation satellites. </p>"
+    },
+    "209_bf1e0591": {
+      "zh": "<h3>天线拧上去，螺纹涂防水胶</h3> <p> 蘑菇头天线的底面有个 5/8 英寸或 M8 的螺纹孔，拧到立杆顶端的转接头上。螺纹和接头全部做防水， 户外基站的头号杀手是进水，不是软件。 </p>",
+      "en": "<h3>Screw the antenna on, seal the threads</h3> <p> A mushroom antenna has a 5/8-inch or M8 threaded hole in its base; screw it onto the adapter at the mast top. Waterproof the threads and connector completely — the number one killer of outdoor base stations is water ingress, not software. </p>"
+    },
+    "210_55fd41b9": {
+      "zh": "<h3>馈线下来，做滴水弯</h3> <p> 馈线从天线往下走的时候，在进入室内之前绕一个向下的弯（滴水弯），雨水就不会顺着线灌进屋。 改用 LMR400 这类低损耗同轴，长度尽量控制在 10 米以内，接头全做防水。 </p>",
+      "en": "<h3>Run the feedline down with a drip loop</h3> <p> Where the feedline comes down and before it enters the building, loop it downward (a drip loop) so rain cannot run along the cable indoors. Use low-loss coax such as LMR400, keep the run under 10 metres where possible, and waterproof every connector. </p>"
+    },
+    "211_54eb8989": {
+      "zh": "<h3>避雷和接地</h3> <p> 天线高于周围建筑时，必须做接闪：加同轴避雷器，外壳接地，接地电阻尽量做到 4 Ω 以下。 嫌麻烦也至少做到——<strong>打雷时把馈线拔下来</strong>，比什么都管用。 </p>",
+      "en": "<h3>Lightning protection and grounding</h3> <p> If the antenna stands above surrounding buildings, provide an air termination: fit a coaxial surge arrestor, ground the housing, and aim for earth resistance below 4 Ω. If that is too much trouble, at minimum <strong>unplug the feedline when it thunders</strong> — that beats everything else. </p>"
+    },
+    "212_654a4dcb": {
+      "zh": "脚下那块金属：地盘有多大才算够",
+      "en": "The metal underneath: how big a ground plane is enough"
+    },
+    "213_bef58aff": {
+      "zh": "贴片天线不是独立工作的，它得「骑」在一块金属上——这块金属叫地平面。它不只是接地， 还直接决定天线的增益、极化干不干净、后瓣有多强。所以蘑菇头出厂自带的那块圆底盘不是装饰件， 是天线的一部分：<strong>别拆、别换小的</strong>。",
+      "en": "A patch antenna does not work alone; it rides on a piece of metal called the ground plane. That plane is not just a ground connection — it determines the antenna’s gain, how clean the polarisation is and how strong the back lobe gets. Which is why the round base a mushroom head ships with is not decoration but part of the antenna: <strong>do not remove it, do not swap in a smaller one</strong>."
+    },
+    "214_7fd13680": {
+      "zh": "同一块贴片，摆在地盘正中最好，稍微偏一点还能接受，贴到边上就等于把天线劈成两半—— 增益掉、方向图歪、后瓣变强。（图源：u-blox UBX-15030289 R03）",
+      "en": "The same patch sits best in the middle of the plane; slightly off-centre is tolerable, but at the edge the antenna is effectively cut in half — gain drops, the pattern skews, the back lobe grows. (Source: u-blox UBX-15030289 R03)"
+    },
+    "215_6f658fdd": {
+      "zh": "横轴是底盘边长。左图：增益随地盘变大先涨、很快趋平；右图：轴比（衡量极化有多接近理想圆极化） 在 50 mm 附近最低，再大反而变差。所以底盘不是越大越好，<strong>50×50 到 70×70 mm 是裸贴片的甜点区</strong>。 （原文这页横轴末格印成 200 mm，按正文应为 110 mm，是文档的笔误，不影响结论。）",
+      "en": "The horizontal axis is ground-plane side length. Left: gain rises with plane size then flattens quickly; right: axial ratio (how close the polarisation is to ideal circular) is lowest around 50 mm and worsens beyond that. So bigger is not better — <strong>50×50 to 70×70 mm is the sweet spot for a bare patch</strong>. (The source page misprints the last axis label as 200 mm; per the text it should be 110 mm — a documentation typo that does not change the conclusion.)"
+    },
+    "216_b26a80ef": {
+      "zh": "底盘太小还有个副作用：后瓣变强，朝下的那半边也开始收东西，收进来的正是地面和墙面反射的多路径。 这就解释了为什么长期站愿意用带扼流圈的大家伙——那一圈环槽干的活，就是把下半球「堵死」。",
+      "en": "A ground plane that is too small has another side effect: the back lobe grows and the lower half starts receiving too — exactly the multipath reflected from ground and walls. Which explains why permanent stations happily use a bulky choke-ring unit: the ring of slots is there to shut the lower hemisphere off."
+    },
+    "217_fcd3d598": {
+      "zh": "干扰：什么会让它失聪",
+      "en": "Interference: what makes it deaf"
+    },
+    "218_44caa0e8": {
+      "zh": "GPS 信号落地时，功率比热噪声还低十几 dB，所以它对旁边的强信号极其敏感。 下面这张图是同一件事的两个视角：上半张放大到 1575 MHz 附近，一根比信号高几十 dB 的干扰柱就立在频点上； 下半张把范围拉到 0～2000 MHz，能看到手机基站那几段（850 / 900 / 1800 / 1900）比 GPS 高出好几个数量级。",
+      "en": "By the time a GPS signal reaches the ground it is more than ten dB below thermal noise, which makes it extremely sensitive to strong signals nearby. The figure below shows the same thing from two angles: the top zooms to around 1575 MHz, where an interference spike tens of dB above the signal sits right on frequency; the bottom widens to 0–2000 MHz, revealing the cellular bands (850 / 900 / 1800 / 1900) several orders of magnitude above GPS."
+    },
+    "219_b2008ede": {
+      "zh": "上：带内干扰，频率直接压在 1575 MHz 上。下：带外干扰，手机基站、WiFi 这类，靠得够近也能把前端压饱和。 注意 GPS 信号那根蓝色小柱子有多矮。（图源：u-blox UBX-15030289 R03）",
+      "en": "Top: in-band interference sitting directly on 1575 MHz. Bottom: out-of-band interference from cellular, Wi-Fi and the like, which can saturate the front end from close enough. Note how short the little blue GPS bar is. (Source: u-blox UBX-15030289 R03)"
+    },
+    "220_70c30097": {
+      "zh": "具体到你家楼顶，要提防的是这几类：",
+      "en": "On your own roof, these are the things to watch for:"
+    },
+    "221_88027a4a": {
+      "zh": "干扰源",
+      "en": "Interferer"
+    },
+    "222_bdada0fd": {
+      "zh": "为什么要提防",
+      "en": "Why it matters"
+    },
+    "223_ade1443e": {
+      "zh": "手机 / 4G 基站天线",
+      "en": "Cellular / 4G base antennas"
+    },
+    "224_cf25eeca": {
+      "zh": "发射功率能到 2 W，而模块 RF 口最多只吃 −5 dBm。挨太近，加滤波器都救不回来",
+      "en": "They can transmit 2 W while the module’s RF input tolerates −5 dBm. Too close and no filter can save you"
+    },
+    "225_ff14ed5b": {
+      "zh": "屋顶路由器、监控、对讲机",
+      "en": "Rooftop routers, cameras, walkie-talkies"
+    },
+    "226_2de77316": {
+      "zh": "频率不在 GPS 频段，但强信号一样会让前端饱和，表现是整体掉星",
+      "en": "Off the GPS band, but strong signals still saturate the front end — showing up as a drop in satellites overall"
+    },
+    "227_fdb36435": {
+      "zh": "开关电源、逆变器、太阳能控制器",
+      "en": "Switching supplies, inverters, solar controllers"
+    },
+    "228_1d1bc2b3": {
+      "zh": "宽谱噪声，天线越近越糟，属于「看不见但一直扣分」",
+      "en": "Broadband noise; the closer the antenna the worse, the kind of “invisible but constantly losing points”"
+    },
+    "229_b4553f96": {
+      "zh": "盒子本体、USB 3.0 硬盘",
+      "en": "The box itself, USB 3.0 drives"
+    },
+    "230_13bfc01c": {
+      "zh": "CPU 时钟的谐波能拉到 1.5 GHz，还可能压过噪声底",
+      "en": "CPU clock harmonics reach 1.5 GHz and can exceed the noise floor"
+    },
+    "231_4c8dc51c": {
+      "zh": "量化一点的原则：<strong>天线离这些设备 1 米以上，基本就不算问题了</strong>。 做不到 1 米，就把立杆再抬高一点——抬高比加滤波器便宜得多，也更靠得住。",
+      "en": "A quantified rule: <strong>keep the antenna more than a metre from these devices and they essentially stop mattering</strong>. If a metre is impossible, raise the mast — raising is far cheaper and more reliable than filtering."
+    },
+    "232_2d776926": {
+      "zh": "天线高：量的是什么",
+      "en": "Antenna height: what is actually measured"
+    },
+    "233_6ee903b2": {
+      "zh": "这里有个必须搞清楚的概念：RTCM 里的坐标<strong>不是</strong>立杆底部、不是楼顶地面， 而是天线的<strong>相位中心（Antenna Phase Centre，APC）</strong>——一个在天线内部、跟着信号入射角会飘几毫米的虚拟点。",
+      "en": "A concept worth getting straight: the coordinate in RTCM is <strong>not</strong> the foot of the mast and not the roof surface, but the antenna’s <strong>phase centre (APC)</strong> — a virtual point inside the antenna that shifts a few millimetres with the incidence angle."
+    },
+    "234_e0bfb740": {
+      "zh": "你手上的坐标是",
+      "en": "Your coordinate refers to"
+    },
+    "235_aaa2ff23": {
+      "zh": "怎么换到相位中心",
+      "en": "How to get to the phase centre"
+    },
+    "236_dbb92880": {
+      "zh": "地面控制点（标石中心）",
+      "en": "A ground control point (mark centre)"
+    },
+    "237_164c7b3d": {
+      "zh": "加天线高：从控制点量到天线参考点（ARP），再加天线厂给的相位中心偏移",
+      "en": "Add the antenna height: measure from the control point to the antenna reference point (ARP), then add the phase-centre offset from the antenna datasheet"
+    },
+    "238_3abf8f42": {
+      "zh": "立杆顶端（天线底面）",
+      "en": "Mast top (antenna base)"
+    },
+    "239_d8510336": {
+      "zh": "加厂家规格书里的相位中心高度，一般几厘米",
+      "en": "Add the phase-centre height from the datasheet, typically a few centimetres"
+    },
+    "240_b25ed1e5": {
+      "zh": "别人用流动站直接测的天线位置",
+      "en": "An antenna position someone surveyed directly with a rover"
+    },
+    "241_61d963e8": {
+      "zh": "已经是相位中心，直接用",
+      "en": "Already the phase centre; use it as is"
+    },
+    "242_7d80e1c3": {
+      "zh": "<b>量垂直高，别量斜高。</b>量斜高再乘余弦，多一步换算就多一个出错的机会。 量两次、换个人复核一次——几厘米的差错，在 RTK 里就是几厘米的系统误差，而且事后补救不回来。",
+      "en": "<b>Measure vertical height, never slant height.</b> A slant measurement times a cosine adds one more conversion and one more chance to err. Measure twice and have someone else check — a few centimetres of error is a few centimetres of systematic error in RTK, and it cannot be fixed afterwards."
+    },
+    "243_3ec24f11": {
+      "zh": "装完怎么验收：只看 C/N0",
+      "en": "Accepting the installation: look only at C/N0"
+    },
+    "244_c3b3c5d3": {
+      "zh": "全部装完，先别急着看坐标——先看 <strong>C/N0</strong>（载噪比，单位 dBHz）。 它是唯一能直接告诉你「这根天线行不行」的数字，模块上报的每颗星报文里都带着。 本程序的状态页能看到卫星<strong>数量</strong>，但看不到每颗星的强度；要逐颗看，用模块原厂工具 （u-center、QGNSS 这类）连上，打开卫星信噪比列表。",
+      "en": "Once everything is mounted, resist the urge to look at coordinates — look at <strong>C/N0</strong> (carrier-to-noise ratio, in dBHz). It is the only number that directly tells you whether this antenna is any good, and every satellite message the module reports carries it. This program’s status page shows the satellite <strong>count</strong> but not per-satellite strength; for that, connect the vendor tool (u-center, QGNSS and similar) and open the satellite C/N0 list."
+    },
+    "245_f6d051dd": {
+      "zh": "最强那几颗星的平均 C/N0",
+      "en": "Average C/N0 of the strongest satellites"
+    },
+    "246_26670dda": {
+      "zh": "说明",
+      "en": "Verdict"
+    },
+    "247_bed383f5": {
+      "zh": "50 dBHz 以上",
+      "en": "Above 50 dBHz"
+    },
+    "248_190b83f2": {
+      "zh": "优秀。天线、位置、馈线都到位了",
+      "en": "Excellent. Antenna, position and feedline are all right"
+    },
+    "249_adca8ccc": {
+      "zh": "47 左右",
+      "en": "Around 47"
+    },
+    "250_a5c49943": {
+      "zh": "现成有源天线的正常水平，合格",
+      "en": "Normal for an off-the-shelf active antenna; a pass"
+    },
+    "251_c81cf962": {
+      "zh": "44 以上",
+      "en": "Above 44"
+    },
+    "252_44c3be53": {
+      "zh": "合格线。低于这个数，模块达不到标称性能",
+      "en": "The pass mark. Below this the module cannot reach its rated performance"
+    },
+    "253_c5d4fb20": {
+      "zh": "勉强能用，但要查：遮挡、接头有没有拧紧、天线是不是歪的",
+      "en": "Barely usable — check obstructions, whether connectors are tight, whether the antenna is tilted"
+    },
+    "254_30cd27b3": {
+      "zh": "40 以下",
+      "en": "Below 40"
+    },
+    "255_b8a1801f": {
+      "zh": "有问题。这时先怀疑天线和馈线，别怀疑模块",
+      "en": "A problem. Suspect the antenna and feedline first, not the module"
+    },
+    "256_7c6c6458": {
+      "zh": "比的是<strong>高仰角强星的平均值</strong>，别拿全天空平均去套——低仰角那几颗天生就弱， 掺进来会把结论带偏。",
+      "en": "Compare the <strong>average of the strong, high-elevation satellites</strong>; do not apply an all-sky average — the low-elevation ones are naturally weak and will skew the conclusion."
+    },
+    "257_5a169889": {
+      "zh": "想知道「这个位置到底挡了多少天空」，盯数字看不出来，得画图：用 u-center 的 Sky View 记录 <strong>12 小时</strong>，把天线整体<strong>水平转 180°</strong>，再记 12 小时，两次合起来才是完整的南北半球视野。 下图是同一天两台设备的记录：",
+      "en": "To find out how much sky a position actually blocks, numbers will not tell you — you have to draw it. Record <strong>12 hours</strong> with u-center’s Sky View, rotate the antenna <strong>180° horizontally</strong>, record another 12 hours; only both halves together give the full north-south sky view. Below are two devices recorded on the same day:"
+    },
+    "258_d3c6d8d8": {
+      "zh": "左：位置没选好，正北方向一大片是空的，等于那半边天空白扔。右：遮挡少，整圈都有信号，颜色越绿信号越强。 （图源：u-blox UBX-15030289 R03）",
+      "en": "Left: a poorly chosen position — a large empty sector to the north, half the sky wasted. Right: little obstruction, signal all the way round; greener means stronger. (Source: u-blox UBX-15030289 R03)"
+    },
+    "259_79c94304": {
+      "zh": "<strong>冷启动 30～40 秒</strong>：天空视野好的话，上电到第一次定位就这么久（多测十几次取平均）。",
+      "en": "<strong>Cold start 30–40 seconds</strong>: with a good sky view, that is power-on to first fix (average over a dozen attempts)."
+    },
+    "260_60d35435": {
+      "zh": "<strong>C/N0 忽高忽低</strong>：先查接头。SMA 要拧到底，户外接头全做防水，这比换天线有用。",
+      "en": "<strong>C/N0 jumping around</strong>: check the connectors first. Screw SMA fully home and waterproof every outdoor joint — that helps more than changing antennas."
+    },
+    "261_58b4075f": {
+      "zh": "<b>一句话总结：装完不合格，先怀疑天线和馈线。</b>接收机再贵，也救不回一根差天线—— 这是 u-blox 那份文档开篇的原话，也是楼顶施工时最该记住的一句。",
+      "en": "<b>In one line: if the installation fails the test, suspect the antenna and feedline first.</b> No receiver, however expensive, rescues a bad antenna — it is the opening line of that u-blox document, and the one worth remembering on a roof."
+    },
+    "262_627dc332": {
+      "zh": "附篇二：把盒子刷成 Armbian",
+      "en": "Appendix 2: flashing the box to Armbian"
+    },
+    "263_ce048b2c": {
+      "zh": "盒子出厂是安卓，而 2RTK Server 只能跑在 Linux 上。只要刷成功，后面全是点鼠标， 所以这一步值得多花点时间挑对镜像。",
+      "en": "Boxes ship with Android, and 2RTK Server only runs on Linux. Once flashing succeeds everything afterwards is mouse clicks, so this step is worth time spent picking the right image."
+    },
+    "264_4bbfde61": {
+      "zh": "1. 确认型号，找对镜像",
+      "en": "1. Identify the model, find the right image"
+    },
+    "265_49e376b1": {
+      "zh": "拆开看主控丝印，或者查盒子型号对应的 SoC。拿到 SoC 之后去 Armbian 官网的 <em>Download</em> 页找板型。 玩客云（OneCloud，S805）这类没有官方板型的，用社区维护的 Armbian 镜像； 树莓派最省事，官方 Raspberry Pi OS 64-bit 也行——2RTK Server 只要求 Debian 系 + Python 3.8 以上。",
+      "en": "Open it up and read the SoC marking, or look up the SoC for the box model. With the SoC in hand, find the board on Armbian’s <em>Download</em> page. For boards without an official target, such as the OneCloud (S805), use a community-maintained Armbian image; a Raspberry Pi is easiest of all — official Raspberry Pi OS 64-bit works too, since 2RTK Server only needs a Debian family plus Python 3.8 or newer."
+    },
+    "266_7ce41fbe": {
+      "zh": "2. 烧录",
+      "en": "2. Write the image"
+    },
+    "267_ce400614": {
+      "zh": "用 balenaEtcher 或 Rufus 把 <code>.img</code> 写进 SD 卡或 U 盘，比命令行 <code>dd</code> 少踩坑。 部分 Amlogic 盒子要走厂商的 USB 烧录工具线刷，或者先短接进刷机模式——这一步照社区帖子做， 同型号的教程基本通用。",
+      "en": "Use balenaEtcher or Rufus to write the <code>.img</code> to an SD card or USB stick — fewer pitfalls than <code>dd</code> on the command line. Some Amlogic boxes need the vendor’s USB burning tool, or a short-circuit to enter flashing mode first; follow community posts for this, since tutorials for the same model are broadly interchangeable."
+    },
+    "268_ecf78903": {
+      "zh": "3. 首次开机",
+      "en": "3. First boot"
+    },
+    "269_76721707": {
+      "zh": "插卡、接网线、上电。等两三分钟，从路由器后台找到它的 IP，SSH 进去（Armbian 首次登录会要求改 root 密码、建普通用户）。 然后确认三件事：",
+      "en": "Insert the card, plug in the network cable, power up. Wait two or three minutes, find its IP in the router admin page, then SSH in (Armbian asks you to change the root password and create a normal user on first login). Then confirm three things:"
+    },
+    "270_958c0acd": {
+      "zh": "三项都对，就可以回去做<a href=\"#step1\">第一步：准备材料</a>了。",
+      "en": "If all three check out, go back to <a href=\"#step1\">step 1: gather the parts</a>."
+    },
+    "271_1da5ad4d": {
+      "zh": "<b>刷坏了怎么办？</b>Amlogic 的盒子几乎都能救回来：重新短接进刷机模式，用 USB_Burning_Tool 线刷。 别急着扔，先搜型号 + 「救砖」。",
+      "en": "<b>Bricked it?</b> Amlogic boxes are almost always recoverable: re-enter flashing mode with the short-circuit trick and use USB_Burning_Tool. Do not throw it away — search the model plus “unbrick” first."
+    },
+    "272_7a89e573": {
+      "zh": "附篇三：坐标怎么定准（一键标定）",
+      "en": "Appendix 3: getting the coordinates right (one-click calibration)"
+    },
+    "273_98c56d98": {
+      "zh": "到第四步为止，站已经在出数据了，但它报出去的坐标多半不准——可能是模块自收敛出来的米级值， 也可能是原厂软件里随手填的。<strong>基站坐标差一米，每个流动站的结果就差一米</strong>，事后没有软件补救得回来。",
+      "en": "By step 4 the station is producing data, but the coordinate it broadcasts is probably inaccurate — either a metre-level self-converged value from the module or something typed hastily into the vendor software. <strong>A base coordinate off by a metre puts every rover off by a metre</strong>, and no software fixes that afterwards."
+    },
+    "274_bdfcfc86": {
+      "zh": "这就是 2RTK Server 相比「用原厂软件配好模块就完事」多出来的功能：程序自己驱动模块走完一整套命令， 切流动站、连 CORS、等固定解、取平均、写回、切回基准站，失败还会把模块恢复原样。你只需要在网页上选一种方式、点开始。",
+      "en": "This is what 2RTK Server adds over “configure the module with the vendor tool and be done”: the program drives the module through a whole command sequence itself — switch to rover, connect to CORS, wait for a fix, average, write back, switch to base — and restores the module on failure. You only pick a method on the web page and press start."
+    },
+    "275_58a9ceed": {
+      "zh": "<strong>先分清两件事。</strong>「把模块设成基准站」是<strong>模式</strong>问题——模块是 Base 还是 Rover； 「标定」是<strong>坐标</strong>问题——基准站对外宣称自己站在哪个点上。 标定只管后者。模式在第四步已经用 <code>serial</code> 解决了。",
+      "en": "<strong>Keep two things apart.</strong> “Make the module a base station” is a <strong>mode</strong> question — Base or Rover. “Calibration” is a <strong>coordinate</strong> question — which point the base claims to stand on. Calibration handles only the latter; the mode was already settled by <code>serial</code> in step 4."
+    },
+    "276_09c32640": {
+      "zh": "<strong>顺序上很自由。</strong>可以现在做，也可以先让站带着粗坐标跑几天，回头再来标。 唯一的要求：做的时候天线已经固定牢，整个过程中不能动。",
+      "en": "<strong>The order is up to you.</strong> Do it now, or let the station run on a rough coordinate for a few days and calibrate later. The one requirement: the antenna must already be firmly fixed and must not move during the process."
+    },
+    "277_dda6c423": {
+      "zh": "四种方式，挑一个",
+      "en": "Four methods, pick one"
+    },
+    "278_fce6c965": {
+      "zh": "标定页（<code>/calibrate</code>）的四种方式。选完点开始，程序自己跑完整个流程。",
+      "en": "The four methods on the calibration page (<code>/calibrate</code>). Choose one and press start; the program runs the whole flow itself."
+    },
+    "279_4efd1a01": {
+      "zh": "四种方式的差别，说到底是<strong>「坐标从哪儿来」</strong>：从 CORS 来、从模块自己长时间平均来、 从别人测好的结果来，还是你自己写进去。走完动作都一样——把坐标写进模块，再把模块切回基准站。",
+      "en": "The four differ in one thing: <strong>where the coordinate comes from</strong> — from CORS, from the module’s own long averaging, from someone else’s survey, or typed in by you. The actions afterwards are identical: write the coordinate into the module, then switch it back to base."
+    },
+    "280_af908096": {
+      "zh": "方式",
+      "en": "Method"
+    },
+    "281_908854e3": {
+      "zh": "坐标来源",
+      "en": "Coordinate source"
+    },
+    "282_d86b0ce0": {
+      "zh": "适用",
+      "en": "Suits"
+    },
+    "283_e3b1652c": {
+      "zh": "精度",
+      "en": "Accuracy"
+    },
+    "284_f77b8241": {
+      "zh": "<strong>① CORS 一键固定</strong>",
+      "en": "<strong>① CORS one-click fix</strong>"
+    },
+    "285_8ebf8775": {
+      "zh": "已知 CORS / NTRIP 服务的差分解",
+      "en": "Differential solution from a known CORS / NTRIP service"
+    },
+    "286_70f56e73": {
+      "zh": "模块支持 Rover + Base 双模式（如 LG290P）",
+      "en": "Modules supporting both Rover and Base mode (e.g. LG290P)"
+    },
+    "287_3118c691": {
+      "zh": "厘米级，精度与坐标系由 CORS 决定",
+      "en": "Centimetres; accuracy and datum set by the CORS"
+    },
+    "288_02d5712f": {
+      "zh": "<strong>② 仅测量 Survey-in</strong>",
+      "en": "<strong>② Survey-in only</strong>"
+    },
+    "289_24e41a11": {
+      "zh": "模块自己长时间静态平均",
+      "en": "The module’s own long static average"
+    },
+    "290_00cd7cbc": {
+      "zh": "任何能单独做流动站的模块，没有 CORS 账号",
+      "en": "Any module that can act as a rover alone; no CORS account"
+    },
+    "291_8b3752e8": {
+      "zh": "分米级，秒到十几分钟",
+      "en": "Decimetres; seconds to tens of minutes"
+    },
+    "292_ba7f6ab3": {
+      "zh": "<strong>③ 外部坐标</strong>",
+      "en": "<strong>③ External coordinate</strong>"
+    },
+    "293_cb21e375": {
+      "zh": "别的模块、别的站已经标定好的结果",
+      "en": "A result already calibrated by another module or station"
+    },
+    "294_0744872a": {
+      "zh": "手上有同点多测的已知坐标，或多台模块共用一点",
+      "en": "You have a known coordinate surveyed repeatedly at this point, or several modules share one point"
+    },
+    "295_1ddcb888": {
+      "zh": "等于所引用坐标的精度",
+      "en": "Equal to the accuracy of the referenced coordinate"
+    },
+    "296_13df8ac0": {
+      "zh": "<strong>④ 手动写入</strong>",
+      "en": "<strong>④ Manual entry</strong>"
+    },
+    "297_df094c8b": {
+      "zh": "你自己填的数",
+      "en": "Numbers you type in"
+    },
+    "298_90d47e64": {
+      "zh": "坐标来自测绘图、控制点成果表",
+      "en": "Coordinate comes from a survey drawing or control-point schedule"
+    },
+    "299_ba104bb8": {
+      "zh": "取决于数据本身，填错就全错",
+      "en": "Depends entirely on the data — a typo makes everything wrong"
+    },
+    "300_38eb765e": {
+      "zh": "① CORS 一键固定：程序替你走完一整轮",
+      "en": "① CORS one-click fix: the program walks the whole round for you"
+    },
+    "301_9055cf20": {
+      "zh": "这是最准的方式，也是本程序跑得最完整的一条路。前提是<strong>模块同时支持流动站和基准站两种工作模式</strong>， LG290P 就是这种，也是目前唯一做过真机验证的型号。程序实际做的动作是这样的：",
+      "en": "This is the most accurate path and the one the program executes most completely. It requires <strong>a module supporting both rover and base modes</strong> — the LG290P is one, and the only model validated on real hardware. What the program actually does:"
+    },
+    "302_3587f05e": {
+      "zh": "所以要你准备的只有一样东西：<strong>一个能用的 CORS 账号，或者一个 NTRIP Caster 的站点信息</strong>—— 地址、端口、账号、密码、挂载点。<strong>测出来的精度和坐标系，完全由这套校准数据决定</strong>： 连的是 CGCS2000 的省级 CORS，结果就是 CGCS2000 的厘米级坐标；连的是某个虚拟参考站服务， 结果跟着那个服务走。程序不参与判断，它只是把 CORS 给的答案搬进模块。",
+      "en": "So the only thing you need to prepare is <strong>a working CORS account, or NTRIP Caster site details</strong> — address, port, account, password, mountpoint. <strong>The resulting accuracy and datum are entirely determined by that correction source</strong>: connect to a provincial CGCS2000 CORS and you get centimetre coordinates in CGCS2000; connect to some virtual reference station service and the result follows that service. The program does not judge — it moves the CORS’s answer into the module."
+    },
+    "303_6e20a691": {
+      "zh": "没有 CORS 账号也能曲线救国：第四步里配置的那个云端 Caster，如果上游本来就是差分源，同样可以拿来当校准参考。 不过最省事的还是本地或省级 CORS，账号申请一次能用很久。",
+      "en": "Without a CORS account there is a workaround: the cloud Caster configured in step 4 works as a calibration reference too, provided its upstream is itself a correction source. Still, a local or provincial CORS is simplest — one application lasts a long time."
+    },
+    "304_c113b164": {
+      "zh": "② 仅测量 Survey-in：不连任何服务，靠自己熬时间",
+      "en": "② Survey-in only: no service, just patience"
+    },
+    "305_ad21beb0": {
+      "zh": "没有 CORS 账号、或者模块只能当流动站不能切基准站的时候用这个。思路和 ① 前半段一样—— 也是把模块当流动站、在固定点上做静态观测——区别是<strong>没有外部差分数据</strong>， 模块靠自己的载波相位长时间平均，一点点把随机误差压下去。",
+      "en": "Use this without a CORS account, or when the module can only be a rover and cannot switch to base. The idea matches the first half of ① — treat the module as a rover and observe statically at the fixed point — except that <strong>there is no external correction data</strong>, so the module averages its own carrier phase over a long period and squeezes the random error down."
+    },
+    "306_8b38cc6a": {
+      "zh": "程序做的事少一些：让模块进入 Survey-in 模式，等它跑够时长、达到收敛门限，把结果坐标<strong>记录到本地</strong>， 然后写进配置。这里的关键是「记录到本地」——这份坐标存下来以后， <strong>可以给别的模块直接用</strong>，也就是下面第 ③ 种方式的数据来源。",
+      "en": "The program does less here: put the module into Survey-in mode, wait until it has run long enough and passed the convergence threshold, <strong>record the resulting coordinate locally</strong>, then write it into the config. “Record locally” is the key — once stored, <strong>that coordinate can be used directly by another module</strong>, which is exactly the source data for method ③ below."
+    },
+    "307_82fb0fed": {
+      "zh": "<b>时间换精度。</b>几分钟出的是米级到分米级，想稳到分米以内，得让它安静地跑十几分钟到一小时以上， 中间天线不能动、不能断电。这也是为什么它排在 ① 后面——同样的等待，连上 CORS 早就 Fixed 了。",
+      "en": "<b>Trade time for accuracy.</b> A few minutes yields metres to decimetres; to be stable within a decimetre it must run quietly for ten minutes to an hour or more, with the antenna untouched and power uninterrupted. Which is why it ranks behind ① — with the same waiting, a CORS connection would already be Fixed."
+    },
+    "308_f8e078ff": {
+      "zh": "③ 外部坐标：一次测量，多台模块共用",
+      "en": "③ External coordinate: survey once, share across modules"
+    },
+    "309_1dbc26f6": {
+      "zh": "这个点是给「已经有人替你测过」的情况准备的。基站天线位置一旦定死，坐标就是个常量， 没必要每换一台模块就重新测一遍——把上一次的结果拿来用就行。典型场景：",
+      "en": "This one is for “someone already surveyed it for you”. Once the base antenna position is fixed, the coordinate is a constant; there is no need to re-survey every time you swap a module — reuse the previous result. Typical cases:"
+    },
+    "310_b2a3b6d3": {
+      "zh": "先用 ① 或 ② 把这一点测准（比如拿一台 LG290P 走 CORS 固定），结果存在系统里；",
+      "en": "Survey the point accurately with ① or ② first (say an LG290P over CORS), and the result is stored in the system;"
+    },
+    "311_12207ed9": {
+      "zh": "之后换模块、换机器，甚至拿一台只能当基准站、切不了流动站的模块来顶班，直接引用这条已有坐标；",
+      "en": "Later, when you swap modules, change machines, or press a base-only module that cannot switch to rover into service, reference that stored coordinate directly;"
+    },
+    "312_4417dd1e": {
+      "zh": "同一根立杆上装了两套设备做冗余，共用一份坐标，不会出现两个基准站报出两个点的情况。",
+      "en": "Two devices on the same mast for redundancy share one coordinate, so you never get two bases reporting two different points."
+    },
+    "313_80517995": {
+      "zh": "程序会读出本地已保存的坐标记录，你确认用哪一条，它写进模块并切基准站，不再走扫描、收敛那一套。 代价也很清楚：<strong>精度就等于那条被引用的坐标</strong>，天线只要挪过位置，这条记录立刻作废， 必须回到 ① 或 ② 重测。",
+      "en": "The program reads the saved local coordinate records, you confirm which one to use, and it writes that into the module and switches to base — no scanning or convergence. The cost is clear: <strong>accuracy equals that referenced coordinate</strong>, and if the antenna ever moves the record is immediately void, so back to ① or ②."
+    },
+    "314_1abee267": {
+      "zh": "④ 手动写入：你说了算",
+      "en": "④ Manual entry: your call"
+    },
+    "315_ab00617a": {
+      "zh": "坐标已经在手上，就别绕圈子了——测绘图上的控制点、成果表里的已知点、甲方给的点位， 直接填进去最快。程序只做两件事：校验格式、写进模块并切基准站，顺手存一条记录备查。",
+      "en": "If you already have the coordinate, do not take the long way round — a control point from a survey drawing, a known point from a schedule, a position supplied by the client: type it in, fastest. The program only validates the format, writes it into the module, switches to base and stores a record for reference."
+    },
+    "316_28ebc7f8": {
+      "zh": "它是四种方式里的兜底：模块不被支持、CORS 连不上、Survey-in 收敛不了，最后都能落到这里。 但也是唯一一种<strong>没有任何校验</strong>的方式——填错一个数字，站照样正常出数据， 只是每个流动站的结果都跟着错，而且错得很安静。填之前把度分秒和十进制小数确认一遍，别混着用。",
+      "en": "This is the fallback of the four: unsupported module, unreachable CORS, Survey-in that will not converge — all end up here. But it is also the only method <strong>with no validation at all</strong> — one wrong digit and the station still produces data perfectly, only every rover result is wrong with it, and wrong very quietly. Before typing, double-check degrees-minutes-seconds versus decimal degrees, and never mix the two."
+    },
+    "317_b79b17b1": {
+      "zh": "<b>只有 LG290P 做过真机验证。</b>用其他型号时，建议先用流动站模式把天线坐标测出来、存进系统（②或③）， 再拿这个坐标把模块设成基准站。这样即使自动标定在某个型号上不灵，你手上也有一份真坐标。",
+      "en": "<b>Only the LG290P has been validated on real hardware.</b> With another model, survey the antenna coordinate in rover mode first and store it in the system (② or ③), then use that coordinate to set the module as a base. That way, even if automatic calibration misbehaves on your model, you still hold a real coordinate."
+    },
+    "318_67add38d": {
+      "zh": "实际操作：点几下就完事",
+      "en": "In practice: a few clicks and done"
+    },
+    "319_ba5a0c57": {
+      "zh": "先重申那个前提：<strong>天线已经固定牢、能看见天空，整个过程中不能动</strong>。坐标就是天线的位置， 天线一动，测出来的数立刻不是这个点的了。",
+      "en": "Restating the prerequisite: <strong>the antenna is already firmly fixed, sees the sky, and must not move throughout</strong>. The coordinate is the antenna’s position; move the antenna and the number immediately describes a different point."
+    },
+    "320_35f14fd4": {
+      "zh": "四种方式的界面流程一样，只在「方式」和参数卡上有差别。以 CORS 为例，从头到尾是这几下：",
+      "en": "The UI flow is the same for all four; only the method and its parameter card differ. Taking CORS as the example, end to end:"
+    },
+    "321_b39dd3b3": {
+      "zh": "打开 <code>/calibrate</code>，点<strong>扫描串口</strong>，等它列出 <code>/dev/ttyUSB0</code> 或 <code>/dev/ttyACM0</code>；",
+      "en": "Open <code>/calibrate</code>, click <strong>Scan serial ports</strong> and wait for <code>/dev/ttyUSB0</code> or <code>/dev/ttyACM0</code> to be listed;"
+    },
+    "322_35654f1d": {
+      "zh": "点<strong>识别模块</strong>，程序读出型号、固件、当前模式，确认认得出这颗模块；",
+      "en": "Click <strong>Identify module</strong>; the program reads model, firmware and current mode, confirming it recognises the module;"
+    },
+    "323_a13a3f94": {
+      "zh": "选<strong>CORS 一键固定</strong>，填服务商给的地址、端口、账号、密码、挂载点；",
+      "en": "Choose <strong>CORS one-click fix</strong> and enter the address, port, account, password and mountpoint from the service provider;"
+    },
+    "324_85339a95": {
+      "zh": "点<strong>开始</strong>，剩下的交给它——扫描、切模式、等固定解、取平均、写回、切 Base。",
+      "en": "Click <strong>Start</strong> and leave the rest to it — scan, switch mode, wait for a fix, average, write back, switch to Base."
+    },
+    "325_fbdbd0ae": {
+      "zh": "换成 ② ③ ④，区别只是第 3 步换成对应选项、参数卡少填几项。全程不用干预。",
+      "en": "For ② ③ ④ only step 3 changes to the matching option and the parameter card asks for less. No intervention throughout."
+    },
+    "326_a7c97f1c": {
+      "zh": "CORS 方式的参数卡：地址、端口、账号、密码、挂载点，都是服务商给的那几项。",
+      "en": "The parameter card for CORS: address, port, account, password, mountpoint — exactly what the provider gives you."
+    },
+    "327_b4776a34": {
+      "zh": "扫描串口完成。",
+      "en": "Serial scan complete."
+    },
+    "328_46e9411f": {
+      "zh": "识别到模块，开始切模式。",
+      "en": "Module identified, switching mode."
+    },
+    "329_fe3b9494": {
+      "zh": "走完一整套命令，正在取平均。这期间不要动天线、不要断电。",
+      "en": "Running the full command sequence, now averaging. Do not move the antenna or cut power during this."
+    },
+    "330_4a809c43": {
+      "zh": "<b>标定失败了？</b>页面会把失败在哪一步写出来，模块也会被恢复到标定前的状态，站不会因此停掉。 常见原因：CORS 账号不对、天线被挡收不到固定解、模块型号不被支持。",
+      "en": "<b>Calibration failed?</b> The page states which step failed, and the module is restored to its pre-calibration state — the station does not stop because of it. Common causes: wrong CORS account, blocked antenna preventing a fix, unsupported module model."
+    },
+    "331_1492df1a": {
+      "zh": "附篇四：中继模式，把别人的基站搬过来",
+      "en": "Appendix 4: relay mode — borrowing someone else’s base"
+    },
+    "332_7081eb59": {
+      "zh": "<code>relay</code> 模式不是从模块读数据，而是从另一个 Caster 拉一路流，再重新分发出去。 三种情况用得上：",
+      "en": "<code>relay</code> mode does not read from a module; it pulls a stream from another Caster and redistributes it. Three situations call for it:"
+    },
+    "333_5c40dba8": {
+      "zh": "<strong>手里还没模块。</strong>拿公开流把 Caster、防火墙、流动站这几段链路先打通。",
+      "en": "<strong>No module yet.</strong> Use a public stream to validate the Caster, firewall and rover parts of the chain first."
+    },
+    "334_03e26666": {
+      "zh": "<strong>给已有基站做备份。</strong>上游断了，下游还能从别处拿数据。",
+      "en": "<strong>Backing up an existing base.</strong> If the upstream fails, downstream can still get data elsewhere."
+    },
+    "335_1181885e": {
+      "zh": "<strong>一路流分发给多个消费方。</strong>不用让每个人都去连原始 Caster。",
+      "en": "<strong>Distributing one stream to multiple consumers.</strong> No need for everyone to connect to the original Caster."
+    },
+    "336_a21d9934": {
+      "zh": "Mode 处切到 <code>relay</code>，下方会出现上游 Caster 的填写区域。",
+      "en": "Switch Mode to <code>relay</code> and an upstream Caster section appears below."
+    },
+    "337_467e7605": {
+      "zh": "填上游地址和账号后，可以列出上面的挂载点，直接挑一个。",
+      "en": "After entering the upstream address and account you can list its mountpoints and pick one directly."
+    },
+    "338_646cbb43": {
+      "zh": "跑起来之后，状态页能看到上游连接和已转发的字节数。",
+      "en": "Once running, the status page shows the upstream connection and bytes forwarded."
+    },
+    "339_3f632bf7": {
+      "zh": "附篇五：打开内置本地 Caster",
+      "en": "Appendix 5: enabling the built-in local Caster"
+    },
+    "340_f6a7d1e2": {
+      "zh": "程序自己就是一台 Caster，监听 <code>2102</code> 端口，挂载点固定叫 <code>2RTK</code>。 适合局域网内使用，或者你完全不想依赖外部服务的时候。前提是<strong>流动站和盒子在同一个网里</strong>。",
+      "en": "The program is itself a Caster, listening on port <code>2102</code> with the mountpoint name fixed as <code>2RTK</code>. Suited to LAN use, or when you would rather not depend on any external service. The prerequisite is that <strong>the rover and the box are on the same network</strong>."
+    },
+    "341_16b042bc": {
+      "zh": "在 Settings 里把本地 Caster 打开，保存重启。",
+      "en": "Enable the local Caster in Settings, save and restart."
+    },
+    "342_2d243f18": {
+      "zh": "流动站连 <code>http://盒子的IP:2102/2RTK</code> 就行，不需要额外的账号。",
+      "en": "Point the rover at <code>http://box-ip:2102/2RTK</code> — no extra account needed."
+    },
+    "343_37a6eedd": {
+      "zh": "状态页会显示本地 Caster 在跑、有几个客户端连着。",
+      "en": "The status page shows the local Caster running and how many clients are connected."
+    },
+    "344_ac790a90": {
+      "zh": "附篇六：接数传电台",
+      "en": "Appendix 6: connecting a data radio"
+    },
+    "345_9b0ae40c": {
+      "zh": "通过第二个串口接一台透传电台，把 RTCM 打到空中。适合完全没网的野外，或者测绘队习惯用电台的场合。 电台那一端配对好之后，流动站直接收，不用连任何服务器。",
+      "en": "Attach a transparent data radio to the second serial port and send RTCM over the air. Suited to the field with no network at all, or to survey crews who habitually work with radios. Once the radio pair is set up, rovers receive directly with no server involved."
+    },
+    "346_fc9375a3": {
+      "zh": "电台出口在同一个 Settings 页面的下半部分，独立于 Caster 那一块。",
+      "en": "The radio output lives in the lower half of the same Settings page, independent of the Caster block."
+    },
+    "347_139ec59d": {
+      "zh": "串口和波特率按电台的说明书填，跟模块那一侧互不影响。",
+      "en": "Enter the serial port and baud rate from the radio’s manual; it does not affect the module side."
+    },
+    "348_ff9a6f34": {
+      "zh": "附篇七：出问题了先看这几条",
+      "en": "Appendix 7: if something breaks, check these first"
+    },
+    "349_6a14cd9a": {
+      "zh": "现象",
+      "en": "Symptom"
+    },
+    "350_1ff9c3d0": {
+      "zh": "原因",
+      "en": "Cause"
+    },
+    "351_e32df499": {
+      "zh": "怎么办",
+      "en": "What to do"
+    },
+    "352_f9ae0685": {
+      "zh": "浏览器打不开 <code>:5757</code>",
+      "en": "Browser cannot open <code>:5757</code>"
+    },
+    "353_6a558ebb": {
+      "zh": "IP 找错了，或者服务没起来",
+      "en": "Wrong IP, or the service is not running"
+    },
+    "354_681a90b6": {
+      "zh": "路由器后台核 IP；盒子上 <code>systemctl status 2rtkserver</code>",
+      "en": "Check the IP in the router; run <code>systemctl status 2rtkserver</code> on the box"
+    },
+    "355_f4fa5e51": {
+      "zh": "<code>2rtk.local</code> 打不开，IP 能开",
+      "en": "<code>2rtk.local</code> fails but the IP works"
+    },
+    "356_c37746f3": {
+      "zh": "本机代理（Clash、v2rayN、VPN）劫走了 <code>.local</code>",
+      "en": "A local proxy (Clash, v2rayN, VPN) hijacks <code>.local</code>"
+    },
+    "357_79e73c8d": {
+      "zh": "把 <code>*.local</code> 加进直连列表，或者干脆一直用 IP",
+      "en": "Add <code>*.local</code> to the direct-connection list, or just always use the IP"
+    },
+    "358_1e5917a0": {
+      "zh": "卫星数一直是 0",
+      "en": "Satellite count stays 0"
+    },
+    "359_ece7ed12": {
+      "zh": "串口或波特率不对",
+      "en": "Wrong serial port or baud rate"
+    },
+    "360_1848745b": {
+      "zh": "重新扫一次串口；确认填的是 <code>ls</code> 看到的那个口",
+      "en": "Scan again; confirm you entered the port <code>ls</code> showed"
+    },
+    "361_1bab1a18": {
+      "zh": "有卫星、没有位置",
+      "en": "Satellites but no position"
+    },
+    "362_42fcffef": {
+      "zh": "天线被挡",
+      "en": "Antenna obstructed"
+    },
+    "363_c78b4c41": {
+      "zh": "搬到窗外或楼顶，重启一下服务重新搜星",
+      "en": "Move it outside the window or to the roof, then restart the service to re-acquire"
+    },
+    "364_d32ad35c": {
+      "zh": "Caster 一直连不上",
+      "en": "Caster never connects"
+    },
+    "365_478e6c6e": {
+      "zh": "地址 / 端口 / 账号 / 挂载点有一项不对",
+      "en": "One of address / port / account / mountpoint is wrong"
+    },
+    "366_1e8e284a": {
+      "zh": "先在本机 <code>curl -s --max-time 10 http://Caster地址:2101/</code> 试试通不通",
+      "en": "First try <code>curl -s --max-time 10 http://caster-address:2101/</code> locally to see whether it is reachable"
+    },
+    "367_33ac53e5": {
+      "zh": "跑着跑着数据停了",
+      "en": "Data stops after running a while"
+    },
+    "368_0e8fdcad": {
+      "zh": "USB 供电不稳，或模块被电源波动搞挂了",
+      "en": "Unstable USB power, or the module was knocked over by a supply glitch"
+    },
+    "369_b5424b4d": {
+      "zh": "换带独立供电的 USB Hub，或者换 5 V 电源",
+      "en": "Use a USB hub with its own supply, or a better 5 V supply"
+    },
+    "370_96ba2791": {
+      "zh": "坐标每天都在慢慢漂",
+      "en": "Coordinates drift slowly every day"
+    },
+    "371_35076e69": {
+      "zh": "自收敛得到的坐标，精度本来就在分米级",
+      "en": "Self-converged coordinates are decimetre-level by nature"
+    },
+    "372_5cfd0eea": {
+      "zh": "正常现象。要准就做<a href=\"#calibrate\">一键标定</a>",
+      "en": "Normal. If you need accuracy, run <a href=\"#calibrate\">one-click calibration</a>"
+    },
+    "373_837cdf4c": {
+      "zh": "大部分「玄学问题」都能被一个动作解决：<strong>断电，等十秒，再上电</strong>。 模块需要完整重新捕获一遍，很多「Caster 坏了」的报告其实是模块状态机没清干净。",
+      "en": "Most “mysterious” problems yield to one action: <strong>cut power, wait ten seconds, power up again</strong>. The module needs a complete re-acquisition, and many “the Caster is broken” reports are really a module state machine that was never cleared."
+    },
+    "374_d9f8e55b": {
+      "zh": "<b>不要把 <code>5757</code> 和 <code>2102</code> 端口直接暴露到公网。</b> 这套 Web 界面是给可信局域网用的。要远程访问请走 VPN，或者用反向代理加一层认证。",
+      "en": "<b>Do not expose ports <code>5757</code> and <code>2102</code> directly to the internet.</b> This web UI is meant for a trusted LAN. For remote access use a VPN, or a reverse proxy with an authentication layer."
+    },
+    "375_997fc05c": {
+      "zh": "接下来",
+      "en": "Next"
+    },
+    "376_57243e7b": {
+      "zh": "基站跑起来了，但数据还得有个地方汇总分发。下一页讲怎么在一台云服务器上搭 NTRIP Caster，把挂载点、账号和权限管起来。",
+      "en": "The base station runs, but the data still needs somewhere to be aggregated and distributed. The next page covers building an NTRIP Caster on a cloud server, with mountpoints, accounts and permissions under control."
+    },
+    "377_608a74b6": {
+      "zh": "<a class=\"btn btn-primary\" href=\"/caster/\">NTRIP Caster 搭建 →</a>",
+      "en": "<a class=\"btn btn-primary\" href=\"/caster/\">Building an NTRIP Caster →</a>"
+    }
+  },
+  "title_en": "Build your own RTK base station in four steps: Armbian box + RTK module + 2RTK Server | 2RTK",
+  "desc_en": "A complete walkthrough of building an RTK base station from scratch: an Armbian TV box, a base-capable RTK module and a sky-view antenna. Install 2RTK Server with one command, configure serial and your NTRIP Caster, verify the stream, then use the appendices for antenna choice and mounting, flashing Armbian, one-click coordinate calibration, relay mode, the built-in local Caster and radio output.",
+  "extras": {
+    "在家搭站 · 四步上手": "Home base station · four steps",
+    "512 MB 内存够用": "512 MB RAM is enough",
+    "3 张实物图 + 6 张界面图": "3 hardware photos + 6 UI screenshots",
+    "│  室外天线   │": "│  Antenna    │",
+    "室外天线": "Antenna",
+    "窗外 / 楼顶": "outdoors   ",
+    "要看见天空": "needs sky view",
+    "RTK 模块": "RTK module",
+    "USB 串口": "USB serial",
+    "吐 RTCM 3": "emits RTCM 3",
+    "Armbian 盒子": "Armbian box",
+    "跑 2RTK Server": "runs 2RTK Server",
+    "功耗 3～5 W": "3–5 W draw",
+    "你的 Caster": "your Caster",
+    "云端 / 本地": "cloud / local",
+    "或电台": "or radio",
+    "流动站": "rover",
+    "手簿 / 无人机": "controller / drone",
+    "农机 / 测量杆": "machine / pole",
+    "① 备料": "① Parts",
+    "盒子 + 模块": "box + module",
+    "+ USB 线 + 天线": "+ USB cable + antenna",
+    "② 接线": "② Wiring",
+    "串起来加电": "connect and power",
+    "天线放出室外": "antenna outdoors",
+    "③ 装程序": "③ Install",
+    "盒子上": "on the box",
+    "一条命令": "one command",
+    "④ 网页配置": "④ Web config",
+    "串口 + Caster": "serial + Caster",
+    "保存重启": "save & restart",
+    "出数据": "data out",
+    "状态页看到": "status page",
+    "RTCM 在推": "RTCM flowing",
+    "接线顺序（模块自带 USB 口）": "Wiring order (module with its own USB port)",
+    "USB 数据线": "USB cable",
+    "Armbian 盒": "Armbian  ",
+    "GNSS 模块": "GNSS unit",
+    "shell · 一键安装（GitCode 优先，失败回退 GitHub）": "shell · one-command install (GitCode first, GitHub fallback)",
+    "shell · 看服务状态": "shell · check service status",
+    "shell · 环境自检": "shell · environment self-check",
+    "Reference · 后半篇": "Reference · later chapters",
+    "# 应该是 aarch64 或 armv7l": "# should be aarch64 or armv7l",
+    "# 3.8 以上": "# 3.8 or newer",
+    "# 至少留 2 GB 空余": "# keep at least 2 GB free",
+    "# 512 MB 也能跑，1 GB 更稳": "# 512 MB runs it, 1 GB is safer",
+    "① 切流动站": "① Switch to rover",
+    "模块当 Rover": "module as Rover",
+    "准备吃差分": "ready for corrections",
+    "② 连 CORS": "② Connect CORS",
+    "登录 NTRIP": "log into NTRIP",
+    "订阅挂载点": "subscribe mountpoint",
+    "③ 等固定解": "③ Wait for a fix",
+    "单点解": "single fix",
+    "收敛到 Fixed": "converge to Fixed",
+    "④ 测坐标": "④ Survey",
+    "Fixed 下平均": "average under Fixed",
+    "厘米级点位": "centimetre point",
+    "⑤ 写回切 Base": "⑤ Write back, switch Base",
+    "坐标写进模块": "coordinate into module",
+    "开始发 RTCM": "RTCM starts flowing"
+  }
+}

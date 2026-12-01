@@ -1,0 +1,675 @@
+{
+  "slug": "what-is-rtk",
+  "blocks": {
+    "000_fff23826": {
+      "zh": "什么是 RTK？",
+      "en": "What is RTK?"
+    },
+    "001_1e3dc323": {
+      "zh": "RTK 是 <strong>Real-Time Kinematic</strong> 的缩写，中文一般叫「实时动态差分定位」。 它让一台几百块钱的 GNSS 模块，从「大概在这栋楼里」变成「就是这块砖的中间」，水平精度从米级跨到厘米级。",
+      "en": "RTK stands for <strong>Real-Time Kinematic</strong>. It takes a GNSS module costing a couple of hundred dollars from “somewhere in this building” to “the middle of this brick”, pulling horizontal accuracy from metres down to centimetres."
+    },
+    "002_3545ff14": {
+      "zh": "卫星 GNSS 信号 → <b>RTK 基准站</b>生成改正数 → <b>2RTK NTRIP Server</b> 把改正数上传到挂载点 2RTK01 / 2RTK02 / 2RTK03 → <b>2RTK NTRIP Caster</b> 从挂载点把同一路流转发给不同用户 → 流动站拉流，与本机接收的 GNSS 信息比对后解算出精确坐标；除了使用 NTRIP 利用 4G / 5G / Wi-Fi / 有线网络，还可以使用无线数传电台等就近连接。",
+      "en": "GNSS signals → the <b>RTK base station</b> generates corrections → <b>2RTK NTRIP Server</b> uploads them to mountpoints 2RTK01 / 2RTK02 / 2RTK03 → <b>2RTK NTRIP Caster</b> forwards the same stream from a mountpoint to many users → the rover pulls that stream, compares it against the GNSS data its own receiver sees, and solves for an accurate position. Besides NTRIP over 4G / 5G / Wi-Fi / wired networks, a radio data link can be used for nearby connections."
+    },
+    "003_da486b48": {
+      "zh": "一句话说清 RTK",
+      "en": "RTK in one sentence"
+    },
+    "004_8327645a": {
+      "zh": "一台普通的 GNSS 接收机，靠自己算出来的位置，水平误差通常在 <strong>1～5 米</strong>。 如果旁边有一台「位置已经精确知道」的接收机（基准站），把它观测到的误差实时发给流动站， 流动站用这些改正数修正自己的解算，就能把误差压到 <strong>1～2 厘米</strong>。 这套「基准站改正 + 实时传输 + 流动站解算」的组合，就是 RTK。",
+      "en": "A plain GNSS receiver working on its own typically has a horizontal error of <strong>1–5 m</strong>. Put a receiver beside it whose position is already known exactly (the base station), stream the error it observes to the rover in real time, and the rover applies those corrections to its own solution — the error drops to <strong>1–2 cm</strong>. That combination of “base station corrections + real-time link + rover solution” is RTK."
+    },
+    "005_b5530223": {
+      "zh": "关键在于——它修正的不是坐标，而是<strong>观测量里的误差</strong>；而且必须用载波相位这种「尺子更细」的观测量， 才能把精度推进到厘米。这也是 RTK 和普通差分（DGPS）最本质的区别。",
+      "en": "The key point: what gets corrected is not the coordinate but <strong>the error inside the measurements</strong>. And it has to use carrier phase — a finer ruler — to push accuracy down to centimetres. That is the essential difference between RTK and ordinary code differential (DGPS)."
+    },
+    "006_66ca5ed7": {
+      "zh": "为什么普通 GPS 只有米级",
+      "en": "Why plain GPS only reaches metres"
+    },
+    "007_55de65e7": {
+      "zh": "GNSS 定位的基本原理是「测距 + 交会」：接收机测量信号从卫星到自己的传播时间，乘上光速得到距离（伪距）， 再用至少 4 颗卫星的距离交会出三维位置和接收机钟差。问题在于，这个「距离」里的误差项非常多：",
+      "en": "GNSS positioning works by ranging and intersection: the receiver times how long a signal took from satellite to itself, multiplies by the speed of light to get a range (pseudorange), then intersects ranges from at least 4 satellites to solve a 3D position plus receiver clock offset. The problem is that this range carries a great many error terms:"
+    },
+    "008_7141bbad": {
+      "zh": "误差来源",
+      "en": "Error source"
+    },
+    "009_7e92bbf6": {
+      "zh": "量级",
+      "en": "Magnitude"
+    },
+    "010_be546843": {
+      "zh": "是否随距离变化",
+      "en": "Varies with distance?"
+    },
+    "011_df1d2331": {
+      "zh": "能否靠差分消除",
+      "en": "Removable by differencing?"
+    },
+    "012_c3ab477f": {
+      "zh": "卫星钟差",
+      "en": "Satellite clock offset"
+    },
+    "013_dac35974": {
+      "zh": "几纳秒",
+      "en": "a few nanoseconds"
+    },
+    "014_2d773232": {
+      "zh": "几乎不随距离变化",
+      "en": "Almost none"
+    },
+    "015_f66223e5": {
+      "zh": "星历/钟差改正后可忽略",
+      "en": "Negligible once ephemeris and clock corrections are applied"
+    },
+    "016_a2485bb3": {
+      "zh": "卫星轨道误差",
+      "en": "Satellite orbit error"
+    },
+    "017_936f7737": {
+      "zh": "随距离缓慢变化",
+      "en": "Slowly with distance"
+    },
+    "018_ed47f7c2": {
+      "zh": "短基线下大部分可抵消",
+      "en": "Mostly cancels over a short baseline"
+    },
+    "019_07dca3e0": {
+      "zh": "电离层延迟",
+      "en": "Ionospheric delay"
+    },
+    "020_18130953": {
+      "zh": "随距离、时段、太阳活动变化",
+      "en": "With distance, time of day and solar activity"
+    },
+    "021_ed47f7c2": {
+      "zh": "短基线下大部分可抵消",
+      "en": "Mostly cancels over a short baseline"
+    },
+    "022_dab6b239": {
+      "zh": "对流层延迟",
+      "en": "Tropospheric delay"
+    },
+    "023_6f6197f7": {
+      "zh": "随高度角、湿度变化",
+      "en": "With elevation angle and humidity"
+    },
+    "024_ed47f7c2": {
+      "zh": "短基线下大部分可抵消",
+      "en": "Mostly cancels over a short baseline"
+    },
+    "025_540f9e9d": {
+      "zh": "多路径",
+      "en": "Multipath"
+    },
+    "026_4f988a0f": {
+      "zh": "厘米～数米",
+      "en": "centimetres to several metres"
+    },
+    "027_e4e4a38a": {
+      "zh": "与站址强相关",
+      "en": "Strongly dependent on the site"
+    },
+    "028_5bf2a405": {
+      "zh": "<b>不能</b>，只能靠天线和选址",
+      "en": "<b>No</b> — only antenna design and siting help"
+    },
+    "029_3b91ba88": {
+      "zh": "接收机噪声",
+      "en": "Receiver noise"
+    },
+    "030_07508ef9": {
+      "zh": "厘米～分米",
+      "en": "centimetres to decimetres"
+    },
+    "031_d5e65b44": {
+      "zh": "与站址相关",
+      "en": "Dependent on the site"
+    },
+    "032_e52c1021": {
+      "zh": "<b>不能</b>，靠硬件",
+      "en": "<b>No</b> — down to the hardware"
+    },
+    "033_68a7aa6e": {
+      "zh": "前四项误差有个共同点：<strong>对相距不远的两个测站来说，它们的数值几乎一样</strong>。 这就是「空间相关性」，也是差分定位能成立的全部物理基础。",
+      "en": "The first four share one property: <strong>for two stations that are not far apart, those values are almost identical</strong>. That is spatial correlation, and it is the entire physical basis on which differential positioning rests."
+    },
+    "034_adbc4978": {
+      "zh": "差分的核心：把共模误差减掉",
+      "en": "The core of differencing: subtract the common-mode error"
+    },
+    "035_0df9778e": {
+      "zh": "基准站的坐标是精确已知的，所以它能算出「自己观测到的距离」和「真实距离」之间的差—— 这个差里包含了卫星、大气、轨道等一切共模误差。把这个差值实时播发出去， 流动站对自己的观测做同样修正，共模误差就被大幅抵消。",
+      "en": "The base station’s coordinates are known exactly, so it can compute the difference between the range it measures and the true range — a difference containing every common-mode error: satellite, atmosphere, orbit. Broadcast that difference in real time, and the rover applies the same correction to its own measurements, so the common-mode error largely cancels."
+    },
+    "036_931e3771": {
+      "zh": "实际算法里通常用「双差」：先在卫星之间做差消掉接收机钟差，再在两站之间做差消掉卫星钟差和大部分大气延迟。 两次做差之后，剩下的主要就是<strong>整周模糊度</strong>和随机噪声。",
+      "en": "In practice the algorithm usually uses double differencing: first between satellites to cancel the receiver clock, then between the two stations to cancel satellite clock and most of the atmospheric delay. What remains after both steps is mainly <strong>integer ambiguity</strong> and random noise."
+    },
+    "037_688e500e": {
+      "zh": "和 DGPS（码差分）差在哪",
+      "en": "How it differs from DGPS (code differential)"
+    },
+    "038_a3d17093": {
+      "zh": "很多老设备标称支持「差分」，其实是 <strong>DGPS / RTD</strong>：它只修正伪距，精度 0.3～1 米。 RTK 修正的是<strong>载波相位</strong>——载波频率约 1.2～1.6 GHz，波长只有 19～25 厘米， 测量精度可达波长的 1/100，也就是毫米级。这就是为什么同样的硬件，用相位就能做到厘米级。",
+      "en": "Plenty of older equipment claims to support “differential”, but what it really does is <strong>DGPS / RTD</strong>: pseudorange only, 0.3–1 m. RTK corrects <strong>carrier phase</strong> — the carrier sits around 1.2–1.6 GHz, so a wavelength is only 19–25 cm, and phase can be measured to about 1/100 of that, i.e. millimetres. That is why the same hardware reaches centimetres once phase is used."
+    },
+    "039_e8bd0b7f": {
+      "zh": "代价是相位观测存在一个「整周未知数」：接收机只能测到不足一周的相位小数部分， 不知道信号从卫星到接收机中间走了多少个完整的周。这个未知数<strong>必须是一个整数</strong>， 解算它就是「模糊度固定」。",
+      "en": "The price is an unknown whole number of cycles: the receiver measures only the fractional part of a cycle and does not know how many complete cycles the signal travelled from satellite to receiver. That unknown <strong>must be an integer</strong>, and solving for it is what “ambiguity fixing” means."
+    },
+    "040_082f3b48": {
+      "zh": "整周模糊度：Float 与 Fixed",
+      "en": "Integer ambiguity: float versus fixed"
+    },
+    "041_0b51391d": {
+      "zh": "RTK 的解算状态通常分三种，你的手簿或 App 上一定会显示：",
+      "en": "An RTK solution comes in three states, and your controller or app will always show one of them:"
+    },
+    "042_62e951a6": {
+      "zh": "状态",
+      "en": "State"
+    },
+    "043_104d11e4": {
+      "zh": "含义",
+      "en": "Meaning"
+    },
+    "044_265ab3b7": {
+      "zh": "典型精度",
+      "en": "Typical accuracy"
+    },
+    "045_316bfbd5": {
+      "zh": "<span class=\"tag tag-bad\">单点 / Single</span>",
+      "en": "<span class=\"tag tag-bad\">Single</span>"
+    },
+    "046_a289cc0e": {
+      "zh": "没有收到差分数据，纯伪距单点定位",
+      "en": "No correction data received; pure pseudorange point positioning"
+    },
+    "047_16b29bad": {
+      "zh": "<span class=\"tag tag-warn\">浮动解 / Float</span>",
+      "en": "<span class=\"tag tag-warn\">Float</span>"
+    },
+    "048_623cff1b": {
+      "zh": "收到了改正数，相位也在用，但模糊度只解到小数（未取整）",
+      "en": "Corrections are arriving and phase is in use, but the ambiguity is only solved to a fractional value (not rounded)"
+    },
+    "049_cdbf44ab": {
+      "zh": "<span class=\"tag tag-ok\">固定解 / Fixed</span>",
+      "en": "<span class=\"tag tag-ok\">Fixed</span>"
+    },
+    "050_4cb3a7bb": {
+      "zh": "模糊度搜索成功并验证通过，取为整数",
+      "en": "The ambiguity search succeeded and passed validation; rounded to integers"
+    },
+    "051_89659666": {
+      "zh": "从 Float 到 Fixed 通常需要几秒到几十秒，取决于卫星数量、基线长度和大气活跃程度。 一旦卫星失锁或信号被遮挡，模糊度要重新搜索，状态会掉回 Float——这就是为什么过树下、过桥洞时精度会抖。",
+      "en": "Going from float to fixed usually takes seconds to tens of seconds, depending on satellite count, baseline length and how active the atmosphere is. Lose a satellite or get blocked and the ambiguity has to be searched again, so the state drops back to float — which is why accuracy wobbles under trees and through underpasses."
+    },
+    "052_2aace47d": {
+      "zh": "<b>经验判断：</b>固定解不是「一直有」或「一直没有」，而是持续几秒以上才可信。 刚上电那一两秒的 Fixed 有可能是误固定，最好等 10 秒以上、卫星数稳定后再取点。",
+      "en": "<b>Rule of thumb:</b> a fixed solution is neither “always there” nor “never there” — it only becomes trustworthy once it has held for several seconds. A fixed flag one or two seconds after power-up may be a false fix; wait at least 10 seconds with a stable satellite count before taking a point."
+    },
+    "053_ae93f459": {
+      "zh": "精度能到多少，能撑多远",
+      "en": "How accurate, and over what distance"
+    },
+    "054_5b36f3ea": {
+      "zh": "主流厂商给出的 RTK 标称精度大致是：<strong>水平 8 mm + 1 ppm</strong>，<strong>垂直 15 mm + 1 ppm</strong>。 这个 <code>1 ppm</code> 表示「每公里基线增加 1 毫米误差」，所以：",
+      "en": "Mainstream vendors quote roughly <strong>8 mm + 1 ppm horizontal</strong> and <strong>15 mm + 1 ppm vertical</strong>. That <code>1 ppm</code> means “1 mm of extra error per kilometre of baseline”, so:"
+    },
+    "055_d716f741": {
+      "zh": "基线长度",
+      "en": "Baseline"
+    },
+    "056_87e9ed4d": {
+      "zh": "水平精度（估算）",
+      "en": "Horizontal accuracy (estimate)"
+    },
+    "057_26670dda": {
+      "zh": "说明",
+      "en": "Notes"
+    },
+    "058_95751706": {
+      "zh": "约 9 mm",
+      "en": "about 9 mm"
+    },
+    "059_9257fbf7": {
+      "zh": "基本等于标称精度",
+      "en": "Essentially the nominal figure"
+    },
+    "060_1c867d28": {
+      "zh": "约 18 mm",
+      "en": "about 18 mm"
+    },
+    "061_b540b636": {
+      "zh": "常用作业距离，稳定",
+      "en": "Typical working distance, stable"
+    },
+    "062_d03fc151": {
+      "zh": "约 28 mm",
+      "en": "about 28 mm"
+    },
+    "063_b25c7f5f": {
+      "zh": "双频可用，固定率开始下降",
+      "en": "Dual-band still usable, fix rate starts to fall"
+    },
+    "064_06a62d2d": {
+      "zh": "30 km 以上",
+      "en": "Beyond 30 km"
+    },
+    "065_27b9cb86": {
+      "zh": "3 cm 以上",
+      "en": "over 3 cm"
+    },
+    "066_ee1c12bd": {
+      "zh": "电离层去相关明显，固定变慢甚至失败",
+      "en": "Ionospheric decorrelation is obvious; fixing slows down or fails"
+    },
+    "067_1336b5df": {
+      "zh": "单频接收机（只有 L1）的可用基线一般限制在 <strong>10 km 以内</strong>； 双频（L1+L2 或 L1+L5）可以到 <strong>30～40 km</strong>。 太阳活动高年、正午前后、地平线附近，电离层梯度大，可用距离要再打折。",
+      "en": "A single-band receiver (L1 only) is generally limited to a <strong>10 km</strong> baseline; dual-band (L1+L2 or L1+L5) reaches <strong>30–40 km</strong>. In high solar-activity years, around midday and near the horizon, the ionospheric gradient is larger and the usable distance shrinks further."
+    },
+    "068_a488616a": {
+      "zh": "一套 RTK 系统由什么组成",
+      "en": "What an RTK system is made of"
+    },
+    "069_cf9942df": {
+      "zh": "部分",
+      "en": "Part"
+    },
+    "070_c11d5120": {
+      "zh": "作用",
+      "en": "Role"
+    },
+    "071_8b3a40ef": {
+      "zh": "关键点",
+      "en": "Key point"
+    },
+    "072_dd5ab294": {
+      "zh": "基准站",
+      "en": "Base station"
+    },
+    "073_2854d5d0": {
+      "zh": "提供改正数",
+      "en": "Provides corrections"
+    },
+    "074_bc6a2127": {
+      "zh": "坐标必须精确（厘米级）；天线要稳、要防多路径；<b>坐标错了，所有成果整体偏移</b>",
+      "en": "Coordinates must be accurate to the centimetre; the antenna must be stable and protected from multipath; <b>get the coordinates wrong and every result shifts</b>"
+    },
+    "075_2b6e31cd": {
+      "zh": "数据链路",
+      "en": "Data link"
+    },
+    "076_9f5e8bf6": {
+      "zh": "把 RTCM 送到流动站",
+      "en": "Carries RTCM to the rover"
+    },
+    "077_90c99de9": {
+      "zh": "电台（UHF/4G 数传）、Wi-Fi、或互联网 + NTRIP Caster",
+      "en": "Radio (UHF / 4G data link), Wi-Fi, or internet + NTRIP Caster"
+    },
+    "078_3dc6ee07": {
+      "zh": "流动站",
+      "en": "Rover"
+    },
+    "079_b239afa6": {
+      "zh": "解算自己的厘米级坐标",
+      "en": "Solves its own centimetre-level position"
+    },
+    "080_90632529": {
+      "zh": "要能和基准站用同一套星座/频率；天线高要量准并正确输入",
+      "en": "Must use the same constellations and frequencies as the base; antenna height must be measured and entered correctly"
+    },
+    "081_69b8f196": {
+      "zh": "三者缺一不可。很多「搭了基站还是拿不到固定解」的问题，最后都出在链路或坐标上，而不是接收机不够好。",
+      "en": "You need all three. Most “I built a base station and still cannot fix” problems end up being the link or the coordinates, not an inadequate receiver."
+    },
+    "082_b3aa5fa4": {
+      "zh": "从电台到互联网：NTRIP 与 CORS",
+      "en": "From radio to internet: NTRIP and CORS"
+    },
+    "083_d3025b72": {
+      "zh": "传统 RTK 用电台传改正数，距离受功率和地形限制。现在更常见的是走互联网： 基准站把 RTCM 推到一个服务器，流动站再用 4G 从服务器拉流。这套协议叫 <strong>NTRIP</strong> （Networked Transport of RTCM via Internet Protocol），本质是「基于 HTTP 的流式传输」。",
+      "en": "Classic RTK sends corrections over radio, limited by transmit power and terrain. Internet is more common now: the base pushes RTCM to a server and rovers pull that stream over 4G. The protocol is <strong>NTRIP</strong> (Networked Transport of RTCM via Internet Protocol) — essentially streaming over HTTP."
+    },
+    "084_7f794675": {
+      "zh": "页首那张动图就是这条链路的全貌：基准站经 NTRIP Server 把 RTCM 上传到某个挂载点， Caster 再把该挂载点的流转发给所有订阅它的用户，流动站按挂载点拉流。",
+      "en": "The animated diagram at the top of this page is that whole chain: the base uploads RTCM through an NTRIP Server to a mountpoint, the Caster forwards that mountpoint’s stream to every subscriber, and rovers pull by mountpoint name."
+    },
+    "085_99721fb5": {
+      "zh": "Caster 上每一路数据流叫一个<strong>挂载点（mountpoint）</strong>，通常用 4 个字符或站点名标识。 流动站只要知道「地址 + 端口 + 挂载点 + 账号密码」这四项，就能拿到改正数。 覆盖多个省市的公共基准站网络，就是大家常说的 <strong>CORS</strong>（连续运行参考站系统）。",
+      "en": "Each stream on a Caster is a <strong>mountpoint</strong>, usually identified by four characters or a station name. A rover only needs four things — address, port, mountpoint, credentials — to receive corrections. Public reference-station networks spanning several provinces are what people call <strong>CORS</strong> (Continuously Operating Reference Stations)."
+    },
+    "086_524a238b": {
+      "zh": "本站地图上展示的，就是全球各个公共 Caster 的挂载点分布。你可以先去 <a href=\"/\">基准站地图</a> 看一眼自己附近有没有可用的免费源。",
+      "en": "The map on this site shows the mountpoint distribution of public Casters worldwide. Start with the <a href=\"/\">base station map</a> to see whether a usable free source exists near you."
+    },
+    "087_7dd09fbc": {
+      "zh": "RTCM 差分电文速查",
+      "en": "RTCM message quick reference"
+    },
+    "088_7117d57b": {
+      "zh": "RTCM 3.x 是二进制格式，一条消息叫一个 message，用编号区分内容。看到源表里写 <code>1005(10),1074(1),1087(1),1097(1),1124(1),1033(30)</code>， 意思是「1005 每 10 秒发一次，1074 每秒一次……」。",
+      "en": "RTCM 3.x is a binary format. Each message is identified by a number; a sourcetable entry like <code>1005(10),1074(1),1087(1),1097(1),1124(1),1033(30)</code> means “1005 every 10 seconds, 1074 once per second, and so on”."
+    },
+    "089_9f42dac6": {
+      "zh": "编号",
+      "en": "No."
+    },
+    "090_163aec91": {
+      "zh": "内容",
+      "en": "Content"
+    },
+    "091_c11d5120": {
+      "zh": "作用",
+      "en": "Purpose"
+    },
+    "092_00f8df88": {
+      "zh": "GPS L1/L2 观测值",
+      "en": "GPS L1/L2 observations"
+    },
+    "093_1d75138b": {
+      "zh": "老式 GPS 观测，MSM 之前的做法",
+      "en": "Legacy GPS observations, the pre-MSM approach"
+    },
+    "094_19292ce9": {
+      "zh": "基准站坐标（ECEF）",
+      "en": "Base station coordinates (ECEF)"
+    },
+    "095_e2fd0f67": {
+      "zh": "告诉流动站基站在哪，<b>必需</b>",
+      "en": "Tells the rover where the base is — <b>mandatory</b>"
+    },
+    "096_e8b1afe9": {
+      "zh": "基准站坐标 + 天线高",
+      "en": "Base coordinates + antenna height"
+    },
+    "097_98800f5b": {
+      "zh": "同上，额外带天线参考点高度",
+      "en": "As above, plus the antenna reference point height"
+    },
+    "098_a1ca4daa": {
+      "zh": "GLONASS L1/L2 观测值",
+      "en": "GLONASS L1/L2 observations"
+    },
+    "099_6ccaa259": {
+      "zh": "GLONASS 观测",
+      "en": "GLONASS observations"
+    },
+    "100_c2cfe97c": {
+      "zh": "系统时间偏移",
+      "en": "System time offsets"
+    },
+    "101_c4b31d7f": {
+      "zh": "各星座系统时间对齐",
+      "en": "Aligns the system times of each constellation"
+    },
+    "102_f6c838b2": {
+      "zh": "接收机 / 天线描述",
+      "en": "Receiver / antenna description"
+    },
+    "103_69a00dc7": {
+      "zh": "只用于显示，不影响解算",
+      "en": "Display only; does not affect the solution"
+    },
+    "104_ad9685cc": {
+      "zh": "新版多系统观测，MSM7 含信噪比和精细伪距",
+      "en": "Modern multi-constellation observations; MSM7 carries C/N0 and fine pseudorange"
+    },
+    "105_a1d74769": {
+      "zh": "同上",
+      "en": "As above"
+    },
+    "106_a1d74769": {
+      "zh": "同上",
+      "en": "As above"
+    },
+    "107_7a5e069d": {
+      "zh": "北斗 MSM4 / MSM7",
+      "en": "BeiDou MSM4 / MSM7"
+    },
+    "108_a1d74769": {
+      "zh": "同上",
+      "en": "As above"
+    },
+    "109_349a01d4": {
+      "zh": "GLONASS 码相位偏差",
+      "en": "GLONASS code-phase bias"
+    },
+    "110_f12c7f42": {
+      "zh": "GLONASS 频分多址必须的改正",
+      "en": "Required correction for GLONASS FDMA"
+    },
+    "111_2888ad3a": {
+      "zh": "<b>兼容性提醒：</b>基站发 MSM7、流动站只认 MSM4 时，可能连上了却不出固定解。 国内设备常见做法是同时打开 <code>1005 + 1074 + 1084 + 1094 + 1124 + 1033</code>， 兼顾老设备；只服务自家流动站时用 MSM7 精度更好、带宽更高。",
+      "en": "<b>Compatibility warning:</b> if the base sends MSM7 and the rover only understands MSM4, you can be connected and still never fix. A common approach is to enable <code>1005 + 1074 + 1084 + 1094 + 1124 + 1033</code> together for compatibility with older equipment; if you only serve your own rovers, MSM7 gives better accuracy at higher bandwidth."
+    },
+    "112_7389fce4": {
+      "zh": "为什么你只有浮动解",
+      "en": "Why you only get a float solution"
+    },
+    "113_dbe30aed": {
+      "zh": "按出现频率从高到低排，逐条排查：",
+      "en": "Ordered from most to least frequent — work through them one by one:"
+    },
+    "114_6a14cd9a": {
+      "zh": "现象",
+      "en": "Symptom"
+    },
+    "115_fed8904c": {
+      "zh": "可能原因",
+      "en": "Likely cause"
+    },
+    "116_ebc811f4": {
+      "zh": "怎么处理",
+      "en": "What to do"
+    },
+    "117_0c670d75": {
+      "zh": "一直是 Single",
+      "en": "Always single"
+    },
+    "118_2d9638df": {
+      "zh": "根本没收到差分数据",
+      "en": "No correction data arriving at all"
+    },
+    "119_369b01a0": {
+      "zh": "查网络、端口、挂载点名、账号密码；看 Caster 日志有没有你的连接",
+      "en": "Check network, port, mountpoint name and credentials; look for your connection in the Caster log"
+    },
+    "120_3e7c3f95": {
+      "zh": "有 Float 不 Fixed",
+      "en": "Float but never fixed"
+    },
+    "121_1862dd87": {
+      "zh": "基线太长 / 电离层活跃",
+      "en": "Baseline too long / ionosphere active"
+    },
+    "122_2bc38642": {
+      "zh": "缩短距离，或换附近的挂载点；避开正午和太阳活动高发期",
+      "en": "Shorten the distance or switch to a closer mountpoint; avoid midday and periods of high solar activity"
+    },
+    "123_3e7c3f95": {
+      "zh": "有 Float 不 Fixed",
+      "en": "Float but never fixed"
+    },
+    "124_59ab7fbb": {
+      "zh": "基站电文不全（缺 1005 或观测类型不匹配）",
+      "en": "Incomplete base messages (missing 1005, or observation types that do not match)"
+    },
+    "125_de23b71f": {
+      "zh": "看源表里的电文串，确认有坐标电文和对应星座的 MSM",
+      "en": "Read the message string in the sourcetable; confirm a coordinate message and the MSM set for the right constellation"
+    },
+    "126_173b00bd": {
+      "zh": "偶尔 Fixed 又掉",
+      "en": "Fixes occasionally, then drops"
+    },
+    "127_8145b755": {
+      "zh": "多路径、遮挡、天线不稳",
+      "en": "Multipath, obstruction, unstable antenna"
+    },
+    "128_9127d496": {
+      "zh": "选址抬高、远离金属和水面、加扼流圈天线",
+      "en": "Site it higher, away from metal and water; add a choke-ring antenna"
+    },
+    "129_07f6a928": {
+      "zh": "Fixed 但坐标整体偏",
+      "en": "Fixed, but the whole position is offset"
+    },
+    "130_39a39ec6": {
+      "zh": "基准站坐标本身错了",
+      "en": "The base coordinates themselves are wrong"
+    },
+    "131_0eefca9b": {
+      "zh": "用 PPP 或已知点重新解算基站坐标",
+      "en": "Re-solve the base coordinates with PPP or from a known point"
+    },
+    "132_57a445c8": {
+      "zh": "Fixed 但高程差很多",
+      "en": "Fixed, but the height is far off"
+    },
+    "133_a1c22eee": {
+      "zh": "天线高没输入 / 高程异常没处理",
+      "en": "Antenna height not entered / geoid not handled"
+    },
+    "134_b0a4299e": {
+      "zh": "量准天线高；分清椭球高和正常高",
+      "en": "Measure the antenna height precisely; keep ellipsoidal and orthometric heights distinct"
+    },
+    "135_638e55ef": {
+      "zh": "还有一个常被忽略的点：<strong>基准站和流动站必须用同一个坐标框架</strong>。 基站坐标是 CGCS2000、流动站却按 WGS84 出结果，两者差几十厘米到一两米， 精度再好也没意义。国内工程测量尤其要注意这一点。",
+      "en": "One more point that gets overlooked: <strong>base and rover must use the same coordinate frame</strong>. If the base is in CGCS2000 and the rover reports WGS84, the two differ by tens of centimetres to a metre or two — accuracy is meaningless. This matters especially for engineering surveying in China."
+    },
+    "136_b79734f1": {
+      "zh": "RTK 用在哪些地方",
+      "en": "Where RTK is used"
+    },
+    "137_dac53807": {
+      "zh": "测绘与放样",
+      "en": "Surveying and stakeout"
+    },
+    "138_a874a0f9": {
+      "zh": "地形图测绘、界址点、施工放样，厘米级是硬指标。",
+      "en": "Topographic mapping, boundary points, construction stakeout — centimetres are a hard requirement."
+    },
+    "139_46347bbd": {
+      "zh": "农机自动驾驶",
+      "en": "Autonomous farm machinery"
+    },
+    "140_5b72a693": {
+      "zh": "直线行驶误差 2.5 cm 内，播种、喷药不重不漏。",
+      "en": "Pass-to-pass error within 2.5 cm, so seeding and spraying neither overlap nor leave gaps."
+    },
+    "141_e1d2f9e1": {
+      "zh": "无人机航测",
+      "en": "Drone photogrammetry"
+    },
+    "142_ecbee308": {
+      "zh": "带 RTK 的无人机可直接输出高精度 POS，少布像控点。",
+      "en": "RTK-equipped drones output high-accuracy POS directly, cutting the number of ground control points."
+    },
+    "143_47b991af": {
+      "zh": "变形监测",
+      "en": "Deformation monitoring"
+    },
+    "144_448ffd54": {
+      "zh": "边坡、大坝、桥梁的毫米级位移趋势，通常配合静态后处理。",
+      "en": "Millimetre-level displacement trends on slopes, dams and bridges, usually with static post-processing."
+    },
+    "145_53a9e5cb": {
+      "zh": "精准农业与水利",
+      "en": "Precision agriculture and waterworks"
+    },
+    "146_a0a1959f": {
+      "zh": "平地、开沟、渠道断面，依赖稳定的固定解。",
+      "en": "Land levelling, trenching, channel cross-sections — all depend on a stable fix."
+    },
+    "147_586403ac": {
+      "zh": "车辆与机器人",
+      "en": "Vehicles and robotics"
+    },
+    "148_7975cfd5": {
+      "zh": "园区无人车、港口 AGV 的高精度定位与循迹。",
+      "en": "High-accuracy positioning and path following for campus shuttles and port AGVs."
+    },
+    "149_b8f810cb": {
+      "zh": "自己搭一台基准站",
+      "en": "Build your own base station"
+    },
+    "150_db16ff9c": {
+      "zh": "看懂原理之后，下一步是把它落地：选硬件、定坐标、推流、让流动站拿到固定解。",
+      "en": "Once the principle makes sense, the next step is making it real: choose hardware, fix the coordinates, push the stream, and get your rover to a fixed solution."
+    },
+    "151_a0b0b360": {
+      "zh": "<a href=\"/rtk-base/\">→ 去看 RTK 基站搭建</a>",
+      "en": "<a href=\"/rtk-base/\">→ Go to the RTK base station guide</a>"
+    }
+  },
+  "title_en": "What is RTK? Principle, accuracy and differential positioning, explained | 2RTK",
+  "desc_en": "RTK stands for Real-Time Kinematic. This page explains in plain terms why a plain GNSS receiver is only accurate to metres while RTK reaches centimetres: the error sources, double differencing, integer ambiguity, float versus fixed, accuracy over baseline, RTCM message types, and what to check when you only get a float solution.",
+  "extras": {
+    "RTK 入门": "RTK basics",
+    "厘米级定位": "Centimetre accuracy",
+    "载波相位": "Carrier phase",
+    "整周模糊度": "Integer ambiguity",
+    "RTK 链路实时动画": "RTK link, live",
+    "RTK 数据流动画：卫星以载波播发信号，RTK 基准站生成 RTCM 改正数，经 2RTK NTRIP Server 推向 2RTK NTRIP Caster，再由 2RTK01/02/03 三个挂载点分发给流动站": "RTK data-flow animation: satellites broadcast carrier signals, the RTK base station generates RTCM corrections, 2RTK NTRIP Server pushes them to 2RTK NTRIP Caster, which fans them out to rovers through the mountpoints 2RTK01/02/03",
+    "GNSS 卫星：以载波形式持续向地面播发测距信号": "GNSS satellite: continuously broadcasts ranging signals on a carrier",
+    "RTK 基准站：坐标已知，用观测值反算误差，生成 RTCM 改正数": "RTK base station: known coordinates, derives errors from its own observations and generates RTCM corrections",
+    "RTK 基准站": "RTK base station",
+    "RTK BASE · 坐标已知": "RTK BASE · position known",
+    "Δ 生成 RTCM 改正数": "Δ generates RTCM corrections",
+    "数传 · 电台直连": "data link · radio, direct",
+    "2RTK NTRIP Caster：存放挂载点、鉴权与源表，把一个挂载点的流同时转发给多个用户": "2RTK NTRIP Caster: holds mountpoints, authentication and the sourcetable, forwarding one mountpoint stream to many users at once",
+    "2RTK NTRIP Client · 各用户拉流": "2RTK NTRIP Client · each user pulls",
+    "上传写入挂载点": "uploads into a mountpoint",
+    "一个挂载点 · 同时转发给 N 个用户": "one mountpoint · fanned out to N users",
+    "挂载点 2RTK01：基准站经 NTRIP Server 上传到这里的一路 RTCM 流": "Mountpoint 2RTK01: one RTCM stream uploaded here by a base station through an NTRIP Server",
+    "挂载点 2RTK02：基准站经 NTRIP Server 上传到这里的一路 RTCM 流": "Mountpoint 2RTK02: one RTCM stream uploaded here by a base station through an NTRIP Server",
+    "挂载点 2RTK03：基准站经 NTRIP Server 上传到这里的一路 RTCM 流": "Mountpoint 2RTK03: one RTCM stream uploaded here by a base station through an NTRIP Server",
+    "挂载点": "Mountpoint",
+    "流动站 ROVER：订阅挂载点，收到改正数后解出厘米级坐标": "Rover: subscribes to a mountpoint and solves a centimetre position once corrections arrive",
+    "流动站 ROVER": "Rover",
+    "手簿 / 车载 / 无人机": "controller / vehicle / drone",
+    "RTCM 改正数": "RTCM corrections",
+    "Caster 分发与拉流": "Caster fan-out and pull",
+    "卫星载波信号": "satellite carrier signal",
+    "数传直连（不经 Caster）": "radio link, direct (bypasses the Caster)",
+    "基准站": "Base station",
+    "坐标已知 · 固定不动": "position known · never moves",
+    "观测 → 算改正数": "observe → compute corrections",
+    "数据链路": "Data link",
+    "电台 / 4G / NTRIP": "radio / 4G / NTRIP",
+    "RTCM 3.x 二进制流": "RTCM 3.x binary stream",
+    "流动站": "Rover",
+    "接收改正数": "receives corrections",
+    "解算 → 固定解": "solve → fixed solution",
+    "基站侧": "base side",
+    "把 RTCM 推上去": "pushes RTCM up",
+    "中心分发": "central fan-out",
+    "鉴权 + 一对多": "auth + one-to-many",
+    "流动站/手簿": "rover / controller",
+    "按挂载点拉流": "pulls by mountpoint",
+    "/* ===== 页首 RTK 链路动图：卫星波场 + 各链路数据包 ===== */": "/* ===== hero RTK chain animation: satellite wave field + packets per link ===== */",
+    "/* ===== 页首 RTK 链路动图 ===== */": "/* ===== hero RTK chain animation ===== */",
+    "/* 图内文字 */": "/* in-figure text */",
+    "/* 流动虚线 / 旋转 / 呼吸 */": "/* dashed flow / rotation / breathing */",
+    "/* Rover设备的无线信号扇形波 */": "/* wireless fan-shaped waves from the rover */",
+    "/* Base station数传扇形波 */": "/* radio fan-shaped waves from the base station */",
+    "/* 1. 卫星电磁波：同心圆持续扩散 */": "/* 1. satellite waves: concentric circles spreading out */",
+    "/* 2. 各链路上的数据包 */": "/* 2. packets travelling on each link */",
+    "/* 3. 渲染 */": "/* 3. render */",
+    "/* 4. 离开视口就停算，回到视口继续，省电 */": "/* 4. pause when offscreen, resume when back, to save power */",
+    "<!-- 唯一的一颗卫星 -->": "<!-- the only satellite -->",
+    "<!-- 数传直连：Base station以扇形波直接把改正数发给Rover（不经 Caster） -->": "<!-- direct radio: the base station sends corrections straight to the rover (no Caster) -->",
+    "<!-- 上传：Base station → 2RTK NTRIP Server → Mountpoint -->": "<!-- upload: base station → 2RTK NTRIP Server → mountpoint -->",
+    "<!-- 转发：Caster 从Mountpoint → 2RTK NTRIP Client → 各用户 -->": "<!-- relay: Caster from mountpoint → 2RTK NTRIP Client → each user -->",
+    "<!-- 三个Mountpoint -->": "<!-- three mountpoints -->",
+    "<!-- 图例 -->": "<!-- legend -->"
+  }
+}

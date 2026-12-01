@@ -5,6 +5,16 @@
 (function () {
   'use strict';
 
+  /* 文案随页面语言走，由 /assets/i18n.js 提前注入；缺失时回落到中文 */
+  var T = window.__2rtkStrings || {};
+  var S = {
+    toc: T.toc || '本页目录',
+    copy: T.copy || '复制',
+    copied: T.copied || '已复制',
+    copyFail: T.copyFail || '复制失败',
+    lightboxTip: T.lightboxTip || '点击任意位置关闭'
+  };
+
   /* ---------- 1. 由正文 h2[id] 自动生成右侧目录 ---------- */
   var tocBox = document.querySelector('[data-toc]');
   var heads = [].slice.call(document.querySelectorAll('.prose h2[id]'));
@@ -13,7 +23,7 @@
     if (!heads.length) {
       tocBox.style.display = 'none';
     } else {
-      var html = '<div class="toc-title">本页目录</div>';
+      var html = '<div class="toc-title">' + S.toc + '</div>';
       heads.forEach(function (h) {
         html += '<a href="#' + h.id + '">' + h.textContent.replace(/\s+/g, ' ').trim() + '</a>';
       });
@@ -54,19 +64,19 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-btn';
-    btn.textContent = '复制';
+    btn.textContent = S.copy;
     head.appendChild(btn);
 
     btn.addEventListener('click', function () {
       var text = pre.innerText;
       var done = function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = '复制'; }, 1400);
+        btn.textContent = S.copied;
+        setTimeout(function () { btn.textContent = S.copy; }, 1400);
       };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function () {
-          btn.textContent = '复制失败';
+          btn.textContent = S.copyFail;
         });
       } else {
         var ta = document.createElement('textarea');
@@ -75,7 +85,7 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '复制失败'; }
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = S.copyFail; }
         document.body.removeChild(ta);
       }
     });
@@ -88,7 +98,7 @@
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.innerHTML = '<img alt="" /><span class="lightbox-tip">点击任意位置关闭</span>';
+    box.innerHTML = '<img alt="" /><span class="lightbox-tip">' + S.lightboxTip + '</span>';
     document.body.appendChild(box);
 
     var big = box.querySelector('img');

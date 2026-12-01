@@ -1,0 +1,188 @@
+"""把 what-is-rtk 的英文译文合并进 translations/what-is-rtk.json。
+
+键由 make_en_page.py --extract 按出现顺序生成，这里只提供 en 值，
+保留原文里的 <strong> / <code> / <a> 等行内标签。
+"""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PATH = os.path.join(ROOT, 'translations', 'what-is-rtk.json')
+
+TITLE = 'What is RTK? Principle, accuracy and differential positioning, explained | 2RTK'
+DESC = ('RTK stands for Real-Time Kinematic. This page explains in plain terms why a plain GNSS receiver '
+        'is only accurate to metres while RTK reaches centimetres: the error sources, double differencing, '
+        'integer ambiguity, float versus fixed, accuracy over baseline, RTCM message types, and what to check '
+        'when you only get a float solution.')
+
+EN = {
+ '000_fff23826': 'What is RTK?',
+ '001_1e3dc323': 'RTK stands for <strong>Real-Time Kinematic</strong>. It takes a GNSS module costing a couple of hundred dollars from “somewhere in this building” to “the middle of this brick”, pulling horizontal accuracy from metres down to centimetres.',
+ '002_3545ff14': 'GNSS signals → the <b>RTK base station</b> generates corrections → <b>2RTK NTRIP Server</b> uploads them to mountpoints 2RTK01 / 2RTK02 / 2RTK03 → <b>2RTK NTRIP Caster</b> forwards the same stream from a mountpoint to many users → the rover pulls that stream, compares it against the GNSS data its own receiver sees, and solves for an accurate position. Besides NTRIP over 4G / 5G / Wi-Fi / wired networks, a radio data link can be used for nearby connections.',
+ '003_da486b48': 'RTK in one sentence',
+ '004_8327645a': 'A plain GNSS receiver working on its own typically has a horizontal error of <strong>1–5 m</strong>. Put a receiver beside it whose position is already known exactly (the base station), stream the error it observes to the rover in real time, and the rover applies those corrections to its own solution — the error drops to <strong>1–2 cm</strong>. That combination of “base station corrections + real-time link + rover solution” is RTK.',
+ '005_b5530223': 'The key point: what gets corrected is not the coordinate but <strong>the error inside the measurements</strong>. And it has to use carrier phase — a finer ruler — to push accuracy down to centimetres. That is the essential difference between RTK and ordinary code differential (DGPS).',
+ '006_66ca5ed7': 'Why plain GPS only reaches metres',
+ '007_55de65e7': 'GNSS positioning works by ranging and intersection: the receiver times how long a signal took from satellite to itself, multiplies by the speed of light to get a range (pseudorange), then intersects ranges from at least 4 satellites to solve a 3D position plus receiver clock offset. The problem is that this range carries a great many error terms:',
+ '008_7141bbad': 'Error source',
+ '009_7e92bbf6': 'Magnitude',
+ '010_be546843': 'Varies with distance?',
+ '011_df1d2331': 'Removable by differencing?',
+ '012_c3ab477f': 'Satellite clock offset',
+ '013_dac35974': 'a few nanoseconds',
+ '014_2d773232': 'Almost none',
+ '015_f66223e5': 'Negligible once ephemeris and clock corrections are applied',
+ '016_a2485bb3': 'Satellite orbit error',
+ '017_936f7737': 'Slowly with distance',
+ '018_ed47f7c2': 'Mostly cancels over a short baseline',
+ '019_07dca3e0': 'Ionospheric delay',
+ '020_18130953': 'With distance, time of day and solar activity',
+ '021_ed47f7c2': 'Mostly cancels over a short baseline',
+ '022_dab6b239': 'Tropospheric delay',
+ '023_6f6197f7': 'With elevation angle and humidity',
+ '024_ed47f7c2': 'Mostly cancels over a short baseline',
+ '025_540f9e9d': 'Multipath',
+ '026_4f988a0f': 'centimetres to several metres',
+ '027_e4e4a38a': 'Strongly dependent on the site',
+ '028_5bf2a405': '<b>No</b> — only antenna design and siting help',
+ '029_3b91ba88': 'Receiver noise',
+ '030_07508ef9': 'centimetres to decimetres',
+ '031_d5e65b44': 'Dependent on the site',
+ '032_e52c1021': '<b>No</b> — down to the hardware',
+ '033_68a7aa6e': 'The first four share one property: <strong>for two stations that are not far apart, those values are almost identical</strong>. That is spatial correlation, and it is the entire physical basis on which differential positioning rests.',
+ '034_adbc4978': 'The core of differencing: subtract the common-mode error',
+ '035_0df9778e': 'The base station’s coordinates are known exactly, so it can compute the difference between the range it measures and the true range — a difference containing every common-mode error: satellite, atmosphere, orbit. Broadcast that difference in real time, and the rover applies the same correction to its own measurements, so the common-mode error largely cancels.',
+ '036_931e3771': 'In practice the algorithm usually uses double differencing: first between satellites to cancel the receiver clock, then between the two stations to cancel satellite clock and most of the atmospheric delay. What remains after both steps is mainly <strong>integer ambiguity</strong> and random noise.',
+ '037_688e500e': 'How it differs from DGPS (code differential)',
+ '038_a3d17093': 'Plenty of older equipment claims to support “differential”, but what it really does is <strong>DGPS / RTD</strong>: pseudorange only, 0.3–1 m. RTK corrects <strong>carrier phase</strong> — the carrier sits around 1.2–1.6 GHz, so a wavelength is only 19–25 cm, and phase can be measured to about 1/100 of that, i.e. millimetres. That is why the same hardware reaches centimetres once phase is used.',
+ '039_e8bd0b7f': 'The price is an unknown whole number of cycles: the receiver measures only the fractional part of a cycle and does not know how many complete cycles the signal travelled from satellite to receiver. That unknown <strong>must be an integer</strong>, and solving for it is what “ambiguity fixing” means.',
+ '040_082f3b48': 'Integer ambiguity: float versus fixed',
+ '041_0b51391d': 'An RTK solution comes in three states, and your controller or app will always show one of them:',
+ '042_62e951a6': 'State',
+ '043_104d11e4': 'Meaning',
+ '044_265ab3b7': 'Typical accuracy',
+ '045_316bfbd5': '<span class="tag tag-bad">Single</span>',
+ '046_a289cc0e': 'No correction data received; pure pseudorange point positioning',
+ '047_16b29bad': '<span class="tag tag-warn">Float</span>',
+ '048_623cff1b': 'Corrections are arriving and phase is in use, but the ambiguity is only solved to a fractional value (not rounded)',
+ '049_cdbf44ab': '<span class="tag tag-ok">Fixed</span>',
+ '050_4cb3a7bb': 'The ambiguity search succeeded and passed validation; rounded to integers',
+ '051_89659666': 'Going from float to fixed usually takes seconds to tens of seconds, depending on satellite count, baseline length and how active the atmosphere is. Lose a satellite or get blocked and the ambiguity has to be searched again, so the state drops back to float — which is why accuracy wobbles under trees and through underpasses.',
+ '052_2aace47d': '<b>Rule of thumb:</b> a fixed solution is neither “always there” nor “never there” — it only becomes trustworthy once it has held for several seconds. A fixed flag one or two seconds after power-up may be a false fix; wait at least 10 seconds with a stable satellite count before taking a point.',
+ '053_ae93f459': 'How accurate, and over what distance',
+ '054_5b36f3ea': 'Mainstream vendors quote roughly <strong>8 mm + 1 ppm horizontal</strong> and <strong>15 mm + 1 ppm vertical</strong>. That <code>1 ppm</code> means “1 mm of extra error per kilometre of baseline”, so:',
+ '055_d716f741': 'Baseline',
+ '056_87e9ed4d': 'Horizontal accuracy (estimate)',
+ '057_26670dda': 'Notes',
+ '058_95751706': 'about 9 mm',
+ '059_9257fbf7': 'Essentially the nominal figure',
+ '060_1c867d28': 'about 18 mm',
+ '061_b540b636': 'Typical working distance, stable',
+ '062_d03fc151': 'about 28 mm',
+ '063_b25c7f5f': 'Dual-band still usable, fix rate starts to fall',
+ '064_06a62d2d': 'Beyond 30 km',
+ '065_27b9cb86': 'over 3 cm',
+ '066_ee1c12bd': 'Ionospheric decorrelation is obvious; fixing slows down or fails',
+ '067_1336b5df': 'A single-band receiver (L1 only) is generally limited to a <strong>10 km</strong> baseline; dual-band (L1+L2 or L1+L5) reaches <strong>30–40 km</strong>. In high solar-activity years, around midday and near the horizon, the ionospheric gradient is larger and the usable distance shrinks further.',
+ '068_a488616a': 'What an RTK system is made of',
+ '069_cf9942df': 'Part',
+ '070_c11d5120': 'Role',
+ '071_8b3a40ef': 'Key point',
+ '072_dd5ab294': 'Base station',
+ '073_2854d5d0': 'Provides corrections',
+ '074_bc6a2127': 'Coordinates must be accurate to the centimetre; the antenna must be stable and protected from multipath; <b>get the coordinates wrong and every result shifts</b>',
+ '075_2b6e31cd': 'Data link',
+ '076_9f5e8bf6': 'Carries RTCM to the rover',
+ '077_90c99de9': 'Radio (UHF / 4G data link), Wi-Fi, or internet + NTRIP Caster',
+ '078_3dc6ee07': 'Rover',
+ '079_b239afa6': 'Solves its own centimetre-level position',
+ '080_90632529': 'Must use the same constellations and frequencies as the base; antenna height must be measured and entered correctly',
+ '081_69b8f196': 'You need all three. Most “I built a base station and still cannot fix” problems end up being the link or the coordinates, not an inadequate receiver.',
+ '082_b3aa5fa4': 'From radio to internet: NTRIP and CORS',
+ '083_d3025b72': 'Classic RTK sends corrections over radio, limited by transmit power and terrain. Internet is more common now: the base pushes RTCM to a server and rovers pull that stream over 4G. The protocol is <strong>NTRIP</strong> (Networked Transport of RTCM via Internet Protocol) — essentially streaming over HTTP.',
+ '084_7f794675': 'The animated diagram at the top of this page is that whole chain: the base uploads RTCM through an NTRIP Server to a mountpoint, the Caster forwards that mountpoint’s stream to every subscriber, and rovers pull by mountpoint name.',
+ '085_99721fb5': 'Each stream on a Caster is a <strong>mountpoint</strong>, usually identified by four characters or a station name. A rover only needs four things — address, port, mountpoint, credentials — to receive corrections. Public reference-station networks spanning several provinces are what people call <strong>CORS</strong> (Continuously Operating Reference Stations).',
+ '086_524a238b': 'The map on this site shows the mountpoint distribution of public Casters worldwide. Start with the <a href="/">base station map</a> to see whether a usable free source exists near you.',
+ '087_7dd09fbc': 'RTCM message quick reference',
+ '088_7117d57b': 'RTCM 3.x is a binary format. Each message is identified by a number; a sourcetable entry like <code>1005(10),1074(1),1087(1),1097(1),1124(1),1033(30)</code> means “1005 every 10 seconds, 1074 once per second, and so on”.',
+ '089_9f42dac6': 'No.',
+ '090_163aec91': 'Content',
+ '091_c11d5120': 'Purpose',
+ '092_00f8df88': 'GPS L1/L2 observations',
+ '093_1d75138b': 'Legacy GPS observations, the pre-MSM approach',
+ '094_19292ce9': 'Base station coordinates (ECEF)',
+ '095_e2fd0f67': 'Tells the rover where the base is — <b>mandatory</b>',
+ '096_e8b1afe9': 'Base coordinates + antenna height',
+ '097_98800f5b': 'As above, plus the antenna reference point height',
+ '098_a1ca4daa': 'GLONASS L1/L2 observations',
+ '099_6ccaa259': 'GLONASS observations',
+ '100_c2cfe97c': 'System time offsets',
+ '101_c4b31d7f': 'Aligns the system times of each constellation',
+ '102_f6c838b2': 'Receiver / antenna description',
+ '103_69a00dc7': 'Display only; does not affect the solution',
+ '104_ad9685cc': 'Modern multi-constellation observations; MSM7 carries C/N0 and fine pseudorange',
+ '105_a1d74769': 'As above',
+ '106_a1d74769': 'As above',
+ '107_7a5e069d': 'BeiDou MSM4 / MSM7',
+ '108_a1d74769': 'As above',
+ '109_349a01d4': 'GLONASS code-phase bias',
+ '110_f12c7f42': 'Required correction for GLONASS FDMA',
+ '111_2888ad3a': '<b>Compatibility warning:</b> if the base sends MSM7 and the rover only understands MSM4, you can be connected and still never fix. A common approach is to enable <code>1005 + 1074 + 1084 + 1094 + 1124 + 1033</code> together for compatibility with older equipment; if you only serve your own rovers, MSM7 gives better accuracy at higher bandwidth.',
+ '112_7389fce4': 'Why you only get a float solution',
+ '113_dbe30aed': 'Ordered from most to least frequent — work through them one by one:',
+ '114_6a14cd9a': 'Symptom',
+ '115_fed8904c': 'Likely cause',
+ '116_ebc811f4': 'What to do',
+ '117_0c670d75': 'Always single',
+ '118_2d9638df': 'No correction data arriving at all',
+ '119_369b01a0': 'Check network, port, mountpoint name and credentials; look for your connection in the Caster log',
+ '120_3e7c3f95': 'Float but never fixed',
+ '121_1862dd87': 'Baseline too long / ionosphere active',
+ '122_2bc38642': 'Shorten the distance or switch to a closer mountpoint; avoid midday and periods of high solar activity',
+ '123_3e7c3f95': 'Float but never fixed',
+ '124_59ab7fbb': 'Incomplete base messages (missing 1005, or observation types that do not match)',
+ '125_de23b71f': 'Read the message string in the sourcetable; confirm a coordinate message and the MSM set for the right constellation',
+ '126_173b00bd': 'Fixes occasionally, then drops',
+ '127_8145b755': 'Multipath, obstruction, unstable antenna',
+ '128_9127d496': 'Site it higher, away from metal and water; add a choke-ring antenna',
+ '129_07f6a928': 'Fixed, but the whole position is offset',
+ '130_39a39ec6': 'The base coordinates themselves are wrong',
+ '131_0eefca9b': 'Re-solve the base coordinates with PPP or from a known point',
+ '132_57a445c8': 'Fixed, but the height is far off',
+ '133_a1c22eee': 'Antenna height not entered / geoid not handled',
+ '134_b0a4299e': 'Measure the antenna height precisely; keep ellipsoidal and orthometric heights distinct',
+ '135_638e55ef': 'One more point that gets overlooked: <strong>base and rover must use the same coordinate frame</strong>. If the base is in CGCS2000 and the rover reports WGS84, the two differ by tens of centimetres to a metre or two — accuracy is meaningless. This matters especially for engineering surveying in China.',
+ '136_b79734f1': 'Where RTK is used',
+ '137_dac53807': 'Surveying and stakeout',
+ '138_a874a0f9': 'Topographic mapping, boundary points, construction stakeout — centimetres are a hard requirement.',
+ '139_46347bbd': 'Autonomous farm machinery',
+ '140_5b72a693': 'Pass-to-pass error within 2.5 cm, so seeding and spraying neither overlap nor leave gaps.',
+ '141_e1d2f9e1': 'Drone photogrammetry',
+ '142_ecbee308': 'RTK-equipped drones output high-accuracy POS directly, cutting the number of ground control points.',
+ '143_47b991af': 'Deformation monitoring',
+ '144_448ffd54': 'Millimetre-level displacement trends on slopes, dams and bridges, usually with static post-processing.',
+ '145_53a9e5cb': 'Precision agriculture and waterworks',
+ '146_a0a1959f': 'Land levelling, trenching, channel cross-sections — all depend on a stable fix.',
+ '147_586403ac': 'Vehicles and robotics',
+ '148_7975cfd5': 'High-accuracy positioning and path following for campus shuttles and port AGVs.',
+ '149_b8f810cb': 'Build your own base station',
+ '150_db16ff9c': 'Once the principle makes sense, the next step is making it real: choose hardware, fix the coordinates, push the stream, and get your rover to a fixed solution.',
+ '151_a0b0b360': '<a href="/rtk-base/">→ Go to the RTK base station guide</a>',
+}
+
+
+def main():
+    data = json.load(open(PATH, encoding='utf-8'))
+    data['title_en'] = TITLE
+    data['desc_en'] = DESC
+    hits = 0
+    for k, v in data['blocks'].items():
+        if k in EN:
+            v['en'] = EN[k]
+            hits += 1
+    json.dump(data, open(PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    print(f'[ok] 回填 {hits}/{len(data["blocks"])} 块')
+
+
+if __name__ == '__main__':
+    main()

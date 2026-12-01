@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-alt-path="/test-caster/">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Free NTRIP Caster test server: self-service mountpoints, 2rtk.net:2101 | 2RTK</title>
+  <meta name="description" content="A free NTRIP Caster test server run by 2RTK, for verifying RTK base station pushing and rover pulling. No application needed: add your own username and mountpoint in the web admin (add-only, no edit or delete). Push with 2RTK_NTRIPserver by filling in the Caster address. Includes connection parameters, registration steps, self-check commands and a troubleshooting table. Testing only, not for production." />
+  <meta name="keywords" content="免费NTRIP Caster,NTRIP测试服务器,NTRIP Caster 测试,自助注册挂载点,RTK测试,2rtk.net 2101,RTCM推流测试" />
+  <meta name="author" content="2RTK" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta name="theme-color" content="#080b10" />
+  <link rel="canonical" href="__SITE_ORIGIN__/test-caster/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="__SITE_ORIGIN__/test-caster/" />
+  <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/test-caster/en/" />
+  <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/test-caster/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="2RTK" />
+  <meta property="og:title" content="Free NTRIP Caster test server: self-service mountpoints, 2rtk.net:2101 | 2RTK" />
+  <meta property="og:description" content="A free NTRIP Caster test server run by 2RTK, for verifying RTK base station pushing and rover pulling. No application needed: add your own username and mountpoint in the web admin (add-only, no edit or delete). Push with 2RTK_NTRIPserver by filling in the Caster address. Includes connection parameters, registration steps, self-check commands and a troubleshooting table. Testing only, not for production." />
+  <meta property="og:url" content="__SITE_ORIGIN__/test-caster/en/" />
+  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        var alt = root.getAttribute('data-alt-path');
+        var q = new URLSearchParams(location.search).get('lang');
+        var stored = null;
+        try { stored = localStorage.getItem('2rtk-lang'); } catch (e) { /* 隐私模式 */ }
+
+        var pref = (q === 'zh' || q === 'en') ? q : ((stored === 'zh' || stored === 'en') ? stored : null);
+        if (q === 'zh' || q === 'en') {
+          try { localStorage.setItem('2rtk-lang', q); } catch (e) {}
+        }
+
+        if (!pref) {
+          // 没有任何明确偏好：非中文浏览器看中文页时改送英文版
+          var browserZh = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0;
+          if (!browserZh && cur === 'zh' && alt) {
+            location.replace(alt + location.search + location.hash);
+          }
+          return;
+        }
+
+        // 有明确偏好：两个方向都跟随，避免「改回 ?lang=zh 没反应」
+        if (pref !== cur && alt) {
+          location.replace(alt + location.search + location.hash);
+        }
+      } catch (e) { /* 任何异常都保持当前语言，绝不白屏 */ }
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label="2RTK.COM home">2RTK<span class="brand-tld">.COM</span></a>
+      <span class="brand-sub">Free RTK base station map · Setup guides · NTRIP Caster</span>
+    </div>
+    <nav class="nav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/">Base setup</a>
+      <a href="/caster/">Caster setup</a>
+      <a href="/about/en/">About</a>
+      <a href="/test-caster/en/" class="is-current" aria-current="page">Test server</a>
+      <button id="langSwitch" class="lang-switch" type="button">中文</button>
+</nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Free test service</span>
+    <h1>NTRIP Caster test server</h1>
+    <p class="lead">This is an NTRIP Caster I run myself, using the <a href="/caster/">open-source project described on this page</a>, opened up as a public test environment. Before you go live, use it to verify the two most critical links: whether your base station can push, and whether your rover can pull. No server to buy, no domain to configure.</p>
+    <p class="lead" style="margin-top:10px"><strong>No application needed.</strong> The admin page is open to anyone — <strong>you add the username and mountpoint yourself</strong>.</p>
+    <p><a class="cta" href="http://2rtk.net:5757/" target="_blank" rel="noopener"> <span class="cta-arrow">→</span> Open the admin, add your account and mountpoint </a></p>
+    <div class="chips">
+      <span class="chip">Self-service · no application</span>
+      <span class="chip">2rtk.net:2101</span>
+      <span class="chip">NTRIP 2.0</span>
+      <span class="chip">Testing only</span>
+    </div>
+  </div>
+
+  <div class="doc">
+    <article class="prose">
+
+      <div class="warn">
+        <p><b>This is a test environment — do not use it in production.</b> The server <strong>wipes the database and resets to the initial program from time to time</strong>, so accounts and mountpoints you add may vanish without notice. No availability guarantee, no data retention. Do not run work that is producing real results on it.</p>
+      </div>
+
+      <h2 id="register">How to use it: register yourself</h2>
+      <p>There is no application process and no email to send. Open the admin, <strong>add a username and a mountpoint yourself</strong>, and you can push immediately.</p>
+      <div class="next-up" style="margin-top:18px">
+        <div class="label">Backend</div>
+        <h3>Admin page</h3>
+        <p>Anyone can open it and add mountpoints and users. The default login is pre-set on the server.</p>
+        <p style="margin-top:12px">
+          <a href="http://2rtk.net:5757/" target="_blank" rel="noopener">→ http://2rtk.net:5757/</a>
+        </p>
+      </div>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>What you can do</th><th>What you cannot do</th></tr></thead>
+          <tbody>
+            <tr><td>Add a username (account)</td><td>Modify an existing username</td></tr>
+            <tr><td>Add a mountpoint</td><td>Modify an existing mountpoint</td></tr>
+            <tr><td>Push and pull with the account you added</td><td>Delete any account or mountpoint</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The admin is deliberately <strong>add-only: no edit, no delete</strong>. If you get something wrong, just add a new one under a different name — the old one disappears at the next reset. That also guarantees nobody can accidentally change someone else’s mountpoint.</p>
+      <div class="note">
+        <p><b>Cannot reach the server?</b> Most likely this test machine has been suspended for unpaid billing. Email <a href="mailto:i@jia.im">i@jia.im</a> and I will top it up when I see it. I pay for this machine out of my own pocket, so it is not guaranteed to stay online.</p>
+      </div>
+
+      <h2 id="params">Connection parameters</h2>
+      <dl class="kv">
+        <div class="kv-row"><dt>Caster address</dt><dd><code>2rtk.net</code> (use this host for both push and pull; the port is entered separately as 2101)</dd></div>
+        <div class="kv-row"><dt>NTRIP port</dt><dd>2101 (both push and pull)</dd></div>
+        <div class="kv-row"><dt>Web admin port</dt><dd><a href="http://2rtk.net:5757/" target="_blank" rel="noopener">2rtk.net:5757</a> (self-service registration)</dd></div>
+        <div class="kv-row"><dt>Protocol</dt><dd>NTRIP 2.0 (accepts NTRIP 1.0 source pushes)</dd></div>
+        <div class="kv-row"><dt>Mountpoint</dt><dd>Add your own, e.g. TEST01</dd></div>
+        <div class="kv-row"><dt>Username / password</dt><dd>Add your own; the default login is shown in the admin</dd></div>
+        <div class="kv-row"><dt>Data retention</dt><dd>Not stored; forwarded in real time only</dd></div>
+        <div class="kv-row"><dt>Service status</dt><dd><span class="tag tag-ok">Running</span> database reset periodically</dd></div>
+      </dl>
+
+      <div class="note">
+        <p>This test Caster was installed on an ordinary cloud server following the <a href="/caster/">Caster setup guide</a>, so the UI, ports and default account you see in the screenshots and the guide are exactly the same. Get it working here first, then copy the same settings onto your own machine.</p>
+      </div>
+
+      <div class="tip">
+        <p><b>Read this first:</b> accounts and mountpoints are <strong>yours to add and yours to look after</strong>. Put your own identifier in the name (e.g. <code>WENQI01</code>) rather than taking something generic like <code>TEST</code> or <code>RTK</code> — it keeps things clear for others and easier for you to find.</p>
+      </div>
+
+      <h2 id="what">What it helps you verify</h2>
+      <div class="card-grid grid-2">
+        <div class="card">
+          <h3>Push path</h3>
+          <p>Whether the receiver’s NTRIP Server settings are right, whether the credentials are mistyped, and whether the network can reach the public internet.</p>
+        </div>
+        <div class="card">
+          <h3>Message completeness</h3>
+          <p>Whether 1005 and the MSM observations are actually being sent, at the right interval, and whether the rover can fix on them.</p>
+        </div>
+        <div class="card">
+          <h3>Pull configuration</h3>
+          <p>How to fill in address, port and mountpoint in a controller, an app or RTKLIB — get it working on the desk before going to the site.</p>
+        </div>
+        <div class="card">
+          <h3>Network quality</h3>
+          <p>Uplink stability from your base to the internet, and the 4G latency and packet loss between the test point and the field.</p>
+        </div>
+      </div>
+
+      <div class="warn">
+        <p><b>Once verified, move it onto your own machine.</b> This one is only good for confirming “does it work end to end”, not for leaving running. For commercial or long-term use, build your own Caster — see <a href="/caster/">NTRIP Caster setup</a>.</p>
+      </div>
+
+      <h2 id="push">Step 1: push your base station stream up</h2>
+      <p>The least painful way to push is <a href="/rtk-base/">2RTK_NTRIPserver</a> — the same program you installed on the box when building the base station. It handles the serial port, RTCM messages and reconnection for you; all you do is <strong>enter this test Caster’s address and your account</strong> on its settings page.</p>
+
+      <h3>Push with 2RTK_NTRIPserver (recommended)</h3>
+      <p>Open the box’s web UI at <code>http://box-ip:5757</code>, log in, go to <strong>Settings</strong>, scroll to the <em>NTRIP Caster Upload</em> block and fill it in as below:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+          <tbody>
+            <tr><td>Address</td><td><code>2rtk.net</code></td></tr>
+            <tr><td>Port</td><td><code>2101</code></td></tr>
+            <tr><td>Mountpoint</td><td>The name you added in the admin, <b>case-sensitive</b></td></tr>
+            <tr><td>Username / password</td><td>The account you added in the admin</td></tr>
+            <tr><td>Upload interval</td><td>The default is fine; leave it alone</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn">
+        <p><b>This block is switched off by default.</b> After filling it in, turn the switch on, scroll to the bottom and save — the service restarts once. With the switch off, no amount of correct addressing will push anything. This is the step people miss most often.</p>
+      </div>
+      <p>After saving, go back to the status page (<code>/</code>). Within 10–20 seconds you should see the satellite count climbing, the RTCM output area scrolling messages, and the Caster row turning connected. All three, then move on.</p>
+      <p>If the box does not have the program installed yet, or you are unsure about the serial port and baud rate, go straight to <a href="/rtk-base/#step4">Base setup → Step 4: open the web UI, configure serial and Caster</a> — it has screenshots for everything from scanning ports to filling in the Caster row.</p>
+
+      <h3>Use the receiver’s built-in push (when you have no box)</h3>
+      <p>Survey-grade receivers usually have an NTRIP Server built in. On its “NTRIP push” page, enter the same items:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Field</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Server / Caster</td><td><code>2rtk.net</code></td></tr>
+            <tr><td>Port</td><td><code>2101</code></td></tr>
+            <tr><td>Mountpoint</td><td>The name you added in the admin, <b>case-sensitive</b></td></tr>
+            <tr><td>Username / password</td><td>The account you added in the admin</td></tr>
+            <tr><td>Data format</td><td>RTCM 3.x</td></tr>
+            <tr><td>Auto reconnect</td><td>On</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Forward manually with RTKLIB (temporary check)</h3>
+      <p>If you only have a laptop and want a quick check of whether the link works, forward the serial port directly with <code>str2str</code>:</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · push a serial port to the test Caster</span></div>
+        <pre>str2str -in  serial://ttyACM0:115200:1#rtcm3 \
+        -out "ntrips://USER:PASS@2rtk.net:2101/YOURMOUNT"</pre>
+      </div>
+      <p>This stops as soon as you close the terminal, so it is only good for a temporary check. For long runs use 2RTK_NTRIPserver, which has auto reconnect and a status page.</p>
+
+      <h2 id="check">Step 2: read the sourcetable, confirm the stream is listed</h2>
+      <p>A Caster’s sourcetable is the list of streams it currently holds. Open it in a browser, or with curl:</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · fetch the sourcetable and filter your mountpoint</span></div>
+        <pre><span class="cmt"># whole sourcetable</span>
+curl -s http://2rtk.net:2101/
+
+<span class="cmt"># only your mountpoint (replace MOUNT with its actual name)</span>
+curl -s http://2rtk.net:2101/ | grep -i "STR;MOUNT"</pre>
+      </div>
+      <p>If you can see a line like <code>STR;your-mountpoint;…</code>, the Caster has received and registered your stream. If not, check in this order:</p>
+      <ol>
+        <li>Whether the receiver reports “connected / sending”.</li>
+        <li>Whether the mountpoint name matches exactly what you added in the admin (case, stray spaces).</li>
+        <li>Whether a space got pasted into the username or password.</li>
+        <li>Whether the base station’s network can reach port 2101 on the internet (some corporate networks block non-standard ports).</li>
+      </ol>
+
+      <h2 id="pull">Step 3: pull the stream and inspect the messages</h2>
+      <p>Saving the stream to a file with RTKLIB’s <code>str2str</code> is the most direct way to inspect messages — you can see whether observation data is really there and whether the interval is steady:</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · pull 60 seconds into an RTCM file</span></div>
+        <pre><span class="cmt"># pull for 60 s and save as an rtcm3 file</span>
+str2str -in  "ntrip://USER:PASS@2rtk.net:2101/YOURMOUNT" \
+        -out file://test.rtcm#rtcm3 -t 60
+
+<span class="cmt"># convert to RINEX with RTKLIB rtkconv to inspect the observations</span>
+rtkconv -r test.rtcm</pre>
+      </div>
+      <p>An easier read is <strong>RTKLIB’s strsvr</strong> GUI: set Input to NTRIP Client, fill in the parameters, and the panel below shows received bytes, message types and satellite count in real time. If you see 1005 plus the MSM sets for each constellation scrolling past, the data is healthy.</p>
+
+      <h2 id="rover">Step 4: connect a rover and check the fix</h2>
+      <p>Create a new NTRIP profile in your controller or phone app:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Field</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Caster / Host</td><td><code>2rtk.net</code></td></tr>
+            <tr><td>Port</td><td><code>2101</code></td></tr>
+            <tr><td>Mountpoint</td><td>Your mountpoint</td></tr>
+            <tr><td>User / Password</td><td>The account you added</td></tr>
+            <tr><td>Antenna height</td><td>Enter your actual pole height</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Once connected, watch the solution state: the step from <span class="tag tag-warn">Float</span> to <span class="tag tag-ok">Fixed</span> usually takes 5–30 seconds. If it is still Float after 3 minutes, confirm the baseline and messages first, then read the table below.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Symptom</th><th>What it almost certainly means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Always Single</td><td>Not connected to the Caster, or wrong mountpoint / account</td></tr>
+            <tr><td>Connected but zero bytes</td><td>The mountpoint exists but nothing is pushing to it</td></tr>
+            <tr><td>Always Float</td><td>Missing 1005, missing observations for that constellation, or the baseline is too long</td></tr>
+            <tr><td>Fixed but the position jumps</td><td>Inaccurate base coordinates / antenna wobble / multipath</td></tr>
+            <tr><td>Drops every minute</td><td>Unstable 4G at the base, or auto reconnect is off</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="clients">Common clients</h2>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Tool</th><th>Platform</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>RTKLIB strsvr / str2str</td><td>Windows / Linux</td><td>The most reliable diagnostic tool; shows message detail</td></tr>
+            <tr><td>Lefebvre NTRIP Client</td><td>Windows / Android</td><td>Forwards an NTRIP stream to a serial port for a receiver</td></tr>
+            <tr><td>SW Maps / GNSS Master</td><td>Android / iOS</td><td>Phone connected over Bluetooth to a receiver for RTK; quick field verification</td></tr>
+            <tr><td>The receiver’s own web UI</td><td>Browser</td><td>Survey-grade devices usually have an NTRIP client built in — least effort</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="rules">Terms of use</h2>
+      <ul>
+        <li><strong>Functional testing only</strong>: verifying links, messages and client configuration. Not for production.</li>
+        <li><strong>Add your own account and mountpoint</strong>: the admin is add-only, no edit or delete. If you get it wrong, add another under a new name — no need to ask anyone.</li>
+        <li><strong>The database is wiped periodically</strong>: all accounts and mountpoints can be reset to the initial state at any time, and <strong>data is not preserved</strong>. Do not run important work on it.</li>
+        <li><strong>The server may be suspended</strong>: I pay for this machine personally, and it stops when the bill is unpaid. If you cannot connect, that is likely why — a short email is enough.</li>
+        <li><strong>No availability guarantee</strong>: it may restart, rate-limit or shut down at any time. Do not use it for work that depends on continuity.</li>
+        <li><strong>No data retention</strong>: streams are forwarded and gone — not stored, not analysed, not resold.</li>
+        <li><strong>No abuse</strong>: do not use it for large-scale relaying, load testing, or providing a commercial service to others.</li>
+        <li><strong>Coordinates are your responsibility</strong>: the accuracy and correctness of test data depend entirely on your own base station.</li>
+      </ul>
+
+      <div class="note">
+        <p><b>Want your station to appear on the map?</b> As soon as you set up a base station on 2rtk.net it shows up in the 2RTK source of the <a href="/">base station map</a>, synced every 6 hours. No extra application needed.</p>
+      </div>
+
+      <div class="next-up plain-next">
+        <div class="label">Related</div>
+        <h3>Moving this to your own environment</h3>
+        <p>Once it all works, move the same configuration onto your own Caster — only the address and password change.</p>
+        <p style="margin-top:12px"><a href="/rtk-base/">→ RTK base station setup</a> &nbsp;·&nbsp; <a href="/caster/">→ NTRIP Caster setup</a></p>
+      </div>
+    </article>
+
+    <nav class="toc" data-toc aria-label="On this page"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">2RTK<span style="color:var(--accent)">.COM</span></div>
+    <div class="footer-links">
+      <a href="/">Base station map</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/">RTK base setup</a>
+      <a href="/caster/">NTRIP Caster setup</a>
+      <a href="/test-caster/en/">Test server</a>
+      <a href="/about/en/">About</a>
+      <a href="mailto:i@jia.im">i@jia.im</a>
+    </div>
+    <div>
+      2rtk.com indexes free public RTK base stations · provides a free NTRIP Caster for testing · data refreshed every 6 hours<br />
+      If your station is listed and you would rather it were not, or you believe your rights are being infringed, contact i@jia.im
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/i18n.js?v=__BUILD_ID__" defer></script>
+<script src="/assets/site.js?v=__BUILD_ID__" defer></script>
+</body>
+</html>

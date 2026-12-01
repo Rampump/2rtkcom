@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-alt-path="/caster/">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Build an NTRIP Caster: install 2RTK NTRIP Caster on a VPS, step by step | 2RTK</title>
+  <meta name="description" content="Stand up your own NTRIP Caster from scratch on a VPS with the open-source 2RTK NTRIP Caster (Python, web admin, Apache-2.0): server sizing, port and security-group setup, three install methods, first login, admin password, users, mountpoints, pushing from a base station, reading the sourcetable, rover connection, upgrades, backups, a security checklist and a troubleshooting table." />
+  <meta name="keywords" content="自建RTK,自建CORS,自建RTK基站,自建RTK CORS,自建NTRIP Caster,RTK站点链路,NTRIP Caster搭建,2RTK NTRIP Caster,NTRIPcaster,挂载点,源表,STR,RTCM分发,2101,5757,Docker部署,私有CORS,局域网CORS" />
+  <meta name="author" content="2RTK" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta name="theme-color" content="#080b10" />
+  <link rel="canonical" href="__SITE_ORIGIN__/caster/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="__SITE_ORIGIN__/caster/" />
+  <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/caster/en/" />
+  <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/caster/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="2RTK" />
+  <meta property="og:title" content="Build an NTRIP Caster: install 2RTK NTRIP Caster on a VPS, step by step | 2RTK" />
+  <meta property="og:description" content="Stand up your own NTRIP Caster from scratch on a VPS with the open-source 2RTK NTRIP Caster (Python, web admin, Apache-2.0): server sizing, port and security-group setup, three install methods, first login, admin password, users, mountpoints, pushing from a base station, reading the sourcetable, rover connection, upgrades, backups, a security checklist and a troubleshooting table." />
+  <meta property="og:url" content="__SITE_ORIGIN__/caster/en/" />
+  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        var alt = root.getAttribute('data-alt-path');
+        var q = new URLSearchParams(location.search).get('lang');
+        var stored = null;
+        try { stored = localStorage.getItem('2rtk-lang'); } catch (e) { /* 隐私模式 */ }
+
+        var pref = (q === 'zh' || q === 'en') ? q : ((stored === 'zh' || stored === 'en') ? stored : null);
+        if (q === 'zh' || q === 'en') {
+          try { localStorage.setItem('2rtk-lang', q); } catch (e) {}
+        }
+
+        if (!pref) {
+          // 没有任何明确偏好：非中文浏览器看中文页时改送英文版
+          var browserZh = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0;
+          if (!browserZh && cur === 'zh' && alt) {
+            location.replace(alt + location.search + location.hash);
+          }
+          return;
+        }
+
+        // 有明确偏好：两个方向都跟随，避免「改回 ?lang=zh 没反应」
+        if (pref !== cur && alt) {
+          location.replace(alt + location.search + location.hash);
+        }
+      } catch (e) { /* 任何异常都保持当前语言，绝不白屏 */ }
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label="2RTK.COM home">2RTK<span class="brand-tld">.COM</span></a>
+      <span class="brand-sub">Free RTK base station map · Setup guides · NTRIP Caster</span>
+    </div>
+    <nav class="nav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/">Base setup</a>
+      <a href="/caster/en/" class="is-current" aria-current="page">Caster setup</a>
+      <a href="/about/en/">About</a>
+      <a href="/test-caster/en/">Test server</a>
+      <button id="langSwitch" class="lang-switch" type="button">中文</button>
+</nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Server guide</span>
+    <h1>Building and running an NTRIP Caster</h1>
+    <p class="lead">The Caster is the relay in the middle of the chain: base stations push RTCM up to it, rovers pull streams down by mountpoint, and it handles authentication, forwarding and the sourcetable in between. This page builds my open-source <strong>2RTK NTRIP Caster</strong> (Python, web admin, Apache-2.0) from scratch on a VPS, creates accounts and mountpoints, and finally verifies the whole thing by pushing from a base station and pulling from a rover.</p>
+    <a class="cta" href="http://2rtk.net:5757/" target="_blank" rel="noopener">
+      <span class="cta-arrow">→</span> No self-hosting? Use the test server instead
+    </a>
+    <div class="chips">
+      <span class="chip">2RTK NTRIP Caster</span>
+      <span class="chip">NTRIP 1.0 / 2.0</span>
+      <span class="chip">Python 3.9+</span>
+      <span class="chip">TCP 2101 + 5757</span>
+    </div>
+  </div>
+
+  <div class="doc">
+    <article class="prose">
+
+      <h2 id="what">What a Caster actually does</h2>
+      <p>The NTRIP protocol has three roles, and they are easy to mix up:</p>
+      <div class="flow">
+        <div class="node"><b>Server (source)</b><span>base side, pushes<br>uses 1 uplink</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Caster (hub)</b><span>receives 1, sends N<br>auth + sourcetable</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Client (rover)</b><span>pulls<br>picks a stream by mountpoint</span></div>
+      </div>
+      <p>A Caster does four specific things:</p>
+      <ul>
+        <li><strong>Receive and authenticate</strong>: verify the pusher’s credentials and bind one RTCM stream to one <strong>mountpoint</strong>.</li>
+        <li><strong>Distribute</strong>: feed one stream to dozens or hundreds of clients at once, so the base station’s uplink is only spent once.</li>
+        <li><strong>Announce</strong>: maintain the <strong>sourcetable</strong> (STR), telling clients which streams exist, where they are, what format and which messages they carry.</li>
+        <li><strong>Parse</strong>: read the 1005 / 1006 messages inside the stream, derive latitude, longitude, country and city, and correct the position in the sourcetable — the extra step 2RTK NTRIP Caster takes compared with a plain forwarding Caster.</li>
+      </ul>
+      <p>The load is genuinely light. In testing, 2000 concurrent pullers used under 20% CPU; the bottleneck is always bandwidth and line quality, never computation.</p>
+
+      <h3>When it is worth running your own</h3>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Situation</th><th>Recommendation</th></tr></thead>
+          <tbody>
+            <tr><td>One base station, just for yourself</td><td>Pushing to a public Caster (such as the <a href="/test-caster/">test server on this site</a>) is enough</td></tr>
+            <tr><td>A few base stations, accounts for a team</td><td>Run your own, isolating by mountpoint and account</td></tr>
+            <tr><td>Data cannot be public (a plant, a mine, a project)</td><td>You must run your own — public Casters publish their sourcetables</td></tr>
+            <tr><td>Providing correction services to customers</td><td>Run your own, so you can see online counts, traffic and connection logs</td></tr>
+            <tr><td>Base stations on an internal network, only the stream goes out</td><td>Run the Caster on a public VPS and have the internal base push outward</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="why">Why this Caster</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Managed entirely in the browser</h3>
+          <p>Adding users, adding mountpoints, watching live connections and reading logs are all clicks in the browser — no editing config files and restarting.</p>
+        </div>
+        <div class="card">
+          <h3>Generates STR automatically</h3>
+          <p>Create a mountpoint and push to it; the server parses RTCM and fills in the sourcetable fields itself, so you never hand-write a sourcetable.</p>
+        </div>
+        <div class="card">
+          <h3>Single-file SQLite</h3>
+          <p>Accounts and mountpoints live in one <code>2rtk.db</code>. Backup is copying one file, and moving machines takes two minutes.</p>
+        </div>
+        <div class="card">
+          <h3>2000+ concurrent</h3>
+          <p>Thread pool plus ring buffers plus a dedicated sender thread: 2000 connections held in testing at around 17% CPU.</p>
+        </div>
+        <div class="card">
+          <h3>Three ways to install</h3>
+          <p>A one-line script (systemd + Nginx included), a single Docker command, or the source in a venv — pick by environment.</p>
+        </div>
+        <div class="card">
+          <h3>Lossless upgrades</h3>
+          <p><code>update.sh</code> backs up, stops the old process, health-checks and rolls back on failure, leaving data and accounts untouched.</p>
+        </div>
+      </div>
+
+      <p>In one sentence: <strong>2RTK NTRIP Caster lets you deploy a complete RTK site chain of your own, in the fastest and simplest way</strong> — your own RTK base station, your own RTK CORS, your own NTRIP Caster, with the data and the accounts in your hands. This page covers the whole flow for exactly that.</p>
+      <div class="note">
+        <p>Whether you are looking for “build your own RTK base station”, “build your own CORS / RTK CORS”, “build your own RTK network” or “build your own NTRIP Caster”, or you want a private correction service for your own RTK equipment, the process is the same one — work through it once and you are set.</p>
+      </div>
+
+      <h2 id="prepare">First, prepare a server</h2>
+      <p>The minimum specification is modest, but <strong>there is a hard floor on the OS version</strong>. <strong>A cloud server is recommended</strong> — public IP, bandwidth and security groups come ready-made, with no internal-network tunnelling to fight:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Item</th><th>Requirement</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>OS</td><td>Debian 11+ / Ubuntu 22.04+</td><td>CentOS 8+ / RHEL 8+ also works, but there is no install script; the real constraint is Python 3.9+</td></tr>
+            <tr><td>CPU</td><td>2 cores (x86_64 preferred)</td><td>ARM works too, scale performance accordingly</td></tr>
+            <tr><td>Memory</td><td>2 GB</td><td>1 GB is enough up to about 100 concurrent connections</td></tr>
+            <tr><td>Disk</td><td>10 GB</td><td>Mostly logs</td></tr>
+            <tr><td>Port</td><td>2101、5757</td><td>Must be opened separately in the cloud provider’s security group</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="danger">
+        <p><b>Ubuntu 20.04 and Debian 10 will not work.</b> They ship Python 3.8, while the dependency <code>pyrtcm==1.1.8</code> requires Python 3.9+. The install script detects this and exits immediately, so do not waste time trying.</p>
+      </div>
+
+      <p>Size by concurrency, not by buying the biggest machine up front:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Concurrent connections</th><th>CPU</th><th>Memory</th><th>Disk</th><th>Bandwidth</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Under 100</td><td>1 core</td><td>1 GB</td><td>5 GB</td><td>10 Mbps</td></tr>
+            <tr><td>100 – 500</td><td>2 cores</td><td>2 GB</td><td>10 GB</td><td>50 Mbps</td></tr>
+            <tr><td>500 – 1000</td><td>4 cores</td><td>4 GB</td><td>20 GB</td><td>100 Mbps</td></tr>
+            <tr><td>1000 – 2000</td><td>8 cores</td><td>8 GB</td><td>50 GB</td><td>200 Mbps</td></tr>
+            <tr><td>Over 2000</td><td>16+ cores</td><td>16 GB+</td><td>100 GB+</td><td>500 Mbps+</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warn">
+        <p><b>Watch out when installing on the same machine as 2RTK Server:</b> both default their web port to <code>5757</code>. If you want the base station service and the Caster on one host, change one of the <code>[web] port</code> values first, or the second will not start.</p>
+      </div>
+
+      <h2 id="install">Three install methods, pick one</h2>
+
+      <div class="danger">
+        <p><b>Do this before installing: go back to the cloud provider console and open ports <code>2101</code> and <code>5757</code>.</b></p>
+        <p>Find this server’s <strong>security group</strong> (also called firewall or firewall rules) in the console and add inbound rules:</p>
+        <ul>
+          <li><code>2101/tcp</code> — the NTRIP service port. Base stations push here and rovers pull from here; without it nothing connects.</li>
+          <li><code>5757/tcp</code> — the web admin port. Without it the browser cannot open the console.</li>
+          <li><code>80/443</code> — optional, add when you want to reach the console by domain.</li>
+        </ul>
+        <p>The install script opens ports in UFW/firewalld for you, but <b>the cloud security group sits outside what the script can touch, so you must open it manually in the console</b>. Miss this and everything else will install perfectly and still never connect.</p>
+      </div>
+
+      <h3>Method A: the install script (recommended)</h3>
+      <p>Run it on Debian 11+ / Ubuntu 22.04+. It installs dependencies, creates directories, configures systemd, opens the firewall and adds an Nginx reverse proxy.</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · server in mainland China (GitCode)</span></div>
+        <pre>git clone https://gitcode.com/rampump/NTRIPcaster.git &amp;&amp; cd NTRIPcaster &amp;&amp; sudo bash install.sh</pre>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>shell · overseas server (GitHub)</span></div>
+        <pre>git clone https://github.com/Rampump/NTRIPcaster.git &amp;&amp; cd NTRIPcaster &amp;&amp; sudo bash install.sh</pre>
+      </div>
+      <p>What the script does: install <code>python3-venv</code> / <code>nginx</code> / <code>git</code> → source to <code>/opt/2rtk</code> → config to <code>/etc/2rtk/config.ini</code> → logs to <code>/var/log/2rtk</code> → register the systemd service <code>2rtk</code> with start on boot → open 2101/5757 in UFW/firewalld → write an Nginx config proxying port 80 to 5757.</p>
+      <div class="tip">
+        <p><b>On permissions:</b> as a normal user run <code>sudo bash install.sh</code>; if you are already logged in as root (prompt is <code>#</code>), run <code>bash install.sh</code> without sudo.</p>
+      </div>
+
+      <h3>Method B: Docker</h3>
+      <p>If you would rather not touch the system environment, one command brings it up. In mainland China use the Tencent Cloud mirror (no login needed):</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · quick Docker trial</span></div>
+        <pre><span class="cmt"># mainland China (Tencent Cloud mirror, no login)</span>
+docker run -d --name ntrip-caster -p 2101:2101 -p 5757:5757 \
+  ccr.ccs.tencentyun.com/2rtk/ntripcaster:latest
+
+<span class="cmt"># overseas (Docker Hub)</span>
+docker run -d --name ntrip-caster -p 2101:2101 -p 5757:5757 \
+  2rtk/ntripcaster:latest</pre>
+      </div>
+      <p>For real use, mount the three directories so the database and config live on the host and survive container deletion:</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · with persistence</span></div>
+        <pre>mkdir -p ./ntrip-data/{logs,data,config}
+
+<span class="cmt"># first extract the config template</span>
+docker run --rm ccr.ccs.tencentyun.com/2rtk/ntripcaster:latest \
+  cat /app/config.ini.example &gt; ./ntrip-data/config/config.ini
+
+docker run -d --name ntrip-caster \
+  -p 2101:2101 -p 5757:5757 \
+  -v $(pwd)/ntrip-data/logs:/app/logs \
+  -v $(pwd)/ntrip-data/data:/app/data \
+  -v $(pwd)/ntrip-data/config:/app/config \
+  ccr.ccs.tencentyun.com/2rtk/ntripcaster:latest</pre>
+      </div>
+      <p>The repository also ships <code>docker-compose.yml</code> (development) and <code>docker-compose.prod.yml</code> (production) you can use directly.</p>
+
+      <h3>Method C: run from source (no service)</h3>
+      <p>Fastest if you just want to try it on your laptop or a test box. Requires Python 3.9+:</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · run from source</span></div>
+        <pre>tar -xzf ntripcaster-full.tar.gz &amp;&amp; cd ntripcaster
+
+cp config.ini.example config.ini     <span class="cmt"># then change the admin password inside it</span>
+
+python3 -m venv venv
+source venv/bin/activate
+python3 -m pip install -r requirements.txt
+
+python3 main.py</pre>
+      </div>
+      <p>The web panel is at <code>http://server-ip:5757</code>. On first start it generates <code>data/.secret_key</code> automatically, so nothing to fill in. Login and password changes are steps 1 and 3 below.</p>
+
+      <h3>Verify three things after installing</h3>
+      <div class="code-block">
+        <div class="code-head"><span>shell · self-check</span></div>
+        <pre>sudo systemctl status 2rtk            <span class="cmt"># is the service running</span>
+sudo ss -tlnp | grep -E ':2101|:5757' <span class="cmt"># are both ports listening</span>
+curl -s http://localhost:5757/health  <span class="cmt"># expected {"status":"ok","version":"2.3.4",...}</span></pre>
+      </div>
+      <p><code>/health</code> needs no login and does not query the database, so it is what Docker health checks and uptime monitors use. Point Uptime Kuma or similar straight at it.</p>
+
+      <div class="tip">
+        <p><b>The screenshots in this article are all taken from the English UI.</b> The console is bilingual — <b>中文 / EN</b> in the top right switches the UI language, and the choice is stored in the browser (<code>localStorage</code>) so it survives page changes. Everything below is in <b>EN</b> mode so you can compare against the global-facing UI; switching to the other language behaves identically, only the wording differs. The main nav items are Overview, Mount Points, Users, Live Data and Settings.</p>
+      </div>
+
+      <h2 id="login">Step 1: log in</h2>
+      <p>After installing, open <code>http://server-ip:5757</code> and you land on the admin login. The default account is <code>admin</code> / <code>admin123</code>, and the grey line under the form tells you exactly that — which is why changing the password is always the first thing to do, see step 3. With a wrong account or password a red bar appears under the title saying the username or password is incorrect; the password field only shows dots and never echoes.</p>
+      <figure class="fig narrow">
+        <img src="/images/caster/01-login.webp" alt="2RTK NTRIP Caster 管理员登录页，底部提示默认账号 admin / admin123" loading="lazy" decoding="async" />
+        <figcaption>The login page. <b>中文 / EN</b> in the top right switches the UI language; the donate link sits bottom left</figcaption>
+      </figure>
+      <div class="tip">
+        <p><b>Repeated failures lock you out.</b> Five consecutive failures for the same IP + username locks it for 300 seconds (adjustable in <code>[security]</code>). When locked, do not keep clicking login — wait five minutes, or fix it locally on the server. A forgotten admin password means editing the database or resetting the config, so do not skip step 3.</p>
+      </div>
+
+      <h2 id="overview">Step 2: reading the overview</h2>
+      <p>Logging in takes you straight to the overview — the page you will look at most. Is it up, is anyone pulling, is the stream alive: all here.</p>
+      <figure class="fig">
+        <img src="/images/caster/03-dashboard.webp" alt="总览页：运行时长、在线挂载点、在线用户、数据传输四个指标卡，下面是运行状态、在线 RTK 基准站列表和系统日志" loading="lazy" decoding="async" />
+        <figcaption>The overview page. “Updated at HH:MM:SS” in the corner shows the data is polled, so you do not need to refresh</figcaption>
+      </figure>
+      <p>What the four metric cards and the status column on the left mean:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Metric</th><th>Meaning</th><th>How to use it</th></tr></thead>
+          <tbody>
+            <tr><td>Uptime</td><td>Since the process started</td><td>Smaller than you expect → the service restarted; go read the log</td></tr>
+            <tr><td>Online mountpoints</td><td>Mountpoints with a source pushing right now</td><td>You created 3 but only 1 shows → 2 base stations are down</td></tr>
+            <tr><td>Online users</td><td>Clients currently pulling</td><td>When a rover says it cannot connect, check whether this is 0 first</td></tr>
+            <tr><td>Data transferred</td><td>Bytes sent since start</td><td>Not growing = nobody pulling, or everyone dropped</td></tr>
+            <tr><td>CPU / memory</td><td>Used by this process</td><td>Even at 2000 concurrent it is one or two cores and a few hundred MB — never the bottleneck</td></tr>
+            <tr><td>Network ↑ ↓</td><td>Live upstream / downstream rate</td><td>↑ is what bases push up, ↓ is what rovers receive</td></tr>
+            <tr><td>Active connections</td><td>Current NTRIP sessions</td><td>Push and pull both count; it not matching the online mountpoint count is normal</td></tr>
+            <tr><td>Max concurrent</td><td>The configured ceiling</td><td>5000 by default; personal use will never approach it</td></tr>
+            <tr><td>Cumulative connections</td><td>Sessions established since start</td><td>Clients that reconnect in a loop make this climb fast</td></tr>
+            <tr><td>Rejected</td><td>Count of auth failures and over-limit refusals</td><td><b>This should stay at 0</b>; if it climbs, someone is guessing passwords or a config is wrong</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The “Online RTK base stations” list below is the only place showing <strong>per-station live rate</strong>, one mountpoint per row:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Mountpoint name</td><td>For example <code>2RTK</code> — the name clients must enter</td></tr>
+            <tr><td>Users icon</td><td>How many clients are pulling this stream</td></tr>
+            <tr><td>Packets</td><td>RTCM frames received so far; <b>as long as it climbs, the stream is alive</b></td></tr>
+            <tr><td>Transferred</td><td>Bytes forwarded for this stream</td></tr>
+            <tr><td>Rate</td><td>Live bitrate. Four-constellation MSM4 is roughly 2–3 KB/s; MSM7 multiplies that several times</td></tr>
+            <tr><td>Online for</td><td>How long this push has lasted; if it stays tiny, the base is reconnecting constantly</td></tr>
+            <tr><td>online</td><td>A row only appears online when a source is pushing — otherwise it does not show at all</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>At the bottom is the system log. Connection establishment, auth failures, mountpoint additions and deletions all stream here in real time — read it first when troubleshooting.</p>
+
+      <h2 id="passwd">Step 3: change the admin password</h2>
+      <p>Click “Settings” at the top. The page holds only two things: change password, restart.</p>
+      <figure class="fig">
+        <img src="/images/caster/09-settings.webp" alt="系统设置页：安全卡片里是新密码、确认密码和修改按钮，右侧系统控制卡片里是重启程序按钮" loading="lazy" decoding="async" />
+        <figcaption>The settings page. The new password needs at least 6 characters; changing it does not log you out</figcaption>
+      </figure>
+      <p><strong>Every other setting lives in <code>config.ini</code>, not in the UI.</strong> After editing you must restart — the “Restart” button on this page does that, or use systemd. A restart reloads config and interrupts all NTRIP sessions for a few seconds; rovers reconnect automatically, but do not press it mid-survey.</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Install method</th><th>Config file</th><th>Database</th></tr></thead>
+          <tbody>
+            <tr><td>Install script</td><td><code>/etc/2rtk/config.ini</code></td><td><code>/opt/2rtk/data/2rtk.db</code></td></tr>
+            <tr><td>Docker</td><td><code>/app/config/config.ini</code></td><td><code>/app/data/2rtk.db</code></td></tr>
+            <tr><td>From source</td><td><code>config.ini</code> in the project root</td><td><code>2rtk.db</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Only a handful of settings really need touching; leave the rest at defaults:</p>
+      <dl class="kv">
+        <div class="kv-row"><dt>[ntrip] port</dt><dd>2101 is the NTRIP service port; remember to open any new port you set</dd></div>
+        <div class="kv-row"><dt>[web] port</dt><dd>5757 is the web admin port; change it here if it clashes with 2RTK Server</dd></div>
+        <div class="kv-row"><dt>[database] path</dt><dd>2rtk.db is written to <code>/app/data/2rtk.db</code> inside the container and mounted as a volume</dd></div>
+        <div class="kv-row"><dt>[admin] password</dt><dd>admin123 is the admin password created on first start</dd></div>
+        <div class="kv-row"><dt>[caster] lat / lon</dt><dd>Fallback position for the sourcetable, used only when the stream carries no 1005/1006</dd></div>
+        <div class="kv-row"><dt>[security] login rate limiting</dt><dd>5 failures for the same IP + username locks for 300 seconds</dd></div>
+      </dl>
+      <div class="tip">
+        <p><b>Two more worth confirming:</b> <code>debug_mode</code> should be <code>false</code> in production (debugging dumps internals and stack traces onto the page); and leave <code>secret_key</code> empty so the program generates a random value into <code>data/.secret_key</code> — never paste the example value. Environment variables override the config file, so when “I changed it and nothing happened”, first check the systemd unit for an <code>Environment=</code> line overriding you.</p>
+      </div>
+
+      <h2 id="user">Step 4: create users</h2>
+      <p>A user is an account for <strong>clients</strong>. One account per customer means you can cut off a single person when something goes wrong, and you can see who is pulling. Click “Users”, then “Add user” in the top right:</p>
+      <figure class="fig">
+        <img src="/images/caster/07-users.webp" alt="用户管理页：列表显示用户名、状态、连接数、连接时间和操作按钮" loading="lazy" decoding="async" />
+        <figcaption>The user list. Status is only online / offline; “Connection time” is when this user connected, showing <code>-</code> if never</figcaption>
+      </figure>
+      <figure class="fig narrow">
+        <img src="/images/caster/08-user-add.webp" alt="添加用户弹窗 Add User，填写用户名 rover01 和密码" loading="lazy" decoding="async" />
+        <figcaption>Adding a user takes two fields — no email, no quota. The simpler it is, the less there is to go wrong</figcaption>
+      </figure>
+      <p>The naming rules are strict, and a wrong entry pops a red bar naming the rule you broke:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Field</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td>Username</td><td>2 – 50 characters; letters, digits, underscore and hyphen only</td></tr>
+            <tr><td>Password</td><td>6 – 100 characters, same allowed set</td></tr>
+            <tr><td>Reserved name</td><td>Cannot be the admin name (<code>admin</code>), otherwise changing its password changes the administrator’s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Passwords accept only those character classes. It looks awkward, but it buys you no escaping bugs in client XML or command lines. Compensate on strength with length: <code>Base01_2026</code> is far better than <code>a!B2#</code>.</p>
+      <div class="tip">
+        <p><b>Passwords are stored as PBKDF2 hashes.</b> The UI can only reset one, never show it — if a user forgets, have them change it; do not expect to “look it up”.</p>
+      </div>
+
+      <h2 id="mount">Step 5: create mountpoints</h2>
+      <p>A mountpoint is the name of one stream. Bases push to it and rovers pull from it, and both sides match on that name.</p>
+      <figure class="fig">
+        <img src="/images/caster/04-mounts.webp" alt="挂载点管理页：RTKGL、2RTK、RTKSC 三个挂载点，2RTK 为在线状态" loading="lazy" decoding="async" />
+        <figcaption>The mountpoint list. <b>2RTK</b> has a source pushing so it is green “online”; the other two have no source and stay grey “offline”</figcaption>
+      </figure>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Column</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Mountpoint</td><td>Name, 2 – 50 characters, letters / digits / underscore / hyphen</td></tr>
+            <tr><td>Status</td><td><b>Online</b> = a source is pushing right now; <b>Offline</b> = created but no data arriving</td></tr>
+            <tr><td>Connections</td><td>How many clients are pulling this stream</td></tr>
+            <tr><td>Owner user</td><td>The bound account, or “unspecified”</td></tr>
+            <tr><td>Description</td><td>Reserved column, currently always <code>-</code>; the sourcetable description comes from the base station’s messages</td></tr>
+            <tr><td>Actions</td><td>Edit (rename / password / binding), delete</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Adding a mountpoint</h3>
+      <p>Click “Add mountpoint” in the top right. Three fields:</p>
+      <figure class="fig narrow">
+        <img src="/images/caster/05-mount-add.webp" alt="添加挂载点弹窗 Add Mount Point：挂载点名称 MYBASE01、密码、绑定用户下拉选择 test" loading="lazy" decoding="async" />
+        <figcaption>The name is what clients type; the password is the NTRIP 1.0 credential; the bind-user dropdown lists the accounts from step 4</figcaption>
+      </figure>
+      <dl class="kv">
+        <div class="kv-row"><dt>Mountpoint name</dt><dd>2 – 50 characters, letters / digits / underscore / hyphen, e.g. BASE01</dd></div>
+        <div class="kv-row"><dt>Mountpoint password</dt><dd>6 – 100 characters; NTRIP 1.0 uses it for both push and pull</dd></div>
+        <div class="kv-row"><dt>Bind user</dt><dd>Optional. Once bound, NTRIP 2.0 only allows that account to push this mountpoint</dd></div>
+      </dl>
+      <p>Everything stays editable. The edit dialog differs from the add dialog in that <strong>leaving the password blank means unchanged</strong>, and the bound user is <strong>typed in</strong> rather than chosen from a list — blank unbinds it.</p>
+      <figure class="fig narrow">
+        <img src="/images/caster/06-mount-edit.webp" alt="编辑挂载点弹窗：挂载点名称、新密码（留空表示不修改）、绑定用户输入框" loading="lazy" decoding="async" />
+        <figcaption>The edit dialog states the rules right in the placeholders: blank new password = unchanged, blank bind user = unbound</figcaption>
+      </figure>
+      <div class="warn">
+        <p><b>The binding applies differently per direction — an easy trap:</b> for pushing (SOURCE), once a mountpoint has a bound user, NTRIP 2.0 <strong>always</strong> checks that binding. For pulling, only the username and password are validated by default, so any valid user can pull every mountpoint; to tighten that, set <code>[ntrip] download_enforce_user_binding</code> to <code>true</code>.</p>
+      </div>
+
+      <h2 id="feed">Step 6: make the base station push</h2>
+      <p>A running Caster is an empty shell; a mountpoint only turns “online” once a source pushes into it. Pushing uses the NTRIP <code>SOURCE</code> request, with two authentication styles:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>NTRIP version</th><th>Request line</th><th>Credential used</th></tr></thead>
+          <tbody>
+            <tr><td>1.0 (default)</td><td><code>SOURCE &lt;mountpoint password&gt; /&lt;mountpoint&gt;</code></td><td>Mountpoint password</td></tr>
+            <tr><td>2.0</td><td><code>SOURCE /&lt;mountpoint&gt; HTTP/1.1</code> + Basic</td><td>Username + user password</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If the base side runs <a href="/rtk-base/">2RTK Server</a>, tick <strong>“Upload to upstream Caster”</strong> in <code>/config</code> and fill in these four, then save:</p>
+      <dl class="kv">
+        <div class="kv-row"><dt>Caster address</dt><dd>Your server IP or domain <code>caster_host</code></dd></div>
+        <div class="kv-row"><dt>Port</dt><dd>2101 <code>caster_port</code></dd></div>
+        <div class="kv-row"><dt>Mountpoint</dt><dd>BASE01, exactly as created in the web UI <code>caster_mountpoint</code></dd></div>
+        <div class="kv-row"><dt>Password</dt><dd>That mountpoint’s password (or the user account password for NTRIP 2.0) <code>caster_password</code></dd></div>
+      </dl>
+      <p>No base station at hand and want to verify the link? Relay an existing public stream with RTKLIB:</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · relay test</span></div>
+        <pre><span class="cmt"># pull one public stream and relay it into your own Caster</span>
+str2str -in  "ntrip://user:pass@rtk2go.com:2101/SOME_MOUNT" \
+        -out "ntrips://:MOUNTPOINT_PASSWORD@caster.example.com:2101/BASE01"</pre>
+      </div>
+      <p>After pushing, check two places in the <strong>overview</strong>: the mountpoint list turning green “online”, and a new row in “Online RTK base stations” whose <strong>Packets</strong> number keeps climbing — that means the stream is genuinely flowing.</p>
+      <div class="danger">
+        <p><b>The mountpoint must exist first.</b> The Caster does not auto-create a mountpoint when a new stream arrives; a name mismatch is rejected outright. “Mountpoint does not exist” in the log is this, not a wrong password.</p>
+      </div>
+
+      <h2 id="info">Step 7: inspect mountpoint details</h2>
+      <p>Click “Live Data”. This is where you examine a station that is <strong>already pushing</strong>. The STR table at the top lists every online mountpoint, with a station button on the left of each row and its current sourcetable line on the right:</p>
+      <figure class="fig">
+        <img src="/images/caster/10-str-table.webp" alt="实时数据页的 STR 数据表，一行显示 2RTK 站点按钮和完整的 STR 源表内容" loading="lazy" decoding="async" />
+        <figcaption>The STR table. The button label is the mountpoint name; parsing starts when you click it, and the semicolon-separated string on the right is the sourcetable row clients see</figcaption>
+      </figure>
+      <p>After clicking a station button, “Base station information” on the right parses this stream’s RTCM messages in real time and fills in the fields below:</p>
+      <figure class="fig">
+        <img src="/images/caster/10-str-info.webp" alt="基准站信息卡：挂载点、站点编号、国家、城市、接收机型号、固件、天线型号、天线序列号、经纬度高程和 ECEF 坐标" loading="lazy" decoding="async" />
+        <figcaption>Base station information. Every value comes from parsing messages in the stream, not from config — if the receiver model, firmware or antenna do not match, the base end is misconfigured</figcaption>
+      </figure>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Field</th><th>Comes from</th></tr></thead>
+          <tbody>
+            <tr><td>Station ID, country, city, receiver / firmware / antenna</td><td><code>1005</code> / <code>1006</code> (antenna description) and <code>1033</code> (receiver and antenna description)</td></tr>
+            <tr><td>Latitude / longitude / height</td><td>Back-calculated from the ECEF coordinates in <code>1005</code> / <code>1006</code>, with height conversion</td></tr>
+            <tr><td>ECEF X / Y / Z</td><td>Same as above, raw values shown for comparison against the base end</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Below that are the position map and satellite status, for a quick judgement of whether this station’s data is any good:</p>
+      <figure class="fig">
+        <img src="/images/caster/11-station-map.webp" alt="基准站位置地图，站点图标和覆盖范围圈，右上角可切换高德地图和 OpenStreetMap" loading="lazy" decoding="async" />
+        <figcaption>Base station location. The circle is an indicative coverage area; switch between AMap and OpenStreetMap in the corner — OSM is recommended for stations outside China</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="/images/caster/12-satellite.webp" alt="卫星数据可视化：GPS 与 GLONASS 各卫星的信噪比柱状图，绿色为强信号、黄色为偏弱" loading="lazy" decoding="async" />
+        <figcaption>Satellite data visualisation. Bars are per-satellite C/N0 with PRN numbers below; if one constellation is uniformly yellow and low, look at the antenna and obstructions at the base</figcaption>
+      </figure>
+      <div class="warn">
+        <p><b>Parsing takes a moment, and only one station is parsed at a time.</b> Clicking shows “parsing…” for tens of seconds before coordinates and satellites appear; switching stations takes over and stops the previous one. Do not click repeatedly during a survey — it does consume some server resources.</p>
+      </div>
+
+      <h3 id="str">What the raw sourcetable looks like</h3>
+      <p>To see what a client sees without opening the UI, send one request to port 2101 and it returns the whole sourcetable:</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · read the sourcetable</span></div>
+        <pre>curl -s http://YOUR-DOMAIN:2101/ | iconv -f utf-8</pre>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>An actual SOURCETABLE response (offline mountpoints do not appear)</span></div>
+        <pre>SOURCETABLE 200 OK
+Server: NTRIP 2RTK caster 2.3.4
+Ntrip-Version: Ntrip/1.0
+Content-Type: text/plain
+
+CAS;2rtk;2101;2RTK Ntrip Caster;2rtk;0;CHN;25.20341154;110.277492;0.0.0.0;0;https://2rtk.com
+NET;2rtk;2rtk;B;CHN;https://2rtk.com;https://2rtk.com;i@jia.by;none
+STR;2RTK;Sarlat-la-Can&eacute;da;RTCM3.x;
+    1004(3),1012(2),1077(2),1087(2),1097(2),1107(2),1127(2),1045(3),1046(3),1019(1),
+    1005(1),1008(1),1033(1),1020(1),1006(1),1230(1),1042(2);
+    B1I+B2I+B3I+E1+E5a+E5b+G1+G2+G3+L1+L2+L5+LEX;BDS+GAL+GLO+GPS+QZSS+SBAS;
+    2rtk;FRA;44.8975;1.2167;0;0;2RTK_NtirpCaster;N;B;N;19945;YES
+
+ENDSOURCETABLE</pre>
+      </div>
+      <p class="note">In the actual response <code>STR</code> is <b>one single line</b>; it is broken across fields above only for readability. What <code>curl</code> returns is one continuous line.</p>
+      <p>The three line types are <code>CAS</code> (the Caster itself), <code>NET</code> (operator information) and <code>STR</code> (one line per online mountpoint). The format string, carrier and constellation list inside <code>STR</code> are what the STR table above displays; the trailing <code>19945</code> is the bitrate in bps, which matches the ~2 KB/s in your overview.</p>
+      <p>The sourcetable is <strong>filled in automatically</strong>, never hand-written: once the mountpoint exists and the base pushes RTCM, the server parses messages with <code>pyrtcm</code>, reads coordinates, country, city and message types, and writes them into the STR line. Only when the stream carries no <code>1005</code> / <code>1006</code> does it fall back to the coordinates configured in <code>[caster]</code> — which is exactly why you must enable those two messages at the base.</p>
+
+      <h2 id="client">Step 8: connecting a rover</h2>
+      <p>In the controller, app or receiver, choose NTRIP and fill in:</p>
+      <dl class="kv">
+        <div class="kv-row"><dt>Caster address</dt><dd>caster.example.com</dd></div>
+        <div class="kv-row"><dt>Port</dt><dd>2101</dd></div>
+        <div class="kv-row"><dt>Mountpoint</dt><dd>BASE01</dd></div>
+        <div class="kv-row"><dt>Username / password</dt><dd>The user account created in the web UI (NTRIP 2.0)</dd></div>
+        <div class="kv-row"><dt>NTRIP version</dt><dd>Prefer 2.0; only use the mountpoint password when the device is 1.0-only</dd></div>
+      </dl>
+      <p>Authentication is tied to the version — choose wrongly and you get 401 forever:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Client support</th><th>What to enter</th></tr></thead>
+          <tbody>
+            <tr><td>NTRIP 2.0</td><td>Username + user password (the mountpoint password does nothing here)</td></tr>
+            <tr><td>NTRIP 1.0 / 0.9</td><td>The mountpoint password; username can be anything or empty</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="danger">
+        <p><b>Basic only — Digest has been removed entirely.</b> An early version had a Digest implementation that never actually validated the nonce, so Digest requests now get a 401 declaring Basic only. If your client is set to Digest it will not connect; switch it to Basic or to NTRIP 2.0.</p>
+      </div>
+      <p>Once connected you first receive <code>ICY 200 OK</code> (1.0) or <code>HTTP/1.1 200 OK</code> (2.0), immediately followed by binary RTCM. If it connects but never fixes, the messages almost certainly do not match — open the station under <a href="#info">Live Data</a>, check whether the STR message list contains the types your receiver needs, and look at whether the satellite C/N0 is uniformly low.</p>
+
+      <h2 id="upgrade">Upgrades, backups and rollback</h2>
+      <p><strong>Run it from the source directory, not from <code>/opt/2rtk</code>.</strong> The <code>/opt/2rtk/update.sh</code> there is a stale copy left by the installer and never updates itself.</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · upgrade</span></div>
+        <pre>cd ~/NTRIPcaster          <span class="cmt"># the directory you originally cloned into</span>
+git pull                  <span class="cmt"># first bring update.sh itself up to date</span>
+sudo bash update.sh</pre>
+      </div>
+      <p><code>update.sh</code> detects whether you installed by script or with Docker, then:</p>
+      <ul>
+        <li>Backs up <code>config.ini</code> and the database;</li>
+        <li>Finds the systemd service actually running (even if you renamed the unit), <code>stop</code>s it, and <code>SIGKILL</code>s if it is still alive after 25 seconds;</li>
+        <li>Kills any stray manual <code>python main.py</code> process and waits until 2101 / 5757 are genuinely free;</li>
+        <li>Replaces the code → starts the service → health-checks; rolls back from the backup on failure.</li>
+      </ul>
+      <p>Docker is the same idea: <code>stop</code>, then <code>rm -f</code>, then <code>up -d --force-recreate</code>. Skip the removal and you get <code>container name is already in use</code>, or the old container keeps holding 2101/5757.</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · force update / pick the source</span></div>
+        <pre>sudo bash update.sh --force              <span class="cmt"># skip the version check, update directly</span>
+sudo REPO_SOURCE=github bash update.sh   <span class="cmt"># source mode via GitHub</span>
+sudo REPO_SOURCE=gitcode bash update.sh  <span class="cmt"># source mode via GitCode</span>
+sudo REPO_SOURCE=tcr bash update.sh      <span class="cmt"># Docker mode via the Tencent Cloud mirror</span></pre>
+      </div>
+      <p>Even if you deleted the source directory you can recover — pull a fresh copy and run it again:</p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · no source directory</span></div>
+        <pre>cd /tmp &amp;&amp; rm -rf _2rtk_upd
+git clone --depth 1 https://gitcode.com/rampump/NTRIPcaster.git _2rtk_upd
+sudo bash _2rtk_upd/update.sh
+rm -rf /tmp/_2rtk_upd</pre>
+      </div>
+
+      <h3>A backup is just two files</h3>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>File</th><th>Contents</th></tr></thead>
+          <tbody>
+            <tr><td><code>/etc/2rtk/config.ini</code></td><td>Ports, admin password, keys, every parameter</td></tr>
+            <tr><td><code>/opt/2rtk/data/2rtk.db</code></td><td>All users, mountpoints, password hashes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Copy those two, reinstall on another machine, put them back, and every account and mountpoint is exactly as it was. Logs need no backup.</p>
+
+      <h2 id="security">Security checklist</h2>
+      <ul>
+        <li><strong>Change the default admin password</strong> — a password published in documentation is no password at all.</li>
+        <li><strong>Open only two ports</strong>: 2101 for NTRIP, 5757 for administration. Never expose SSH alongside the panel on 0.0.0.0.</li>
+        <li><strong>Do not leave the admin port bare on the internet</strong>: reverse-proxy it through Nginx to 443 with HTTPS, then add Basic auth or an IP allow-list.</li>
+        <li><strong>One account per customer</strong>: suspending someone means stopping one account, not rotating a global password.</li>
+        <li><strong>Tighten pull scope</strong>: with several customers and base stations, enable <code>download_enforce_user_binding</code> so each account can only pull the mountpoints it is bound to.</li>
+        <li><strong>Keep login rate limiting at defaults</strong>: 5 failures, 300-second lock. Do not disable it to save trouble.</li>
+        <li><strong>Watch <code>/health</code></strong>: curl it on a schedule and alert on anything that is not 200.</li>
+      </ul>
+      <div class="tip">
+        <p><b>Two switches to remember behind a reverse proxy:</b> <code>[security] trust_proxy_headers = true</code> so <code>X-Forwarded-For</code> is trusted (otherwise every log entry reads 127.0.0.1); and once on HTTPS, <code>session_cookie_secure = true</code>. Also pin <code>[websocket] cors_allowed_origins</code> to an explicit allow-list — never <code>*</code>.</p>
+      </div>
+
+      <h2 id="trouble">Troubleshooting table</h2>
+      <div class="table-wrap trouble">
+        <table>
+          <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
+          <thead>
+            <tr><th>Symptom</th><th>Most likely cause</th><th>Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Install script exits immediately</td><td>OS older than Debian 11 / Ubuntu 22.04</td><td>Change OS; Python 3.9 is a hard requirement</td></tr>
+            <tr><td><code>systemctl status 2rtk</code> keeps restarting</td><td>Dependencies not installed into the venv</td><td>Read the error with <code>journalctl -u 2rtk -n 50</code>, then <code>/opt/2rtk/venv/bin/pip install -r requirements.txt</code></td></tr>
+            <tr><td>Port 5757 unreachable</td><td>Listening on localhost only / security group closed / Nginx down</td><td>Confirm with <code>ss -tlnp | grep :5757</code>, then check the security group</td></tr>
+            <tr><td>Port 2101 unreachable</td><td>Cloud security group does not allow it</td><td>Add 2101/tcp in the console — ufw is only the local layer</td></tr>
+            <tr><td><code>Address already in use</code></td><td>A stale process or another service holds the port</td><td><code>sudo fuser -k 2101/tcp</code>, or change <code>[ntrip] port</code></td></tr>
+            <tr><td>Only one panel can run</td><td>2RTK Server and the Caster both use 5757</td><td>Change one of the <code>[web] port</code> values</td></tr>
+            <tr><td>Base push rejected</td><td>Mountpoint missing / name case mismatch / wrong password</td><td>Read the rejection reason in the log; create the mountpoint in the UI first</td></tr>
+            <tr><td>Rover gets 401</td><td>Client set to Digest, or the mountpoint password was used as the user password</td><td>Switch to Basic or NTRIP 2.0, and use the account created in the UI</td></tr>
+            <tr><td>Connects but receives no data</td><td>No source online for that mountpoint</td><td>Check whether Mount Point Details shows online</td></tr>
+            <tr><td>Sourcetable position is wrong</td><td>The stream has no 1005/1006, so the template default coordinates are used</td><td>Enable 1005/1006 output at the base, or edit the <code>[caster]</code> coordinates</td></tr>
+            <tr><td>Will not start after upgrading</td><td>The old instance still holds the port</td><td>Upgrade with <code>update.sh</code>, not a manual <code>git pull</code> plus restart</td></tr>
+            <tr><td>Docker says name already in use</td><td>A container with that name still exists</td><td><code>docker rm -f ntrip-caster</code>, then <code>run</code> again</td></tr>
+            <tr><td>Timestamps scrambled, solutions abnormal</td><td>Server clock drift</td><td>Enable <code>systemd-timesyncd</code> or chrony</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="next-up">
+        <div class="label">Next</div>
+        <h3>Base side not sorted out yet?</h3>
+        <p>The Caster only relays — where the stream comes from is the base station’s job. Build one at home with an Armbian box plus an RTK module, or verify your rover configuration against the test server on this site first.</p>
+        <p style="margin-top:12px"><a href="/rtk-base/">→ RTK base station setup</a> · <a href="/test-caster/">→ Free NTRIP Caster test server</a></p>
+      </div>
+    </article>
+
+    <nav class="toc" data-toc aria-label="On this page"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">2RTK<span style="color:var(--accent)">.COM</span></div>
+    <div class="footer-links">
+      <a href="/">Base station map</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/">RTK base setup</a>
+      <a href="/caster/en/">NTRIP Caster setup</a>
+      <a href="/test-caster/en/">Test server</a>
+      <a href="/about/en/">About</a>
+      <a href="mailto:i@jia.im">i@jia.im</a>
+    </div>
+    <div>
+      2rtk.com indexes free public RTK base stations · provides a free NTRIP Caster for testing · data refreshed every 6 hours<br />
+      If your station is listed and you would rather it were not, or you believe your rights are being infringed, contact i@jia.im
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/i18n.js?v=__BUILD_ID__" defer></script>
+<script src="/assets/site.js?v=__BUILD_ID__" defer></script>
+</body>
+</html>

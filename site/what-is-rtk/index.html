@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh" data-alt-path="/what-is-rtk/en/">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,16 +10,50 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <meta name="theme-color" content="#080b10" />
   <link rel="canonical" href="__SITE_ORIGIN__/what-is-rtk/" />
+  <link rel="alternate" hreflang="zh-CN" href="__SITE_ORIGIN__/what-is-rtk/" />
+  <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/what-is-rtk/en/" />
+  <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/what-is-rtk/" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="2RTK" />
   <meta property="og:title" content="什么是 RTK？载波相位差分定位原理与精度详解" />
   <meta property="og:description" content="共模误差、整周模糊度、基线长度、RTCM 电文——一次把 RTK 讲透。" />
   <meta property="og:url" content="__SITE_ORIGIN__/what-is-rtk/" />
-  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.png" />
+  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
+  <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        var alt = root.getAttribute('data-alt-path');
+        var q = new URLSearchParams(location.search).get('lang');
+        var stored = null;
+        try { stored = localStorage.getItem('2rtk-lang'); } catch (e) { /* 隐私模式 */ }
 
-  <link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
+        var pref = (q === 'zh' || q === 'en') ? q : ((stored === 'zh' || stored === 'en') ? stored : null);
+        if (q === 'zh' || q === 'en') {
+          try { localStorage.setItem('2rtk-lang', q); } catch (e) {}
+        }
+
+        if (!pref) {
+          // 没有任何明确偏好：非中文浏览器看中文页时改送英文版
+          var browserZh = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0;
+          if (!browserZh && cur === 'zh' && alt) {
+            location.replace(alt + location.search + location.hash);
+          }
+          return;
+        }
+
+        // 有明确偏好：两个方向都跟随，避免「改回 ?lang=zh 没反应」
+        if (pref !== cur && alt) {
+          location.replace(alt + location.search + location.hash);
+        }
+      } catch (e) { /* 任何异常都保持当前语言，绝不白屏 */ }
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
 
   <style>
     /* ===== 页首 RTK 链路动图 ===== */
@@ -128,7 +162,8 @@
       <a href="/caster/">Caster 搭建</a>
       <a href="/about/">关于我</a>
       <a href="/test-caster/">测试服务器</a>
-    </nav>
+      <button id="langSwitch" class="lang-switch" type="button">EN</button>
+</nav>
   </div>
 </header>
 
@@ -671,6 +706,7 @@
   </div>
 </footer>
 
+<script src="/assets/i18n.js?v=__BUILD_ID__" defer></script>
 <script src="/assets/site.js?v=__BUILD_ID__" defer></script>
 
 <script>

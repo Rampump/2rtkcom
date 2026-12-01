@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-alt-path="/about/">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About · who runs 2RTK, and where the data comes from | 2RTK</title>
+  <meta name="description" content="2RTK.COM is a personal, non-commercial site built out of curiosity. Years of dead ends setting up my own RTK base station led to two projects, 2RTK_NTRIPserver and 2RTK_NTRIPcaster. This page covers who I am, what the site contains, where the data comes from (four public sources: 2RTK / CRTK / RTK2 / IGS), where the limits are, and how to get a station listed or corrected." />
+  <meta name="keywords" content="about 2RTK,who runs 2RTK,RTK base station map,data sources,contact,NTRIP Caster" />
+  <meta name="author" content="2RTK" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#080b10" />
+  <link rel="canonical" href="__SITE_ORIGIN__/about/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="__SITE_ORIGIN__/about/" />
+  <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/about/en/" />
+  <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/about/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="2RTK" />
+  <meta property="og:title" content="About 2RTK" />
+  <meta property="og:description" content="2RTK.COM is a personal, non-commercial site. Who I am, what is here, where the data comes from, and where the limits are." />
+  <meta property="og:url" content="__SITE_ORIGIN__/about/en/" />
+  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+
+  <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        var alt = root.getAttribute('data-alt-path');
+        var q = new URLSearchParams(location.search).get('lang');
+        var stored = null;
+        try { stored = localStorage.getItem('2rtk-lang'); } catch (e) { /* 隐私模式 */ }
+
+        var pref = (q === 'zh' || q === 'en') ? q : ((stored === 'zh' || stored === 'en') ? stored : null);
+        if (q === 'zh' || q === 'en') {
+          try { localStorage.setItem('2rtk-lang', q); } catch (e) {}
+        }
+
+        if (!pref) {
+          // 没有任何明确偏好：非中文浏览器看中文页时改送英文版
+          var browserZh = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0;
+          if (!browserZh && cur === 'zh' && alt) {
+            location.replace(alt + location.search + location.hash);
+          }
+          return;
+        }
+
+        // 有明确偏好：两个方向都跟随，避免「改回 ?lang=zh 没反应」
+        if (pref !== cur && alt) {
+          location.replace(alt + location.search + location.hash);
+        }
+      } catch (e) { /* 任何异常都保持当前语言，绝不白屏 */ }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label="2RTK.COM home">2RTK<span class="brand-tld">.COM</span></a>
+      <span class="brand-sub">Free RTK base station map · Setup guides · NTRIP Caster</span>
+    </div>
+    <nav class="nav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/">Base setup</a>
+      <a href="/caster/">Caster setup</a>
+      <a href="/about/en/" class="is-current" aria-current="page">About</a>
+      <a href="/test-caster/">Test server</a>
+    </nav>
+  <button id="langSwitch" class="lang-switch" type="button">中文</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">About</span>
+    <h1>About me, and this site</h1>
+    <p class="lead">
+      2RTK.COM is something I built myself, out of curiosity and as a way of learning. It is
+      <strong>not a commercial project</strong>. Early on I hit a lot of dead ends trying to set up
+      my own RTK base, so I taught myself enough to write two programs —
+      <strong>2RTK_NTRIPserver</strong> and <strong>2RTK_NTRIPcaster</strong> — and then put this
+      site up so other people do not have to repeat the same dead ends.
+    </p>
+    <p class="lead" style="margin-top:10px">
+      The site and the programs accept donations, and all of it goes to keeping the servers running.
+    </p>
+    <div class="chips">
+      <span class="chip">Maintained by one person</span>
+      <span class="chip">Hobby · non-profit</span>
+      <span class="chip">Read-only public sources</span>
+      <span class="chip">i@jia.im</span>
+    </div>
+  </div>
+
+  <div class="doc">
+    <article class="prose">
+
+      <h2 id="who">Who I am</h2>
+      <p>
+        I am <strong>Wenqi</strong>, based in China.
+      </p>
+      <p>
+        I am interested in too many things, so I go and study them — even though I am not a
+        professional in any of them. RTK is one example of how that goes: first curiosity, then a
+        pile of mistakes, and eventually I just wrote two programs to fill in the holes, and shared
+        them.
+      </p>
+      <p>
+        I still do not consider myself a professional in this field. <strong>Everything on this site
+        is written from the mistakes I personally made</strong> — it is not a textbook, and it is not
+        a paraphrase of vendor documentation. If something is wrong, just email me and tell me so.
+      </p>
+
+      <h2 id="what">What is on the site</h2>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Entry point</th><th>Who it is for</th><th>What is inside</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="/"><strong>Base station map</strong></a></td>
+              <td>People looking for a source</td>
+              <td>Four sources — 2RTK / CRTK / RTK2 / IGS — loaded independently, showing distribution, coverage circles and satellite orbits</td>
+            </tr>
+            <tr>
+              <td><a href="/what-is-rtk/en/"><strong>What is RTK</strong></a></td>
+              <td>People just getting started</td>
+              <td>The principle, how accurate it really gets, how to read RTCM messages, and what order to troubleshoot in when you cannot get a fixed solution</td>
+            </tr>
+            <tr>
+              <td><a href="/rtk-base/"><strong>Base setup</strong></a></td>
+              <td>People who want to build one</td>
+              <td>Four main steps: gather parts → wire it up and get the antenna outdoors → install with one command → configure it in the web UI and stream. Flashing, calibration, relays and radio links are in the appendix</td>
+            </tr>
+            <tr>
+              <td><a href="/caster/"><strong>Caster setup</strong></a></td>
+              <td>People who need to run mountpoints</td>
+              <td>Stand up an NTRIP Caster from scratch, including ports, mountpoints, accounts and day-to-day operation</td>
+            </tr>
+            <tr>
+              <td><a href="/test-caster/"><strong>Test server</strong></a></td>
+              <td>Anyone verifying a stream</td>
+              <td>A free NTRIP Caster I run, so you can check whether your base station is actually pushing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="data">Where the data comes from</h2>
+      <p>
+        Every station on the map comes from <strong>sourcetables that public NTRIP Casters publish
+        deliberately</strong> — anyone who connects to that Caster on port 2101 reads exactly the
+        same table. I do not scan ports, I do not guess mountpoints, and I do not touch any private
+        interface that requires authorisation.
+      </p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>Source</th><th>Taken from</th><th>Stations today</th></tr></thead>
+          <tbody>
+            <tr><td><strong>2RTK</strong></td><td>Sourcetable of the 2rtk.net test Caster</td><td>Growing</td></tr>
+            <tr><td><strong>CRTK</strong></td><td>Public sourcetable at crtk.net</td><td>~1300</td></tr>
+            <tr><td><strong>RTK2</strong></td><td>Public sourcetable at rtk2go.com</td><td>~750</td></tr>
+            <tr><td><strong>IGS</strong></td><td>IGS station logs</td><td>~770</td></tr>
+            <tr><td><strong>Satellites</strong></td><td>CelesTrak GNSS orbital elements (TLE)</td><td>~170</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Everything is fetched automatically every 6 hours</strong>: three sourcetables
+        (CRTK, RTK2GO, 2rtk.net), plus IGS station coordinates and GNSS orbital elements. If one
+        source fails in a given round, the previous round's data is kept and flagged separately —
+        the success and failure counts per source are shown in the top left of the map. Stations
+        that disappear from a sourcetable disappear from the map in the next round. I keep no
+        history and I do not retain stations that have gone offline.
+      </p>
+      <div class="note">
+        <p>
+          <b>Do not treat these coordinates as authoritative.</b> The coordinates in a sourcetable
+          are filled in by each operator, and their accuracy ranges from metres to centimetres.
+          A position on this map is good for judging distribution and rough distance only — it is
+          not a control point coordinate.
+        </p>
+      </div>
+
+      <h2 id="boundary">Limits</h2>
+      <ul>
+        <li>This is an <strong>index</strong>, not a base station service. Whether a station is usable, and how to apply for an account, is between you and the registration address listed in its sourcetable entry.</li>
+        <li>The <strong>coverage circles are estimates</strong>, meant only to convey an order of magnitude. How far a base actually reaches depends on terrain, antenna height and the ionosphere at that moment.</li>
+        <li>The <strong>test Caster is a best-effort service</strong>. No availability guarantee — do not run production work on it.</li>
+        <li>This site <strong>is not commercial</strong>: no selling data, no paid ranking, no advertising. Server costs are covered by donations.</li>
+        <li>Commands and parameters in the guides are written for a generic environment. Check them against your own hardware before running anything. I cannot take responsibility for damage caused by following them.</li>
+      </ul>
+
+      <h2 id="contact">Getting in touch</h2>
+      <p>Just email me. No formalities needed — state clearly what you need:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>What you need</th><th>Please include</th></tr></thead>
+          <tbody>
+            <tr><td>Your station is listed and you want it removed</td><td>Mountpoint name + network it belongs to</td></tr>
+            <tr><td>A station entry is wrong</td><td>Mountpoint name + correct coordinates or message format</td></tr>
+            <tr><td>You want your station added to the map</td><td>Station name, coordinates, mountpoint, and whether it is permanently public</td></tr>
+            <tr><td>A correction or addition to a guide</td><td>Section heading + what went wrong for you</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:17px">
+        Email: <a href="mailto:i@jia.im"><strong>i@jia.im</strong></a>
+      </p>
+      <p>Usually same day. When things get busy it can slip to two or three days, but everything gets a reply.</p>
+
+      <h2 id="timeline">How it got here</h2>
+      <ul>
+        <li><strong>2024</strong>: first version of the server — a single-page file.</li>
+        <li><strong>2025</strong>: first version of the map, connected to rtk2go only.</li>
+        <li><strong>2025</strong>: CRTK and IGS added, along with coverage circles and satellite orbits.</li>
+        <li><strong>2026</strong>: basemaps and interaction rewritten; guides restructured into four main steps plus appendices; free testing on the self-hosted Caster opened up.</li>
+      </ul>
+      <p>
+        Still unfinished: more regional public sourcetables, and the long-term operation side of a
+        base station (how to bring it back automatically when it drops, how to read the logs). If
+        something occurs to you, email me.
+      </p>
+
+      <div class="next-up">
+        <div class="label">Start here</div>
+        <h3>First time here — where to start</h3>
+        <p>If all you want is to know whether there is a source nearby, just open the map. If you want to build your own, go in this order: understand the principle, then build it, then verify it against the test Caster.</p>
+        <p style="margin-top:12px">
+          <a href="/">→ Open the map</a> &nbsp;·&nbsp;
+          <a href="/what-is-rtk/en/">→ What is RTK</a> &nbsp;·&nbsp;
+          <a href="/rtk-base/">→ Base setup</a>
+        </p>
+      </div>
+    </article>
+
+    <nav class="toc" data-toc aria-label="On this page"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">2RTK<span style="color:var(--accent)">.COM</span></div>
+    <div class="footer-links">
+      <a href="/">Base station map</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/">RTK base setup</a>
+      <a href="/caster/">NTRIP Caster setup</a>
+      <a href="/test-caster/">Test server</a>
+      <a href="/about/en/">About</a>
+      <a href="mailto:i@jia.im">i@jia.im</a>
+    </div>
+    <div>
+      2rtk.com indexes free public RTK base stations · provides a free NTRIP Caster for testing · data refreshed every 6 hours<br />
+      If your station is listed and you would rather it were not, or you believe your rights are being infringed, contact i@jia.im
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/i18n.js?v=__BUILD_ID__" defer></script>
+<script src="/assets/site.js?v=__BUILD_ID__" defer></script>
+</body>
+</html>

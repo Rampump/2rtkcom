@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-alt-path="/what-is-rtk/">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What is RTK? Principle, accuracy and differential positioning, explained | 2RTK</title>
+  <meta name="description" content="RTK stands for Real-Time Kinematic. This page explains in plain terms why a plain GNSS receiver is only accurate to metres while RTK reaches centimetres: the error sources, double differencing, integer ambiguity, float versus fixed, accuracy over baseline, RTCM message types, and what to check when you only get a float solution." />
+  <meta name="keywords" content="什么是RTK,RTK原理,Carrier phase差分,Integer ambiguity,RTK精度,RTCM,RTK浮动解,NTRIP,CORS,Base station,2RTK" />
+  <meta name="author" content="2RTK" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta name="theme-color" content="#080b10" />
+  <link rel="canonical" href="__SITE_ORIGIN__/what-is-rtk/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="__SITE_ORIGIN__/what-is-rtk/" />
+  <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/what-is-rtk/en/" />
+  <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/what-is-rtk/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="2RTK" />
+  <meta property="og:title" content="What is RTK? Principle, accuracy and differential positioning, explained | 2RTK" />
+  <meta property="og:description" content="RTK stands for Real-Time Kinematic. This page explains in plain terms why a plain GNSS receiver is only accurate to metres while RTK reaches centimetres: the error sources, double differencing, integer ambiguity, float versus fixed, accuracy over baseline, RTCM message types, and what to check when you only get a float solution." />
+  <meta property="og:url" content="__SITE_ORIGIN__/what-is-rtk/en/" />
+  <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+        var alt = root.getAttribute('data-alt-path');
+        var q = new URLSearchParams(location.search).get('lang');
+        var stored = null;
+        try { stored = localStorage.getItem('2rtk-lang'); } catch (e) { /* 隐私模式 */ }
+
+        var pref = (q === 'zh' || q === 'en') ? q : ((stored === 'zh' || stored === 'en') ? stored : null);
+        if (q === 'zh' || q === 'en') {
+          try { localStorage.setItem('2rtk-lang', q); } catch (e) {}
+        }
+
+        if (!pref) {
+          // 没有任何明确偏好：非中文浏览器看中文页时改送英文版
+          var browserZh = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0;
+          if (!browserZh && cur === 'zh' && alt) {
+            location.replace(alt + location.search + location.hash);
+          }
+          return;
+        }
+
+        // 有明确偏好：两个方向都跟随，避免「改回 ?lang=zh 没反应」
+        if (pref !== cur && alt) {
+          location.replace(alt + location.search + location.hash);
+        }
+      } catch (e) { /* 任何异常都保持当前语言，绝不白屏 */ }
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/site.css?v=__BUILD_ID__" />
+
+  <style>
+    /* ===== hero RTK chain animation ===== */
+    .rtk-live {
+      margin: 4px 0 44px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 420px at 22% 18%, rgba(90, 169, 255, .10), transparent 62%),
+        radial-gradient(760px 420px at 82% 78%, rgba(0, 255, 136, .08), transparent 60%),
+        linear-gradient(180deg, rgba(255, 255, 255, .022), rgba(255, 255, 255, .006));
+    }
+    .rl-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 9, 13, .5);
+    }
+    .rl-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.6px;
+      text-transform: uppercase; color: #7e8a99;
+    }
+    .rl-tag i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+      animation: rlBlink 2s ease-in-out infinite;
+    }
+    @keyframes rlBlink { 0%, 100% { opacity: .3 } 50% { opacity: 1 } }
+
+    .rl-stage svg { display: block; width: 100%; height: auto; }
+
+    .rtk-live figcaption {
+      margin: 0;
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(6, 9, 13, .45);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .rtk-live figcaption b { color: #c8d3df; font-weight: 650; }
+
+    /* in-figure text */
+    .rl-lbl { font-family: var(--sans); font-size: 15px; fill: #cfd8e3; }
+    .rl-sm { font-family: var(--sans); font-size: 12px; fill: #7c8898; }
+    .rl-strong { font-family: var(--sans); font-size: 17px; font-weight: 700; fill: #eef3f9; }
+    .rl-mono { font-family: var(--mono); }
+    .rl-flow { font-family: var(--mono); font-size: 12.5px; fill: #9fe8c3; letter-spacing: .3px; }
+    .rl-node { font-family: var(--mono); font-size: 21px; font-weight: 700; fill: #f2f6fa; }
+    .rl-brand { font-family: var(--mono); font-size: 13px; font-weight: 700; fill: #6effc0; letter-spacing: 3px; }
+
+    /* dashed flow / rotation / breathing */
+    @keyframes rlDash { to { stroke-dashoffset: -36; } }
+    .rl-flow-line { stroke-dasharray: 9 11; animation: rlDash 1.1s linear infinite; }
+    @keyframes rlSpin { to { transform: rotate(360deg); } }
+    #rlRing { transform-origin: 300px 320px; animation: rlSpin 40s linear infinite; }
+    #rlRingFast { transform-origin: 300px 320px; animation: rlSpin 14s linear infinite; }
+    @keyframes rlPulse {
+      0%, 100% { opacity: .22; transform: scale(1); }
+      50%      { opacity: .7;  transform: scale(1.12); }
+    }
+    .rl-halo { transform-box: fill-box; transform-origin: center; animation: rlPulse 2.6s ease-in-out infinite; }
+    .rl-pkt { filter: drop-shadow(0 0 6px currentColor); }
+
+    /* Rover设备的无线信号扇形波 */
+    @keyframes rlFanPulse {
+      0%, 100% { opacity: .18; }
+      50%      { opacity: .95; }
+    }
+    @keyframes rlFanBreath {
+      0%, 100% { opacity: .06; }
+      50%      { opacity: .18; }
+    }
+    .rl-fan-wedge { animation: rlFanBreath 3.4s ease-in-out infinite; }
+    .rl-fan-arc { animation: rlFanPulse 2.4s ease-in-out infinite; }
+    .rl-fan-arc.a2 { animation-delay: .35s; }
+    .rl-fan-arc.a3 { animation-delay: .7s; }
+
+    /* Base station数传扇形波 */
+    @keyframes rlTxBreath { 0%, 100% { opacity: .05; } 50% { opacity: .16; } }
+    @keyframes rlTxPulse { 0%, 100% { opacity: .14; } 50% { opacity: .68; } }
+    .rl-tx-wedge { animation: rlTxBreath 3.6s ease-in-out infinite; }
+    .rl-tx-arc { animation: rlTxPulse 2.8s ease-in-out infinite; }
+    .rl-tx-arc.t2 { animation-delay: .5s; }
+
+    @media (max-width: 760px) {
+      .rtk-live { margin-bottom: 32px; }
+      .rl-bar { padding: 9px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label="2RTK.COM home">2RTK<span class="brand-tld">.COM</span></a>
+      <span class="brand-sub">Free RTK base station map · Setup guides · NTRIP Caster</span>
+    </div>
+    <nav class="nav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="/what-is-rtk/en/" class="is-current" aria-current="page">What is RTK</a>
+      <a href="/rtk-base/en/">Base setup</a>
+      <a href="/caster/en/">Caster setup</a>
+      <a href="/about/en/">About</a>
+      <a href="/test-caster/en/">Test server</a>
+      <button id="langSwitch" class="lang-switch" type="button">中文</button>
+</nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">RTK basics</span>
+    <h1>What is RTK?</h1>
+    <p class="lead">RTK stands for <strong>Real-Time Kinematic</strong>. It takes a GNSS module costing a couple of hundred dollars from “somewhere in this building” to “the middle of this brick”, pulling horizontal accuracy from metres down to centimetres.</p>
+    <div class="chips">
+      <span class="chip">Centimetre accuracy</span>
+      <span class="chip">Carrier phase</span>
+      <span class="chip">Integer ambiguity</span>
+      <span class="chip">RTCM 3.x</span>
+      <span class="chip">NTRIP</span>
+    </div>
+  </div>
+
+  <figure class="fig rtk-live" id="rtkLive">
+    <div class="rl-bar">
+      <span class="rl-tag"><i></i>RTK link, live</span>
+    </div>
+
+    <div class="rl-stage">
+      <svg viewBox="0 0 1240 700" role="img"
+           aria-label="RTK data-flow animation: satellites broadcast carrier signals, the RTK base station generates RTCM corrections, 2RTK NTRIP Server pushes them to 2RTK NTRIP Caster, which fans them out to rovers through the mountpoints 2RTK01/02/03">
+        <defs>
+          <linearGradient id="rlGCaster" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f7bd6" stop-opacity=".95" />
+            <stop offset="1" stop-color="#1b3a6f" stop-opacity=".95" />
+          </linearGradient>
+          <linearGradient id="rlGTube" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(90,169,255,.16)" />
+            <stop offset="1" stop-color="rgba(0,255,136,.10)" />
+          </linearGradient>
+          <linearGradient id="rlGMp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(90,169,255,.35)" />
+            <stop offset="1" stop-color="rgba(90,169,255,.12)" />
+          </linearGradient>
+          <marker id="rlArrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                  orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#00ff88" />
+          </marker>
+          <marker id="rlArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7"
+                  orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#5aa9ff" />
+          </marker>
+          <pattern id="rlGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="1" />
+          </pattern>
+        </defs>
+
+        <rect x="0" y="0" width="1240" height="700" fill="url(#rlGrid)" />
+        <text x="42" y="46" class="rl-sm rl-mono" fill="#4d5665" letter-spacing="2">RTK / NTRIP DATA FLOW</text>
+        <text x="1198" y="46" class="rl-sm rl-mono" fill="#4d5665" text-anchor="end">2RTK.COM</text>
+
+        <!-- the only satellite -->
+        <g transform="translate(920 88)">
+          <title>What is RTK? Principle, accuracy and differential positioning, explained | 2RTK</title>
+          <circle cx="0" cy="0" r="46" fill="rgba(0,255,136,.05)" />
+          <g>
+            <rect x="-33" y="-11" width="19" height="22" rx="2" fill="#16202f" stroke="#4f6a90" />
+            <rect x="14" y="-11" width="19" height="22" rx="2" fill="#16202f" stroke="#4f6a90" />
+            <line x1="-14" y1="0" x2="-33" y2="0" stroke="#4f6a90" />
+            <rect x="-11" y="-9" width="22" height="18" rx="3" fill="#22344b" stroke="#6f8bb5" />
+            <path d="M0 9 L0 18" stroke="#6f8bb5" stroke-width="1.4" />
+            <circle cx="0" cy="20" r="3" fill="#00ff88" />
+          </g>
+          <text x="0" y="-34" class="rl-sm rl-mono" text-anchor="middle" fill="#6d7c90">GPS · BDS · GAL · GLO</text>
+        </g>
+        <g id="rlWave"></g>
+
+        <!-- Base station -->
+        <g transform="translate(900 236)">
+          <title>What is RTK? Principle, accuracy and differential positioning, explained | 2RTK</title>
+          <path d="M -18 -16 A 20 20 0 0 1 18 -16 L 9 6 A 15 11 0 0 1 -9 6 Z"
+                fill="#16202f" stroke="#6f8bb5" stroke-width="1.6" />
+          <path d="M 0 -6 L 0 6" stroke="#41546e" />
+          <path d="M 0 6 L 0 26" stroke="#6f8bb5" stroke-width="2" />
+          <path d="M -12 26 L 12 26" stroke="#6f8bb5" stroke-width="2" stroke-linecap="round" />
+          <circle cx="0" cy="-4" r="2.4" fill="#00ff88" />
+          <text x="34" y="-14" class="rl-strong" text-anchor="start">RTK base station</text>
+          <text x="34" y="8" class="rl-sm" text-anchor="start">RTK BASE · position known</text>
+          <text x="34" y="28" class="rl-sm rl-mono" text-anchor="start" fill="#5f8f74">Δ generates RTCM corrections</text>
+        </g>
+
+        <!-- 数传直连：Base station以扇形波直接把改正数发给Rover（不经 Caster） -->
+        <g id="rlRadio">
+          <path class="rl-tx-wedge" d="M 900 264 L 997 316 A 110 110 0 0 1 934 369 Z" fill="#00ff88" />
+          <path class="rl-tx-arc t1" d="M 955 293 A 62 62 0 0 1 919 323" fill="none" stroke="#00ff88" stroke-width="1.4" stroke-linecap="round" />
+          <path class="rl-tx-arc t2" d="M 976 304 A 86 86 0 0 1 927 346" fill="none" stroke="#00ff88" stroke-width="1.4" stroke-linecap="round" />
+          <path class="rl-flow-line" d="M 938 366 Q 1040 352, 1114 372" fill="none" stroke="#00ff88" stroke-width="1.6"
+                stroke-opacity=".5" marker-end="url(#rlArrowGreen)" />
+          <text x="1014" y="338" class="rl-sm rl-mono" fill="#5f8f74" text-anchor="middle">data link · radio, direct</text>
+        </g>
+        <g>
+          <rect x="560" y="64" width="76" height="572" rx="12" fill="url(#rlGTube)" stroke="#3c5675" stroke-width="1.2" />
+          <text x="598" y="150" class="rl-sm rl-mono" text-anchor="middle" fill="#7f93aa"
+                transform="rotate(-90 598 150)" letter-spacing="2">4G · 5G · Wi-Fi</text>
+          <text x="598" y="392" class="rl-lbl" text-anchor="middle" fill="#8aa0b8"
+                transform="rotate(-90 598 392)" letter-spacing="6">Internet</text>
+        </g>
+
+        <!-- 上传：Base station → 2RTK NTRIP Server → Mountpoint -->
+        <path id="rlUpload" d="M 858 236 H 392" fill="none" stroke="#00ff88" stroke-width="2"
+              stroke-opacity=".22" marker-end="url(#rlArrowGreen)" />
+        <path class="rl-flow-line" d="M 858 236 H 392" fill="none" stroke="#00ff88" stroke-width="2"
+              stroke-opacity=".3" />
+        <g>
+          <rect x="652" y="196" width="184" height="22" rx="6" fill="rgba(6,12,9,.85)" stroke="rgba(0,255,136,.28)" />
+          <text x="744" y="212" class="rl-flow" text-anchor="middle">2RTK NTRIP Server</text>
+        </g>
+        <text x="404" y="226" class="rl-sm rl-mono" fill="#5f8f74" text-anchor="start">uploads into a mountpoint</text>
+
+        <!-- 转发：Caster 从Mountpoint → 2RTK NTRIP Client → 各用户 -->
+        <path id="rlClient" d="M 515 420 H 900" fill="none" stroke="#5aa9ff" stroke-width="2"
+              stroke-opacity=".22" />
+        <path class="rl-flow-line" d="M 515 420 H 900" fill="none" stroke="#5aa9ff" stroke-width="2"
+              stroke-opacity=".28" />
+        <circle cx="905" cy="420" r="3.4" fill="#5aa9ff" />
+        <path class="rl-flow-line" d="M 908 417 L 950 402" fill="none" stroke="#5aa9ff" stroke-width="1.8"
+              stroke-opacity=".45" marker-end="url(#rlArrowBlue)" />
+        <path class="rl-flow-line" d="M 912 421 L 1020 412" fill="none" stroke="#5aa9ff" stroke-width="1.8"
+              stroke-opacity=".45" marker-end="url(#rlArrowBlue)" />
+        <path class="rl-flow-line" d="M 906 414 Q 965 348, 1098 364" fill="none" stroke="#5aa9ff" stroke-width="1.8"
+              stroke-opacity=".45" marker-end="url(#rlArrowBlue)" />
+        <g>
+          <rect x="640" y="430" width="238" height="22" rx="6" fill="rgba(7,11,17,.85)" stroke="rgba(90,169,255,.28)" />
+          <text x="759" y="446" class="rl-flow" text-anchor="middle" fill="#9ecbff">2RTK NTRIP Client · each user pulls</text>
+        </g>
+
+        <!-- 2RTK NTRIP Caster -->
+        <g>
+          <title>What is RTK? Principle, accuracy and differential positioning, explained | 2RTK</title>
+          <circle id="rlRing" cx="300" cy="320" r="200" fill="none" stroke="rgba(90,169,255,.24)"
+                  stroke-width="1.2" stroke-dasharray="3 10" />
+          <circle id="rlRingFast" cx="300" cy="320" r="118" fill="none" stroke="rgba(0,255,136,.35)"
+                  stroke-width="1.2" stroke-dasharray="2 12" />
+          <circle cx="300" cy="320" r="86" fill="url(#rlGCaster)" stroke="#5aa9ff" stroke-width="1.6" />
+          <circle cx="300" cy="320" r="86" fill="none" stroke="rgba(255,255,255,.08)" />
+          <text x="300" y="302" class="rl-brand" text-anchor="middle">2RTK</text>
+          <text x="300" y="328" class="rl-node" text-anchor="middle">NTRIP</text>
+          <text x="300" y="354" class="rl-node" text-anchor="middle">Caster</text>
+          <text x="300" y="376" class="rl-sm rl-mono" text-anchor="middle" fill="#8fb0d8">AUTH · 1 → N</text>
+          <text x="300" y="552" class="rl-sm" text-anchor="middle">one mountpoint · fanned out to N users</text>
+        </g>
+
+        <!-- 三个Mountpoint -->
+        <g transform="translate(300 150)">
+          <title>What is RTK? Principle, accuracy and differential positioning, explained | 2RTK</title>
+          <circle class="rl-halo" r="54" fill="none" stroke="rgba(90,169,255,.35)" stroke-width="1" />
+          <circle r="42" fill="url(#rlGMp)" stroke="#5aa9ff" stroke-width="1.5" />
+          <text x="0" y="-4" class="rl-lbl" text-anchor="middle" fill="#cfe3f7">Mountpoint</text>
+          <text x="0" y="14" class="rl-sm rl-mono" text-anchor="middle" fill="#9dc3e8">2RTK01</text>
+        </g>
+        <g transform="translate(127 420)">
+          <title>What is RTK? Principle, accuracy and differential positioning, explained | 2RTK</title>
+          <circle class="rl-halo" r="54" fill="none" stroke="rgba(90,169,255,.35)" stroke-width="1" />
+          <circle r="42" fill="url(#rlGMp)" stroke="#5aa9ff" stroke-width="1.5" />
+          <text x="0" y="-4" class="rl-lbl" text-anchor="middle" fill="#cfe3f7">Mountpoint</text>
+          <text x="0" y="14" class="rl-sm rl-mono" text-anchor="middle" fill="#9dc3e8">2RTK02</text>
+        </g>
+        <g transform="translate(473 420)">
+          <title>What is RTK? Principle, accuracy and differential positioning, explained | 2RTK</title>
+          <circle class="rl-halo" r="54" fill="none" stroke="rgba(90,169,255,.35)" stroke-width="1" />
+          <circle r="42" fill="url(#rlGMp)" stroke="#5aa9ff" stroke-width="1.5" />
+          <text x="0" y="-4" class="rl-lbl" text-anchor="middle" fill="#cfe3f7">Mountpoint</text>
+          <text x="0" y="14" class="rl-sm rl-mono" text-anchor="middle" fill="#9dc3e8">2RTK03</text>
+        </g>
+
+        <!-- Rover -->
+        <g>
+          <title>What is RTK? Principle, accuracy and differential positioning, explained | 2RTK</title>
+          <g transform="translate(978 398)">
+            <g class="rl-fan" transform="translate(0 -24)">
+              <path class="rl-fan-wedge" d="M 0 0 L -10.5 -18 A 21 21 0 0 1 10.5 -18 Z" fill="#8ecbff" />
+              <path class="rl-fan-arc a1" d="M -5.1 -6.1 A 8 8 0 0 1 5.1 -6.1" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a2" d="M -8.2 -9.8 A 13 13 0 0 1 8.2 -9.8" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a3" d="M -11.3 -13.5 A 18 18 0 0 1 11.3 -13.5" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+            <rect x="-15" y="-22" width="30" height="44" rx="5" fill="#16202f" stroke="#6f8bb5" stroke-width="1.4" />
+            <rect x="-11" y="-16" width="22" height="30" rx="2" fill="rgba(90,169,255,.18)" stroke="rgba(90,169,255,.5)" />
+            <circle cx="0" cy="18" r="1.8" fill="#6f8bb5" />
+          </g>
+          <g transform="translate(1054 406)">
+            <g class="rl-fan" transform="translate(0 -20)">
+              <path class="rl-fan-wedge" d="M 0 0 L -10.5 -18 A 21 21 0 0 1 10.5 -18 Z" fill="#8ecbff" />
+              <path class="rl-fan-arc a1" d="M -5.1 -6.1 A 8 8 0 0 1 5.1 -6.1" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a2" d="M -8.2 -9.8 A 13 13 0 0 1 8.2 -9.8" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a3" d="M -11.3 -13.5 A 18 18 0 0 1 11.3 -13.5" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+            <path d="M -26 6 L -26 -2 L -14 -2 L -8 -12 L 10 -12 L 16 -2 L 26 -2 L 26 6 Z"
+                  fill="#16202f" stroke="#6f8bb5" stroke-width="1.4" />
+            <circle cx="-14" cy="8" r="5" fill="#0d1520" stroke="#6f8bb5" stroke-width="1.4" />
+            <circle cx="14" cy="8" r="5" fill="#0d1520" stroke="#6f8bb5" stroke-width="1.4" />
+            <rect x="-4" y="-16" width="4" height="8" fill="#22344b" stroke="#6f8bb5" />
+          </g>
+          <g transform="translate(1128 384)">
+            <g class="rl-fan" transform="translate(0 -21)">
+              <path class="rl-fan-wedge" d="M 0 0 L -10.5 -18 A 21 21 0 0 1 10.5 -18 Z" fill="#8ecbff" />
+              <path class="rl-fan-arc a1" d="M -5.1 -6.1 A 8 8 0 0 1 5.1 -6.1" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a2" d="M -8.2 -9.8 A 13 13 0 0 1 8.2 -9.8" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+              <path class="rl-fan-arc a3" d="M -11.3 -13.5 A 18 18 0 0 1 11.3 -13.5" fill="none" stroke="#8ecbff" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+            <rect x="-9" y="-6" width="18" height="12" rx="3" fill="#16202f" stroke="#6f8bb5" stroke-width="1.4" />
+            <path d="M -9 -6 L -22 -14 M 9 -6 L 22 -14 M -9 6 L -22 14 M 9 6 L 22 14"
+                  stroke="#6f8bb5" stroke-width="1.3" />
+            <circle cx="-22" cy="-14" r="4" fill="none" stroke="#6f8bb5" />
+            <circle cx="22" cy="-14" r="4" fill="none" stroke="#6f8bb5" />
+            <circle cx="-22" cy="14" r="4" fill="none" stroke="#6f8bb5" />
+            <circle cx="22" cy="14" r="4" fill="none" stroke="#6f8bb5" />
+          </g>
+          <text x="1054" y="458" class="rl-strong" text-anchor="middle">Rover</text>
+          <text x="1054" y="480" class="rl-sm" text-anchor="middle">controller / vehicle / drone</text>
+        </g>
+
+        <!-- legend -->
+        <g>
+          <circle cx="48" cy="657" r="4" fill="#00ff88" />
+          <text x="60" y="661" class="rl-sm rl-mono" fill="#5f6b7a">RTCM corrections</text>
+          <circle cx="210" cy="657" r="4" fill="#5aa9ff" />
+          <text x="222" y="661" class="rl-sm rl-mono" fill="#5f6b7a">Caster fan-out and pull</text>
+          <circle cx="392" cy="657" r="7" fill="none" stroke="rgba(0,255,136,.45)" />
+          <text x="406" y="661" class="rl-sm rl-mono" fill="#5f6b7a">satellite carrier signal</text>
+          <path d="M 560 657 H 590" fill="none" stroke="#00ff88" stroke-width="1.6" stroke-dasharray="5 5" stroke-opacity=".6" />
+          <text x="600" y="661" class="rl-sm rl-mono" fill="#5f6b7a">radio link, direct (bypasses the Caster)</text>
+        </g>
+
+        <g id="rlPkt"></g>
+      </svg>
+    </div>
+
+    <figcaption>GNSS signals → the <b>RTK base station</b> generates corrections → <b>2RTK NTRIP Server</b> uploads them to mountpoints 2RTK01 / 2RTK02 / 2RTK03 → <b>2RTK NTRIP Caster</b> forwards the same stream from a mountpoint to many users → the rover pulls that stream, compares it against the GNSS data its own receiver sees, and solves for an accurate position. Besides NTRIP over 4G / 5G / Wi-Fi / wired networks, a radio data link can be used for nearby connections.</figcaption>
+  </figure>
+
+  <div class="doc">
+    <article class="prose">
+
+      <h2 id="definition">RTK in one sentence</h2>
+      <p>A plain GNSS receiver working on its own typically has a horizontal error of <strong>1–5 m</strong>. Put a receiver beside it whose position is already known exactly (the base station), stream the error it observes to the rover in real time, and the rover applies those corrections to its own solution — the error drops to <strong>1–2 cm</strong>. That combination of “base station corrections + real-time link + rover solution” is RTK.</p>
+      <p>The key point: what gets corrected is not the coordinate but <strong>the error inside the measurements</strong>. And it has to use carrier phase — a finer ruler — to push accuracy down to centimetres. That is the essential difference between RTK and ordinary code differential (DGPS).</p>
+
+      <div class="flow">
+        <div class="node"><b>Base station</b><span>position known · never moves<br>observe → compute corrections</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Data link</b><span>radio / 4G / NTRIP<br>RTCM 3.x binary stream</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Rover</b><span>receives corrections<br>solve → fixed solution</span></div>
+      </div>
+
+      <h2 id="why-meter">Why plain GPS only reaches metres</h2>
+      <p>GNSS positioning works by ranging and intersection: the receiver times how long a signal took from satellite to itself, multiplies by the speed of light to get a range (pseudorange), then intersects ranges from at least 4 satellites to solve a 3D position plus receiver clock offset. The problem is that this range carries a great many error terms:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Error source</th><th>Magnitude</th><th>Varies with distance?</th><th>Removable by differencing?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Satellite clock offset</td><td>a few nanoseconds</td><td>Almost none</td><td>Negligible once ephemeris and clock corrections are applied</td></tr>
+            <tr><td>Satellite orbit error</td><td>1～2 m</td><td>Slowly with distance</td><td>Mostly cancels over a short baseline</td></tr>
+            <tr><td>Ionospheric delay</td><td>1～30 m</td><td>With distance, time of day and solar activity</td><td>Mostly cancels over a short baseline</td></tr>
+            <tr><td>Tropospheric delay</td><td>0.2～2 m</td><td>With elevation angle and humidity</td><td>Mostly cancels over a short baseline</td></tr>
+            <tr><td>Multipath</td><td>centimetres to several metres</td><td>Strongly dependent on the site</td><td><b>No</b> — only antenna design and siting help</td></tr>
+            <tr><td>Receiver noise</td><td>centimetres to decimetres</td><td>Dependent on the site</td><td><b>No</b> — down to the hardware</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The first four share one property: <strong>for two stations that are not far apart, those values are almost identical</strong>. That is spatial correlation, and it is the entire physical basis on which differential positioning rests.</p>
+
+      <h2 id="differencing">The core of differencing: subtract the common-mode error</h2>
+      <p>The base station’s coordinates are known exactly, so it can compute the difference between the range it measures and the true range — a difference containing every common-mode error: satellite, atmosphere, orbit. Broadcast that difference in real time, and the rover applies the same correction to its own measurements, so the common-mode error largely cancels.</p>
+      <p>In practice the algorithm usually uses double differencing: first between satellites to cancel the receiver clock, then between the two stations to cancel satellite clock and most of the atmospheric delay. What remains after both steps is mainly <strong>integer ambiguity</strong> and random noise.</p>
+
+      <h2 id="vs-dgps">How it differs from DGPS (code differential)</h2>
+      <p>Plenty of older equipment claims to support “differential”, but what it really does is <strong>DGPS / RTD</strong>: pseudorange only, 0.3–1 m. RTK corrects <strong>carrier phase</strong> — the carrier sits around 1.2–1.6 GHz, so a wavelength is only 19–25 cm, and phase can be measured to about 1/100 of that, i.e. millimetres. That is why the same hardware reaches centimetres once phase is used.</p>
+      <p>The price is an unknown whole number of cycles: the receiver measures only the fractional part of a cycle and does not know how many complete cycles the signal travelled from satellite to receiver. That unknown <strong>must be an integer</strong>, and solving for it is what “ambiguity fixing” means.</p>
+
+      <h2 id="ambiguity">Integer ambiguity: float versus fixed</h2>
+      <p>An RTK solution comes in three states, and your controller or app will always show one of them:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>State</th><th>Meaning</th><th>Typical accuracy</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-bad">Single</span></td>
+              <td>No correction data received; pure pseudorange point positioning</td>
+              <td>1～5 m</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-warn">Float</span></td>
+              <td>Corrections are arriving and phase is in use, but the ambiguity is only solved to a fractional value (not rounded)</td>
+              <td>0.1～0.5 m</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-ok">Fixed</span></td>
+              <td>The ambiguity search succeeded and passed validation; rounded to integers</td>
+              <td>1～2 cm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Going from float to fixed usually takes seconds to tens of seconds, depending on satellite count, baseline length and how active the atmosphere is. Lose a satellite or get blocked and the ambiguity has to be searched again, so the state drops back to float — which is why accuracy wobbles under trees and through underpasses.</p>
+
+      <div class="tip">
+        <p><b>Rule of thumb:</b> a fixed solution is neither “always there” nor “never there” — it only becomes trustworthy once it has held for several seconds. A fixed flag one or two seconds after power-up may be a false fix; wait at least 10 seconds with a stable satellite count before taking a point.</p>
+      </div>
+
+      <h2 id="accuracy">How accurate, and over what distance</h2>
+      <p>Mainstream vendors quote roughly <strong>8 mm + 1 ppm horizontal</strong> and <strong>15 mm + 1 ppm vertical</strong>. That <code>1 ppm</code> means “1 mm of extra error per kilometre of baseline”, so:</p>
+      <div class="table-wrap compact">
+        <table>
+          <thead>
+            <tr><th>Baseline</th><th>Horizontal accuracy (estimate)</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 km</td><td>about 9 mm</td><td>Essentially the nominal figure</td></tr>
+            <tr><td>10 km</td><td>about 18 mm</td><td>Typical working distance, stable</td></tr>
+            <tr><td>20 km</td><td>about 28 mm</td><td>Dual-band still usable, fix rate starts to fall</td></tr>
+            <tr><td>Beyond 30 km</td><td>over 3 cm</td><td>Ionospheric decorrelation is obvious; fixing slows down or fails</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A single-band receiver (L1 only) is generally limited to a <strong>10 km</strong> baseline; dual-band (L1+L2 or L1+L5) reaches <strong>30–40 km</strong>. In high solar-activity years, around midday and near the horizon, the ionospheric gradient is larger and the usable distance shrinks further.</p>
+
+      <h2 id="system">What an RTK system is made of</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Part</th><th>Purpose</th><th>Key point</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Base station</td>
+              <td>Provides corrections</td>
+              <td>Coordinates must be accurate to the centimetre; the antenna must be stable and protected from multipath; <b>get the coordinates wrong and every result shifts</b></td>
+            </tr>
+            <tr>
+              <td>Data link</td>
+              <td>Carries RTCM to the rover</td>
+              <td>Radio (UHF / 4G data link), Wi-Fi, or internet + NTRIP Caster</td>
+            </tr>
+            <tr>
+              <td>Rover</td>
+              <td>Solves its own centimetre-level position</td>
+              <td>Must use the same constellations and frequencies as the base; antenna height must be measured and entered correctly</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You need all three. Most “I built a base station and still cannot fix” problems end up being the link or the coordinates, not an inadequate receiver.</p>
+
+      <h2 id="ntrip">From radio to internet: NTRIP and CORS</h2>
+      <p>Classic RTK sends corrections over radio, limited by transmit power and terrain. Internet is more common now: the base pushes RTCM to a server and rovers pull that stream over 4G. The protocol is <strong>NTRIP</strong> (Networked Transport of RTCM via Internet Protocol) — essentially streaming over HTTP.</p>
+      <div class="flow">
+        <div class="node"><b>NTRIP Server</b><span>base side<br>pushes RTCM up</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>NTRIP Caster</b><span>central fan-out<br>auth + one-to-many</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>NTRIP Client</b><span>rover / controller<br>pulls by mountpoint</span></div>
+      </div>
+      <p>The animated diagram at the top of this page is that whole chain: the base uploads RTCM through an NTRIP Server to a mountpoint, the Caster forwards that mountpoint’s stream to every subscriber, and rovers pull by mountpoint name.</p>
+      <p>Each stream on a Caster is a <strong>mountpoint</strong>, usually identified by four characters or a station name. A rover only needs four things — address, port, mountpoint, credentials — to receive corrections. Public reference-station networks spanning several provinces are what people call <strong>CORS</strong> (Continuously Operating Reference Stations).</p>
+      <p>The map on this site shows the mountpoint distribution of public Casters worldwide. Start with the <a href="/">base station map</a> to see whether a usable free source exists near you.</p>
+
+      <h2 id="rtcm">RTCM message quick reference</h2>
+      <p>RTCM 3.x is a binary format. Each message is identified by a number; a sourcetable entry like <code>1005(10),1074(1),1087(1),1097(1),1124(1),1033(30)</code> means “1005 every 10 seconds, 1074 once per second, and so on”.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Content</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>1004</code></td><td>GPS L1/L2 observations</td><td>Legacy GPS observations, the pre-MSM approach</td></tr>
+            <tr><td><code>1005</code></td><td>Base station coordinates (ECEF)</td><td>Tells the rover where the base is — <b>mandatory</b></td></tr>
+            <tr><td><code>1006</code></td><td>Base coordinates + antenna height</td><td>As above, plus the antenna reference point height</td></tr>
+            <tr><td><code>1012</code></td><td>GLONASS L1/L2 observations</td><td>GLONASS observations</td></tr>
+            <tr><td><code>1013</code></td><td>System time offsets</td><td>Aligns the system times of each constellation</td></tr>
+            <tr><td><code>1033</code></td><td>Receiver / antenna description</td><td>Display only; does not affect the solution</td></tr>
+            <tr><td><code>1074 / 1077</code></td><td>GPS MSM4 / MSM7</td><td>Modern multi-constellation observations; MSM7 carries C/N0 and fine pseudorange</td></tr>
+            <tr><td><code>1084 / 1087</code></td><td>GLONASS MSM4 / MSM7</td><td>As above</td></tr>
+            <tr><td><code>1094 / 1097</code></td><td>Galileo MSM4 / MSM7</td><td>As above</td></tr>
+            <tr><td><code>1124 / 1127</code></td><td>BeiDou MSM4 / MSM7</td><td>As above</td></tr>
+            <tr><td><code>1230</code></td><td>GLONASS code-phase bias</td><td>Required correction for GLONASS FDMA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <p><b>Compatibility warning:</b> if the base sends MSM7 and the rover only understands MSM4, you can be connected and still never fix. A common approach is to enable <code>1005 + 1074 + 1084 + 1094 + 1124 + 1033</code> together for compatibility with older equipment; if you only serve your own rovers, MSM7 gives better accuracy at higher bandwidth.</p>
+      </div>
+
+      <h2 id="float">Why you only get a float solution</h2>
+      <p>Ordered from most to least frequent — work through them one by one:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Always single</td><td>No correction data arriving at all</td><td>Check network, port, mountpoint name and credentials; look for your connection in the Caster log</td></tr>
+            <tr><td>Float but never fixed</td><td>Baseline too long / ionosphere active</td><td>Shorten the distance or switch to a closer mountpoint; avoid midday and periods of high solar activity</td></tr>
+            <tr><td>Float but never fixed</td><td>Incomplete base messages (missing 1005, or observation types that do not match)</td><td>Read the message string in the sourcetable; confirm a coordinate message and the MSM set for the right constellation</td></tr>
+            <tr><td>Fixes occasionally, then drops</td><td>Multipath, obstruction, unstable antenna</td><td>Site it higher, away from metal and water; add a choke-ring antenna</td></tr>
+            <tr><td>Fixed, but the whole position is offset</td><td>The base coordinates themselves are wrong</td><td>Re-solve the base coordinates with PPP or from a known point</td></tr>
+            <tr><td>Fixed, but the height is far off</td><td>Antenna height not entered / geoid not handled</td><td>Measure the antenna height precisely; keep ellipsoidal and orthometric heights distinct</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>One more point that gets overlooked: <strong>base and rover must use the same coordinate frame</strong>. If the base is in CGCS2000 and the rover reports WGS84, the two differ by tens of centimetres to a metre or two — accuracy is meaningless. This matters especially for engineering surveying in China.</p>
+
+      <h2 id="usage">Where RTK is used</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Surveying and stakeout</h3>
+          <p>Topographic mapping, boundary points, construction stakeout — centimetres are a hard requirement.</p>
+        </div>
+        <div class="card">
+          <h3>Autonomous farm machinery</h3>
+          <p>Pass-to-pass error within 2.5 cm, so seeding and spraying neither overlap nor leave gaps.</p>
+        </div>
+        <div class="card">
+          <h3>Drone photogrammetry</h3>
+          <p>RTK-equipped drones output high-accuracy POS directly, cutting the number of ground control points.</p>
+        </div>
+        <div class="card">
+          <h3>Deformation monitoring</h3>
+          <p>Millimetre-level displacement trends on slopes, dams and bridges, usually with static post-processing.</p>
+        </div>
+        <div class="card">
+          <h3>Precision agriculture and waterworks</h3>
+          <p>Land levelling, trenching, channel cross-sections — all depend on a stable fix.</p>
+        </div>
+        <div class="card">
+          <h3>Vehicles and robotics</h3>
+          <p>High-accuracy positioning and path following for campus shuttles and port AGVs.</p>
+        </div>
+      </div>
+
+      <div class="next-up">
+        <div class="label">Next</div>
+        <h3>Build your own base station</h3>
+        <p>Once the principle makes sense, the next step is making it real: choose hardware, fix the coordinates, push the stream, and get your rover to a fixed solution.</p>
+        <p style="margin-top:12px"><a href="/rtk-base/">→ Go to the RTK base station guide</a></p>
+      </div>
+    </article>
+
+    <nav class="toc" data-toc aria-label="On this page"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">2RTK<span style="color:var(--accent)">.COM</span></div>
+    <div class="footer-links">
+      <a href="/">Base station map</a>
+      <a href="/what-is-rtk/en/">What is RTK</a>
+      <a href="/rtk-base/en/">RTK base setup</a>
+      <a href="/caster/en/">NTRIP Caster setup</a>
+      <a href="/test-caster/en/">Test server</a>
+      <a href="/about/en/">About</a>
+      <a href="mailto:i@jia.im">i@jia.im</a>
+    </div>
+    <div>
+      2rtk.com indexes free public RTK base stations · provides a free NTRIP Caster for testing · data refreshed every 6 hours<br />
+      If your station is listed and you would rather it were not, or you believe your rights are being infringed, contact i@jia.im
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/i18n.js?v=__BUILD_ID__" defer></script>
+<script src="/assets/site.js?v=__BUILD_ID__" defer></script>
+
+<script>
+/* ===== hero RTK chain animation: satellite wave field + packets per link ===== */
+(function () {
+  'use strict';
+
+  var box = document.getElementById('rtkLive');
+  if (!box) return;
+
+  var waveLayer = document.getElementById('rlWave');
+  var pktLayer = document.getElementById('rlPkt');
+  var SAT = { x: 920, y: 88 };
+
+  /* 1. satellite waves: concentric circles spreading out */
+  var WAVE_N = 5;
+  var WAVE_PERIOD = 5.4;
+  var WAVE_MAX = 430;
+  var waves = [];
+
+  for (var w = 0; w < WAVE_N; w++) {
+    var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', SAT.x);
+    circle.setAttribute('cy', SAT.y);
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', '#6effc0');
+    waveLayer.appendChild(circle);
+    waves.push(circle);
+  }
+
+  /* 2. packets travelling on each link */
+  var FLOWS = [
+    { id: 'rlUpload', color: '#00ff88', n: 7, rate: 0.30, r: 3.6 },
+    { id: 'rlClient', color: '#5aa9ff', n: 7, rate: 0.32, r: 3.6 }
+  ];
+
+  FLOWS.forEach(function (flow) {
+    var path = document.getElementById(flow.id);
+    if (!path) return;
+    flow.path = path;
+    flow.len = path.getTotalLength();
+    flow.nodes = [];
+    for (var k = 0; k < flow.n; k++) {
+      var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('r', flow.r);
+      dot.setAttribute('fill', flow.color);
+      dot.setAttribute('color', flow.color);
+      dot.setAttribute('class', 'rl-pkt');
+      pktLayer.appendChild(dot);
+      flow.nodes.push(dot);
+    }
+  });
+
+  /* 3. render */
+  var T = 0;
+  var speed = 1;
+  var paused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lastTs = 0;
+  var visible = true;
+
+  function render(t) {
+    for (var i = 0; i < waves.length; i++) {
+      var u = ((t / WAVE_PERIOD) + i / WAVE_N) % 1;
+      waves[i].setAttribute('r', (26 + u * WAVE_MAX).toFixed(1));
+      waves[i].setAttribute('opacity', (0.4 * Math.pow(1 - u, 1.4)).toFixed(3));
+      waves[i].setAttribute('stroke-width', (1.5 - u * 0.8).toFixed(2));
+    }
+
+    for (var f = 0; f < FLOWS.length; f++) {
+      var flow = FLOWS[f];
+      if (!flow.path) continue;
+      for (var k = 0; k < flow.nodes.length; k++) {
+        var u2 = (t * flow.rate + k / flow.nodes.length) % 1;
+        var pos = flow.path.getPointAtLength(u2 * flow.len);
+        var fade = Math.min(1, u2 / 0.06) * Math.min(1, (1 - u2) / 0.06);
+        flow.nodes[k].setAttribute('cx', pos.x.toFixed(1));
+        flow.nodes[k].setAttribute('cy', pos.y.toFixed(1));
+        flow.nodes[k].setAttribute('opacity', (0.2 + 0.8 * fade).toFixed(2));
+      }
+    }
+  }
+
+  function loop(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (!paused && visible) T += dt * speed;
+    if (visible) render(T);
+    requestAnimationFrame(loop);
+  }
+
+  /* 4. pause when offscreen, resume when back, to save power */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (!visible) lastTs = 0;
+    }, { threshold: 0.05 }).observe(box);
+  }
+
+  document.addEventListener('visibilitychange', function () { lastTs = 0; });
+
+  render(0);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

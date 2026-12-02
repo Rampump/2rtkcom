@@ -37,9 +37,9 @@
       "zh": "任何人都可以访问，自己添加挂载点和用户。",
       "en": "Anyone can open it and add mountpoints and users."
     },
-    "009_b544e8c9": {
-      "zh": "默认账号：<code>admin</code> / <code>admin1234</code>——公开的公共账号，谁都能用，登录后请自己新建一个用户和一个挂载点，别直接拿它去推流（定期清库会一起清掉）。",
-      "en": "Default account: <code>admin</code> / <code>admin1234</code> &mdash; a public, shared login. Once you are in, create your own user and mountpoint instead of pushing with this one (a database reset wipes it along with everything else)."
+    "009_014d5ec3": {
+      "zh": "默认账号：<code>admin</code> / <code>admin123</code>——默认管理员账号，谁都能用，登录后请自己新建一个用户和一个挂载点。别作为生产环境使用（服务器定期清理可能会清掉数据）。",
+      "en": "Default account: <code>admin</code> / <code>admin123</code> &mdash; the default administrator account anyone can use. Once you are in, create your own user and mountpoint. Do not use it as a production environment (periodic server cleanup may wipe the data)."
     },
     "010_ed0d50b4": {
       "zh": "你能做的",
@@ -129,421 +129,454 @@
       "zh": "用户名 / 密码",
       "en": "Username / password"
     },
-    "032_261e0cff": {
-      "zh": "后台默认 <code>admin</code> / <code>admin1234</code>，登录后自己新建用户与挂载点",
-      "en": "Backend default <code>admin</code> / <code>admin1234</code>; create your own user and mountpoint after logging in"
+    "032_4c030e4f": {
+      "zh": "后台默认 <code>admin</code> / <code>admin123</code>，登录后自己新建用户与挂载点",
+      "en": "Backend default <code>admin</code> / <code>admin123</code>; create your own user and mountpoint after logging in"
     },
-    "033_82734e48": {
+    "033_c8c6d49e": {
+      "zh": "拉流认证",
+      "en": "Pull authentication"
+    },
+    "034_36aff790": {
+      "zh": "<span class=\"tag tag-ok\">已关闭</span> Client 端不校验用户名 / 密码，填任意字符都能过",
+      "en": "<span class=\"tag tag-ok\">Off</span> the client side does not check username / password &mdash; any characters get through"
+    },
+    "035_82734e48": {
       "zh": "数据保留",
       "en": "Data retention"
     },
-    "034_8f316070": {
+    "036_8f316070": {
       "zh": "不落盘，仅实时转发",
       "en": "Not stored; forwarded in real time only"
     },
-    "035_d42da9e2": {
+    "037_d42da9e2": {
       "zh": "服务状态",
       "en": "Service status"
     },
-    "036_76ecd0c2": {
+    "038_76ecd0c2": {
       "zh": "<span class=\"tag tag-ok\">运行中</span> 不定期清库重置",
       "en": "<span class=\"tag tag-ok\">Running</span> database reset periodically"
     },
-    "037_6b70e561": {
+    "039_6a2f7251": {
+      "zh": "<b>拉流的账号随便填。</b>这台测试服的 <strong>Client（拉流）端已经关闭用户名 / 密码验证</strong>： 手簿、App、RTKLIB 里的用户名和密码填什么都行，随便敲几个字符就能过。 唯一的要求是请求里要带鉴权头——很多软件把用户名密码都清空就等于不发鉴权头， 服务端会回 <code>401 Missing authorization</code>，看起来像密码错了，其实是缺这一行。 所以拉流连不上时，先查地址、端口、挂载点有没有写错，再确认鉴权头有没有发出去。 推流（Source）一侧请仍然使用你自己新建的账号。",
+      "en": "<b>Any username works for pulling.</b> On this test server the <strong>client (pull) side has username / password checking switched off</strong>: type whatever you like into the username and password fields of a controller, an app or RTKLIB. The only requirement is that an authorization header is actually sent &mdash; in many programs clearing both fields means no header at all, and the server answers <code>401 Missing authorization</code>, which looks like a wrong password but is really the missing header. So when a pull fails, check the address, port and mountpoint first, then confirm the header went out. On the push (source) side, keep using the account you created."
+    },
+    "040_6b70e561": {
       "zh": "这台测试 Caster 是直接按 <a href=\"/caster/\">Caster 搭建教程</a> 装在一台普通云服务器上的， 所以你在截图和教程里看到的界面、端口、默认账号，跟它完全一样——先在它上面跑通，再照搬到自己机器上就行。",
       "en": "This test Caster was installed on an ordinary cloud server following the <a href=\"/caster/\">Caster setup guide</a>, so the UI, ports and default account you see in the screenshots and the guide are exactly the same. Get it working here first, then copy the same settings onto your own machine."
     },
-    "038_162668b6": {
+    "041_162668b6": {
       "zh": "<b>用之前先看这条：</b>账号和挂载点都是<strong>你自己加、自己负责</strong>。 名字尽量带上自己的标识（比如 <code>WENQI01</code>），别占用 <code>TEST</code>、<code>RTK</code> 这种公共感太强的名字， 方便别人区分，也方便你自己找。",
       "en": "<b>Read this first:</b> accounts and mountpoints are <strong>yours to add and yours to look after</strong>. Put your own identifier in the name (e.g. <code>WENQI01</code>) rather than taking something generic like <code>TEST</code> or <code>RTK</code> — it keeps things clear for others and easier for you to find."
     },
-    "039_2d31d13c": {
+    "042_2d31d13c": {
       "zh": "它能帮你验证什么",
       "en": "What it helps you verify"
     },
-    "040_f828593f": {
+    "043_f828593f": {
       "zh": "推流通道",
       "en": "Push path"
     },
-    "041_4db9cc1d": {
+    "044_4db9cc1d": {
       "zh": "接收机的 NTRIP Server 配置对不对、账号密码有没有拼错、网络能不能出公网。",
       "en": "Whether the receiver’s NTRIP Server settings are right, whether the credentials are mistyped, and whether the network can reach the public internet."
     },
-    "042_d442fdd1": {
+    "045_d442fdd1": {
       "zh": "电文完整性",
       "en": "Message completeness"
     },
-    "043_13298ceb": {
+    "046_13298ceb": {
       "zh": "1005、MSM 观测有没有真的在发，间隔对不对，流动站拿到后能不能固定。",
       "en": "Whether 1005 and the MSM observations are actually being sent, at the right interval, and whether the rover can fix on them."
     },
-    "044_0e284fca": {
+    "047_0e284fca": {
       "zh": "拉流配置",
       "en": "Pull configuration"
     },
-    "045_813ec23d": {
+    "048_813ec23d": {
       "zh": "手簿、App、RTKLIB 的地址 / 端口 / 挂载点填写方式，先在电脑上跑通再上工地。",
       "en": "How to fill in address, port and mountpoint in a controller, an app or RTKLIB — get it working on the desk before going to the site."
     },
-    "046_e2cece67": {
+    "049_e2cece67": {
       "zh": "网络质量",
       "en": "Network quality"
     },
-    "047_4a7c4273": {
+    "050_4a7c4273": {
       "zh": "从你的基站到公网的上行稳定性，以及从测试点到现场的 4G 延迟与丢包。",
       "en": "Uplink stability from your base to the internet, and the 4G latency and packet loss between the test point and the field."
     },
-    "048_745f2e4c": {
+    "051_745f2e4c": {
       "zh": "<b>验证完就往自己机器上搬。</b>这台只适合确认「能不能通」，不适合长期挂着。 商用或长期项目请自己搭 Caster，见 <a href=\"/caster/\">NTRIP Caster 搭建</a>。",
       "en": "<b>Once verified, move it onto your own machine.</b> This one is only good for confirming “does it work end to end”, not for leaving running. For commercial or long-term use, build your own Caster — see <a href=\"/caster/\">NTRIP Caster setup</a>."
     },
-    "049_2232e264": {
+    "052_2232e264": {
       "zh": "第一步：把基站的流推上来",
       "en": "Step 1: push your base station stream up"
     },
-    "050_6bedfaa0": {
+    "053_6bedfaa0": {
       "zh": "最省事的推流方式就是用 <a href=\"/rtk-base/\">2RTK_NTRIPserver</a>——它就是你照基站搭建页装在盒子里那个程序。 串口、RTCM 电文、重连它都替你处理了，你只要在它的设置页里把<strong>这个测试 Caster 的地址和账号填进去</strong>。",
       "en": "The least painful way to push is <a href=\"/rtk-base/\">2RTK_NTRIPserver</a> — the same program you installed on the box when building the base station. It handles the serial port, RTCM messages and reconnection for you; all you do is <strong>enter this test Caster’s address and your account</strong> on its settings page."
     },
-    "051_68f1415c": {
+    "054_68f1415c": {
       "zh": "用 2RTK_NTRIPserver 推（推荐）",
       "en": "Push with 2RTK_NTRIPserver (recommended)"
     },
-    "052_53cc1baa": {
+    "055_53cc1baa": {
       "zh": "浏览器打开盒子的 Web 界面 <code>http://盒子的IP:5757</code>，登录后进 <strong>Settings（运行设置）</strong>， 拉到 <em>NTRIP Caster Upload</em> 这一块，照下面填：",
       "en": "Open the box’s web UI at <code>http://box-ip:5757</code>, log in, go to <strong>Settings</strong>, scroll to the <em>NTRIP Caster Upload</em> block and fill it in as below:"
     },
-    "053_77a49f2c": {
+    "056_77a49f2c": {
       "zh": "字段",
       "en": "Field"
     },
-    "054_bf97ccb0": {
+    "057_bf97ccb0": {
       "zh": "填什么",
       "en": "What to enter"
     },
-    "055_67d2d797": {
+    "058_67d2d797": {
       "zh": "地址",
       "en": "Address"
     },
-    "056_6cbb7335": {
+    "059_6cbb7335": {
       "zh": "端口",
       "en": "Port"
     },
-    "057_8517da78": {
+    "060_8517da78": {
       "zh": "挂载点",
       "en": "Mountpoint"
     },
-    "058_8b43fb04": {
+    "061_8b43fb04": {
       "zh": "你在后台自己加的名字，<b>区分大小写</b>",
       "en": "The name you added in the admin, <b>case-sensitive</b>"
     },
-    "059_7e7cb84c": {
+    "062_7e7cb84c": {
       "zh": "用户名 / 密码",
       "en": "Username / password"
     },
-    "060_7f344503": {
+    "063_7f344503": {
       "zh": "你在后台自己加的账号",
       "en": "The account you added in the admin"
     },
-    "061_f3010581": {
+    "064_f3010581": {
       "zh": "上传间隔",
       "en": "Upload interval"
     },
-    "062_02e32621": {
+    "065_02e32621": {
       "zh": "默认值就够，不用改",
       "en": "The default is fine; leave it alone"
     },
-    "063_a1bd8f00": {
+    "066_a1bd8f00": {
       "zh": "<b>这一块的开关默认是关的。</b>填完把开关打开，再拉到底点保存，服务会重启一次。 开关没开的话地址填得再对也不会推流，这一步最容易漏。",
       "en": "<b>This block is switched off by default.</b> After filling it in, turn the switch on, scroll to the bottom and save — the service restarts once. With the switch off, no amount of correct addressing will push anything. This is the step people miss most often."
     },
-    "064_1ba20eba": {
+    "067_1ba20eba": {
       "zh": "保存后回到状态页（<code>/</code>），10～20 秒内应该看到卫星数往上涨、RTCM 输出区开始滚报文、 Caster 那一栏的连接状态亮起来。三样齐了再往下走。",
       "en": "After saving, go back to the status page (<code>/</code>). Within 10–20 seconds you should see the satellite count climbing, the RTCM output area scrolling messages, and the Caster row turning connected. All three, then move on."
     },
-    "065_1dc2ea74": {
+    "068_1dc2ea74": {
       "zh": "盒子还没装这个程序、或者不确定串口和波特率怎么选， 直接看 <a href=\"/rtk-base/#step4\">基站搭建 → 第四步：打开网页，配串口和 Caster</a>， 那里从扫描串口到填 Caster 每一项都有截图。",
       "en": "If the box does not have the program installed yet, or you are unsure about the serial port and baud rate, go straight to <a href=\"/rtk-base/#step4\">Base setup → Step 4: open the web UI, configure serial and Caster</a> — it has screenshots for everything from scanning ports to filling in the Caster row."
     },
-    "066_04f99a12": {
+    "069_04f99a12": {
       "zh": "用接收机自带的推流功能（没有盒子时）",
       "en": "Use the receiver’s built-in push (when you have no box)"
     },
-    "067_0fb80471": {
+    "070_0fb80471": {
       "zh": "测绘型接收机一般内置 NTRIP Server，在它的「NTRIP 推流」页面填同样这几项：",
       "en": "Survey-grade receivers usually have an NTRIP Server built in. On its “NTRIP push” page, enter the same items:"
     },
-    "068_77a49f2c": {
+    "071_77a49f2c": {
       "zh": "字段",
       "en": "Field"
     },
-    "069_321b9558": {
+    "072_321b9558": {
       "zh": "值",
       "en": "Value"
     },
-    "070_d61e5ded": {
+    "073_d61e5ded": {
       "zh": "服务器 / Caster",
       "en": "Server / Caster"
     },
-    "071_6cbb7335": {
+    "074_6cbb7335": {
       "zh": "端口",
       "en": "Port"
     },
-    "072_aa20eb75": {
+    "075_aa20eb75": {
       "zh": "挂载点 / Mountpoint",
       "en": "Mountpoint"
     },
-    "073_8b43fb04": {
+    "076_8b43fb04": {
       "zh": "你在后台自己加的名字，<b>区分大小写</b>",
       "en": "The name you added in the admin, <b>case-sensitive</b>"
     },
-    "074_7e7cb84c": {
+    "077_7e7cb84c": {
       "zh": "用户名 / 密码",
       "en": "Username / password"
     },
-    "075_7f344503": {
+    "078_7f344503": {
       "zh": "你在后台自己加的账号",
       "en": "The account you added in the admin"
     },
-    "076_44f68d95": {
+    "079_44f68d95": {
       "zh": "数据格式",
       "en": "Data format"
     },
-    "077_f4c2085f": {
+    "080_f4c2085f": {
       "zh": "自动重连",
       "en": "Auto reconnect"
     },
-    "078_65fc81e1": {
+    "081_65fc81e1": {
       "zh": "打开",
       "en": "On"
     },
-    "079_556dc1e2": {
+    "082_556dc1e2": {
       "zh": "用 RTKLIB 手动转发（临时验证）",
       "en": "Forward manually with RTKLIB (temporary check)"
     },
-    "080_2262c63b": {
+    "083_2262c63b": {
       "zh": "手边只有电脑、想快速试一下链路通不通，用 <code>str2str</code> 直接串口转发：",
       "en": "If you only have a laptop and want a quick check of whether the link works, forward the serial port directly with <code>str2str</code>:"
     },
-    "081_df31cf86": {
+    "084_df31cf86": {
       "zh": "这种方式关掉终端就断了，只适合临时验证。长期跑还是用 2RTK_NTRIPserver，它有自动重连和状态页。",
       "en": "This stops as soon as you close the terminal, so it is only good for a temporary check. For long runs use 2RTK_NTRIPserver, which has auto reconnect and a status page."
     },
-    "082_0f1caddd": {
+    "085_0f1caddd": {
       "zh": "第二步：查源表，确认流已上线",
-      "en": "Step 2: read the sourcetable, confirm the stream is listed"
+      "en": "Step 2: read the sourcetable and confirm your stream is live"
     },
-    "083_fe3926d5": {
-      "zh": "Caster 的源表（sourcetable）就是「当前有哪些流」的清单。用浏览器打开，或者用 curl：",
-      "en": "A Caster’s sourcetable is the list of streams it currently holds. Open it in a browser, or with curl:"
+    "086_eaca5b94": {
+      "zh": "源表（sourcetable）就是 Caster 对外公布的「当前有哪些流」清单，一条 <code>STR</code> 行对应一个挂载点。 NTRIP 1.0 的状态行 <code>SOURCETABLE 200 OK</code> 不是标准 HTTP，curl 必须加 <code>--http0.9</code>； 不加会报 <code>curl: (1) Received HTTP/0.9 when not allowed</code>，那是 curl 的解析限制，不是服务的问题。",
+      "en": "The sourcetable is the list of streams a caster publishes &mdash; one <code>STR</code> line per mountpoint. An NTRIP 1.0 status line, <code>SOURCETABLE 200 OK</code>, is not standard HTTP, so curl needs <code>--http0.9</code>; without it you get <code>curl: (1) Received HTTP/0.9 when not allowed</code>, which is a curl parsing limit, not a server problem."
     },
-    "084_3d41f24a": {
-      "zh": "能看到 <code>STR;你的挂载点;…</code> 这一行，说明 Caster 已经收到并登记了你的流。看不到的话，按这个顺序排查：",
-      "en": "If you can see a line like <code>STR;your-mountpoint;…</code>, the Caster has received and registered your stream. If not, check in this order:"
+    "087_8d474f05": {
+      "zh": "第一行打印整张表；第二行只看自己的挂载点，把 <code>2RTK</code> 换成你在后台添加的名字。 能看到 <code>STR;你的挂载点;…</code> 这一行，说明 Caster 已经收到并登记了这条流。",
+      "en": "The first command prints the whole table; the second one filters for your own mountpoint &mdash; replace <code>2RTK</code> with the name you added in the admin page. Seeing the <code>STR;YOURMOUNT;&hellip;</code> line means the caster has received and registered your stream."
     },
-    "085_09b6aa61": {
+    "088_abe7be29": {
+      "zh": "也可以用 NTRIP 2.0 请求，服务端回的是标准 <code>HTTP/1.1 200 OK</code>，同样能筛：",
+      "en": "You can also ask with NTRIP 2.0: the server answers with a standard <code>HTTP/1.1 200 OK</code>, and the same filter works:"
+    },
+    "089_0f4819cc": {
+      "zh": "表里看不到自己的挂载点，按这个顺序排查：",
+      "en": "If your mountpoint is not in the table, check in this order:"
+    },
+    "090_09b6aa61": {
       "zh": "接收机推送状态是不是「已连接 / 发送中」。",
       "en": "Whether the receiver reports “connected / sending”."
     },
-    "086_89f20fb1": {
+    "091_89f20fb1": {
       "zh": "挂载点名是否和你在后台添加的完全一致（大小写、有没有多余空格）。",
       "en": "Whether the mountpoint name matches exactly what you added in the admin (case, stray spaces)."
     },
-    "087_fb8a09ba": {
+    "092_fb8a09ba": {
       "zh": "账号密码是否被复制进了空格。",
       "en": "Whether a space got pasted into the username or password."
     },
-    "088_0ee844da": {
+    "093_0ee844da": {
       "zh": "基站所在网络能不能访问外网 2101 端口（有些企业网会封非标端口）。",
       "en": "Whether the base station’s network can reach port 2101 on the internet (some corporate networks block non-standard ports)."
     },
-    "089_a347d528": {
+    "094_a347d528": {
       "zh": "第三步：把流拉下来验电文",
       "en": "Step 3: pull the stream and inspect the messages"
     },
-    "090_75e18d4d": {
+    "095_75e18d4d": {
       "zh": "用 RTKLIB 的 <code>str2str</code> 把流存成文件，是最直接的验电文方式——能看清到底有没有观测数据、间隔稳不稳：",
       "en": "Saving the stream to a file with RTKLIB’s <code>str2str</code> is the most direct way to inspect messages — you can see whether observation data is really there and whether the interval is steady:"
     },
-    "091_4db83b98": {
+    "096_4db83b98": {
       "zh": "更直观的办法是用 <strong>RTKLIB 的 strsvr</strong> 图形界面：把 Input 设成 NTRIP Client， 填好参数后下面会实时显示接收的字节数、电文类型和卫星数。能看到 1005 + 各系统 MSM 在滚动，就说明数据是健康的。",
       "en": "An easier read is <strong>RTKLIB’s strsvr</strong> GUI: set Input to NTRIP Client, fill in the parameters, and the panel below shows received bytes, message types and satellite count in real time. If you see 1005 plus the MSM sets for each constellation scrolling past, the data is healthy."
     },
-    "092_c2eb8ca9": {
+    "097_c2eb8ca9": {
       "zh": "第四步：流动站连上，看固定解",
       "en": "Step 4: connect a rover and check the fix"
     },
-    "093_2667b953": {
+    "098_2667b953": {
       "zh": "手簿或手机 App 里新建一个 NTRIP 配置：",
       "en": "Create a new NTRIP profile in your controller or phone app:"
     },
-    "094_77a49f2c": {
+    "099_77a49f2c": {
       "zh": "字段",
       "en": "Field"
     },
-    "095_321b9558": {
+    "100_321b9558": {
       "zh": "值",
       "en": "Value"
     },
-    "096_7efaed61": {
+    "101_7efaed61": {
       "zh": "你的挂载点",
       "en": "Your mountpoint"
     },
-    "097_15d95032": {
+    "102_15d95032": {
       "zh": "你自己添加的账号",
       "en": "The account you added"
     },
-    "098_bc7e87fe": {
+    "103_bc7e87fe": {
       "zh": "天线高",
       "en": "Antenna height"
     },
-    "099_2c84c6c8": {
+    "104_2c84c6c8": {
       "zh": "按你的杆高如实填写",
       "en": "Enter your actual pole height"
     },
-    "100_9a57d648": {
+    "105_9a57d648": {
       "zh": "连上后观察解状态：<span class=\"tag tag-warn\">Float</span> → <span class=\"tag tag-ok\">Fixed</span> 的过程通常在 5～30 秒。 如果 3 分钟还停在 Float，先确认基线和电文，再看下面这张表。",
       "en": "Once connected, watch the solution state: the step from <span class=\"tag tag-warn\">Float</span> to <span class=\"tag tag-ok\">Fixed</span> usually takes 5–30 seconds. If it is still Float after 3 minutes, confirm the baseline and messages first, then read the table below."
     },
-    "101_6a14cd9a": {
+    "106_6a14cd9a": {
       "zh": "现象",
       "en": "Symptom"
     },
-    "102_99c1f836": {
+    "107_99c1f836": {
       "zh": "基本可以确定的原因",
       "en": "What it almost certainly means"
     },
-    "103_40e1f3d4": {
+    "108_40e1f3d4": {
       "zh": "一直 Single",
       "en": "Always Single"
     },
-    "104_3082b430": {
+    "109_3082b430": {
       "zh": "没连上 Caster，或挂载点/账号错",
       "en": "Not connected to the Caster, or wrong mountpoint / account"
     },
-    "105_3fa931f9": {
+    "110_3fa931f9": {
       "zh": "连上但零字节",
       "en": "Connected but zero bytes"
     },
-    "106_74449892": {
+    "111_74449892": {
       "zh": "挂载点存在但没有源在推",
       "en": "The mountpoint exists but nothing is pushing to it"
     },
-    "107_cb4181da": {
+    "112_cb4181da": {
       "zh": "一直 Float",
       "en": "Always Float"
     },
-    "108_22ac589a": {
+    "113_22ac589a": {
       "zh": "缺 1005、缺对应星座观测，或基线太远",
       "en": "Missing 1005, missing observations for that constellation, or the baseline is too long"
     },
-    "109_537203f1": {
+    "114_537203f1": {
       "zh": "Fixed 但坐标跳",
       "en": "Fixed but the position jumps"
     },
-    "110_a40caab1": {
+    "115_a40caab1": {
       "zh": "基站坐标不准 / 天线晃动 / 多路径",
       "en": "Inaccurate base coordinates / antenna wobble / multipath"
     },
-    "111_eb86accd": {
+    "116_eb86accd": {
       "zh": "一分钟断一次",
       "en": "Drops every minute"
     },
-    "112_21e45b10": {
+    "117_21e45b10": {
       "zh": "基站侧 4G 不稳，或自动重连没开",
       "en": "Unstable 4G at the base, or auto reconnect is off"
     },
-    "113_d7ea9629": {
+    "118_d7ea9629": {
       "zh": "常用客户端",
       "en": "Common clients"
     },
-    "114_a72ef18d": {
+    "119_a72ef18d": {
       "zh": "工具",
       "en": "Tool"
     },
-    "115_e4b9d694": {
+    "120_e4b9d694": {
       "zh": "平台",
       "en": "Platform"
     },
-    "116_7c49c8f2": {
+    "121_7c49c8f2": {
       "zh": "用途",
       "en": "Use"
     },
-    "117_86111812": {
+    "122_86111812": {
       "zh": "最可靠的诊断工具，能看到电文明细",
       "en": "The most reliable diagnostic tool; shows message detail"
     },
-    "118_3e160a08": {
+    "123_3e160a08": {
       "zh": "把 NTRIP 流转发到串口给接收机",
       "en": "Forwards an NTRIP stream to a serial port for a receiver"
     },
-    "119_9475bebc": {
+    "124_9475bebc": {
       "zh": "手机直连蓝牙接收机做 RTK，现场快速验证",
       "en": "Phone connected over Bluetooth to a receiver for RTK; quick field verification"
     },
-    "120_76918bc6": {
+    "125_76918bc6": {
       "zh": "接收机自带 Web 界面",
       "en": "The receiver’s own web UI"
     },
-    "121_88d650dd": {
+    "126_88d650dd": {
       "zh": "浏览器",
       "en": "Browser"
     },
-    "122_4b4fe0d2": {
+    "127_4b4fe0d2": {
       "zh": "测绘型设备通常内置 NTRIP 客户端，最省事",
       "en": "Survey-grade devices usually have an NTRIP client built in — least effort"
     },
-    "123_b50ca6ad": {
+    "128_b50ca6ad": {
       "zh": "使用约定",
       "en": "Terms of use"
     },
-    "124_bb5eb841": {
+    "129_bb5eb841": {
       "zh": "<strong>只用于功能测试</strong>：验证链路、电文、客户端配置，不做生产用途。",
       "en": "<strong>Functional testing only</strong>: verifying links, messages and client configuration. Not for production."
     },
-    "125_47961b28": {
+    "130_47961b28": {
       "zh": "<strong>账号和挂载点自己加</strong>：后台只增不改不删。加错了换个名字重加一个即可，不用找人处理。",
       "en": "<strong>Add your own account and mountpoint</strong>: the admin is add-only, no edit or delete. If you get it wrong, add another under a new name — no need to ask anyone."
     },
-    "126_084acae0": {
+    "131_084acae0": {
       "zh": "<strong>数据库会不定期清空</strong>：所有账号、挂载点随时可能被重置成初始状态，<strong>数据不保证保留</strong>。别把测试跑在重要作业上。",
       "en": "<strong>The database is wiped periodically</strong>: all accounts and mountpoints can be reset to the initial state at any time, and <strong>data is not preserved</strong>. Do not run important work on it."
     },
-    "127_ab6202ee": {
+    "132_ab6202ee": {
       "zh": "<strong>服务器可能停机</strong>：这台机器由我个人出钱维持，欠费时会停。连不上就是这种情况，邮件说一声即可。",
       "en": "<strong>The server may be suspended</strong>: I pay for this machine personally, and it stops when the bill is unpaid. If you cannot connect, that is likely why — a short email is enough."
     },
-    "128_166b2c95": {
+    "133_166b2c95": {
       "zh": "<strong>不保证可用性</strong>：可能随时重启、限流或关闭，不要用在依赖连续性的作业上。",
       "en": "<strong>No availability guarantee</strong>: it may restart, rate-limit or shut down at any time. Do not use it for work that depends on continuity."
     },
-    "129_41a27088": {
+    "134_41a27088": {
       "zh": "<strong>不做数据留存</strong>：流转发即走，不落盘、不分析、不转售。",
       "en": "<strong>No data retention</strong>: streams are forwarded and gone — not stored, not analysed, not resold."
     },
-    "130_e5b7fc45": {
+    "135_e5b7fc45": {
       "zh": "<strong>禁止滥用</strong>：不要用它做大规模转播、压测或对外提供商业服务。",
       "en": "<strong>No abuse</strong>: do not use it for large-scale relaying, load testing, or providing a commercial service to others."
     },
-    "131_c5fef6f0": {
+    "136_c5fef6f0": {
       "zh": "<strong>坐标自负</strong>：测试数据的精度与正确性由你自己的基站决定。",
       "en": "<strong>Coordinates are your responsibility</strong>: the accuracy and correctness of test data depend entirely on your own base station."
     },
-    "132_b9e11e47": {
+    "137_b9e11e47": {
       "zh": "<b>想让你的站点出现在地图上？</b>只要你在 2rtk.net 上加好基准站，它会自动出现在 <a href=\"/\">基准站地图</a> 的 2RTK 数据源里，每 6 小时同步一次，不用额外申请。",
       "en": "<b>Want your station to appear on the map?</b> As soon as you set up a base station on 2rtk.net it shows up in the 2RTK source of the <a href=\"/\">base station map</a>, synced every 6 hours. No extra application needed."
     },
-    "133_248d5cd9": {
+    "138_248d5cd9": {
       "zh": "把这个环境换成你自己的",
       "en": "Moving this to your own environment"
     },
-    "134_640f5694": {
+    "139_640f5694": {
       "zh": "测试通过之后，把同一套配置搬到自己的 Caster 上，只需要改地址和密码。",
       "en": "Once it all works, move the same configuration onto your own Caster — only the address and password change."
     },
-    "135_fee9c90b": {
+    "140_fee9c90b": {
       "zh": "<a href=\"/rtk-base/\">→ RTK 基站搭建</a> &nbsp;·&nbsp; <a href=\"/caster/\">→ NTRIP Caster 搭建</a>",
       "en": "<a href=\"/rtk-base/\">→ RTK base station setup</a> &nbsp;·&nbsp; <a href=\"/caster/\">→ NTRIP Caster setup</a>"
     }
+  },
+  "extras": {
+    "shell · NTRIP 2.0 查源表": "shell · sourcetable via NTRIP 2.0",
+    "shell · 拉取源表": "shell · pull the sourcetable",
+    "shell · 串口推到测试 Caster": "shell · push from serial to the test caster",
+    "shell · 拉 60 秒存成 RTCM 文件": "shell · pull 60 s into an RTCM file",
+    "# 拉 60 秒，存成 rtcm3 文件": "# pull for 60 s into an rtcm3 file",
+    "# 用 RTKLIB 的 rtkconv 转成 RINEX 看观测值": "# convert to RINEX with RTKLIB's rtkconv",
+    "用户名:密码": "user:pass",
+    "你的挂载点": "YOURMOUNT",
+    "自助注册 · 无需申请": "Self-service sign-up, no approval",
+    "免费测试服务": "Free test service",
+    "仅限测试": "Test only"
   }
 }

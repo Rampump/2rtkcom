@@ -115,7 +115,7 @@
         <div class="label">Backend</div>
         <h3>后台管理页面</h3>
         <p>任何人都可以访问，自己添加挂载点和用户。</p>
-        <p style="margin-top:8px">默认账号：<code>admin</code> / <code>admin1234</code>——公开的公共账号，谁都能用，登录后请自己新建一个用户和一个挂载点，别直接拿它去推流（定期清库会一起清掉）。</p>
+        <p style="margin-top:8px">默认账号：<code>admin</code> / <code>admin123</code>——默认管理员账号，谁都能用，登录后请自己新建一个用户和一个挂载点。别作为生产环境使用（服务器定期清理可能会清掉数据）。</p>
         <p style="margin-top:12px">
           <a href="http://2rtk.net:5757/" target="_blank" rel="noopener">→ http://2rtk.net:5757/</a>
         </p>
@@ -149,10 +149,20 @@
         <div class="kv-row"><dt>Web 管理端口</dt><dd><a href="http://2rtk.net:5757/" target="_blank" rel="noopener">2rtk.net:5757</a>（自助注册）</dd></div>
         <div class="kv-row"><dt>协议</dt><dd>NTRIP 2.0（兼容 NTRIP 1.0 源推送）</dd></div>
         <div class="kv-row"><dt>挂载点</dt><dd>自己添加，格式如 TEST01</dd></div>
-        <div class="kv-row"><dt>用户名 / 密码</dt><dd>后台默认 <code>admin</code> / <code>admin1234</code>，登录后自己新建用户与挂载点</dd></div>
+        <div class="kv-row"><dt>用户名 / 密码</dt><dd>后台默认 <code>admin</code> / <code>admin123</code>，登录后自己新建用户与挂载点</dd></div>
+        <div class="kv-row"><dt>拉流认证</dt><dd><span class="tag tag-ok">已关闭</span> Client 端不校验用户名 / 密码，填任意字符都能过</dd></div>
         <div class="kv-row"><dt>数据保留</dt><dd>不落盘，仅实时转发</dd></div>
         <div class="kv-row"><dt>服务状态</dt><dd><span class="tag tag-ok">运行中</span> 不定期清库重置</dd></div>
       </dl>
+
+      <div class="tip">
+        <p><b>拉流的账号随便填。</b>这台测试服的 <strong>Client（拉流）端已经关闭用户名 / 密码验证</strong>：
+        手簿、App、RTKLIB 里的用户名和密码填什么都行，随便敲几个字符就能过。
+        唯一的要求是请求里要带鉴权头——很多软件把用户名密码都清空就等于不发鉴权头，
+        服务端会回 <code>401 Missing authorization</code>，看起来像密码错了，其实是缺这一行。
+        所以拉流连不上时，先查地址、端口、挂载点有没有写错，再确认鉴权头有没有发出去。
+        推流（Source）一侧请仍然使用你自己新建的账号。</p>
+      </div>
 
       <div class="note">
         <p>这台测试 Caster 是直接按 <a href="/caster/">Caster 搭建教程</a> 装在一台普通云服务器上的，
@@ -256,17 +266,29 @@
 
       <h2 id="check">第二步：查源表，确认流已上线</h2>
       <p>
-        Caster 的源表（sourcetable）就是「当前有哪些流」的清单。用浏览器打开，或者用 curl：
+        源表（sourcetable）就是 Caster 对外公布的「当前有哪些流」清单，一条 <code>STR</code> 行对应一个挂载点。
+        NTRIP 1.0 的状态行 <code>SOURCETABLE 200 OK</code> 不是标准 HTTP，curl 必须加 <code>--http0.9</code>；
+        不加会报 <code>curl: (1) Received HTTP/0.9 when not allowed</code>，那是 curl 的解析限制，不是服务的问题。
       </p>
       <div class="code-block">
-        <div class="code-head"><span>shell · 拉取源表并筛选自己的挂载点</span></div>
-        <pre><span class="cmt"># 整张源表</span>
-curl -s http://2rtk.net:2101/
+        <div class="code-head"><span>shell · 拉取源表</span></div>
+        <pre>curl --http0.9 -s http://2rtk.net:2101/
 
-<span class="cmt"># 只看你的挂载点（把 MOUNT 换成实际名字）</span>
-curl -s http://2rtk.net:2101/ | grep -i "STR;MOUNT"</pre>
+curl --http0.9 -s http://2rtk.net:2101/ | grep -i '^STR;2RTK;'</pre>
       </div>
-      <p>能看到 <code>STR;你的挂载点;…</code> 这一行，说明 Caster 已经收到并登记了你的流。看不到的话，按这个顺序排查：</p>
+      <p>
+        第一行打印整张表；第二行只看自己的挂载点，把 <code>2RTK</code> 换成你在后台添加的名字。
+        能看到 <code>STR;你的挂载点;…</code> 这一行，说明 Caster 已经收到并登记了这条流。
+      </p>
+      <p>
+        也可以用 NTRIP 2.0 请求，服务端回的是标准 <code>HTTP/1.1 200 OK</code>，同样能筛：
+      </p>
+      <div class="code-block">
+        <div class="code-head"><span>shell · NTRIP 2.0 查源表</span></div>
+        <pre>curl -s -H 'Ntrip-Version: Ntrip/2.0' -H 'User-Agent: NTRIP-Client/2.0' \
+     http://2rtk.net:2101/sourcetable | grep -i '^STR;'</pre>
+      </div>
+      <p>表里看不到自己的挂载点，按这个顺序排查：</p>
       <ol>
         <li>接收机推送状态是不是「已连接 / 发送中」。</li>
         <li>挂载点名是否和你在后台添加的完全一致（大小写、有没有多余空格）。</li>

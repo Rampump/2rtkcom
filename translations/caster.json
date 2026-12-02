@@ -207,7 +207,7 @@
     },
     "051_6cbb7335": {
       "zh": "端口",
-      "en": "Ports"
+      "en": "Port"
     },
     "052_f854a31d": {
       "zh": "云厂商的安全组里要单独放行",
@@ -1029,377 +1029,341 @@
       "zh": "Caster 地址",
       "en": "Caster address"
     },
-    "257_6cbb7335": {
+    "257_4d78216c": {
+      "zh": "你 Caster 服务器的公网 IP 或域名（第 6 步基站填的同一个）",
+      "en": "Your Caster server&rsquo;s public IP or domain (the same one you entered for the base in step 6)"
+    },
+    "258_6cbb7335": {
       "zh": "端口",
       "en": "Port"
     },
-    "258_8517da78": {
+    "259_8517da78": {
       "zh": "挂载点",
       "en": "Mountpoint"
     },
-    "259_7e7cb84c": {
+    "260_7e7cb84c": {
       "zh": "用户名 / 密码",
       "en": "Username / password"
     },
-    "260_f3393467": {
+    "261_f3393467": {
       "zh": "网页上建的用户账号（NTRIP 2.0）",
       "en": "The user account created in the web UI (NTRIP 2.0)"
     },
-    "261_f7391102": {
+    "262_f7391102": {
       "zh": "NTRIP 版本",
       "en": "NTRIP version"
     },
-    "262_89b3e8ed": {
+    "263_89b3e8ed": {
       "zh": "优先选 2.0；老设备只有 1.0 时改用挂载点密码",
       "en": "Prefer 2.0; only use the mountpoint password when the device is 1.0-only"
     },
-    "263_6d2f13d5": {
+    "264_8e0b7bca": {
+      "zh": "地址填的是<strong>你自己那台服务器</strong>的 IP 或域名，不是教程里随便写的示例域名——填错了要么连不上，要么连到别人的 Caster 上。",
+      "en": "Enter the IP or domain of <strong>your own server</strong>, not a placeholder domain copied from a tutorial &mdash; get it wrong and you either fail to connect or end up on somebody else&rsquo;s Caster."
+    },
+    "265_6d2f13d5": {
       "zh": "认证方式跟版本绑死，选错了就会一直 401：",
       "en": "Authentication is tied to the version — choose wrongly and you get 401 forever:"
     },
-    "264_4ff2c9c1": {
+    "266_4ff2c9c1": {
       "zh": "客户端支持的版本",
       "en": "Client support"
     },
-    "265_1a4fbbd2": {
+    "267_1a4fbbd2": {
       "zh": "要填什么",
       "en": "What to enter"
     },
-    "266_2b96bdcf": {
+    "268_2b96bdcf": {
       "zh": "用户名 + 用户密码（挂载点密码在这里不起作用）",
       "en": "Username + user password (the mountpoint password does nothing here)"
     },
-    "267_2d077218": {
+    "269_2d077218": {
       "zh": "挂载点密码，用户名随便填或留空",
       "en": "The mountpoint password; username can be anything or empty"
     },
-    "268_0a2c8999": {
+    "270_0a2c8999": {
       "zh": "<b>只支持 Basic，Digest 已经整个移除。</b>早期版本留过 Digest 实现但从没真正校验过 nonce， 现在收到 Digest 请求会回 401 并只声明 Basic。如果你的客户端被设成 Digest 认证，会连不上，改成 Basic 或换 NTRIP 2.0。",
       "en": "<b>Basic only — Digest has been removed entirely.</b> An early version had a Digest implementation that never actually validated the nonce, so Digest requests now get a 401 declaring Basic only. If your client is set to Digest it will not connect; switch it to Basic or to NTRIP 2.0."
     },
-    "269_65cd3068": {
+    "271_65cd3068": {
       "zh": "连上后先收到 <code>ICY 200 OK</code>（1.0）或 <code>HTTP/1.1 200 OK</code>（2.0），紧接着就是一串二进制 RTCM。 能连但久久不出固定解，八成是电文不匹配——去<a href=\"#info\">实时数据</a>点开这个站， 看 STR 行里的电文列表有没有你接收机需要的类型，再看卫星信噪比是不是整体偏低。",
       "en": "Once connected you first receive <code>ICY 200 OK</code> (1.0) or <code>HTTP/1.1 200 OK</code> (2.0), immediately followed by binary RTCM. If it connects but never fixes, the messages almost certainly do not match — open the station under <a href=\"#info\">Live Data</a>, check whether the STR message list contains the types your receiver needs, and look at whether the satellite C/N0 is uniformly low."
     },
-    "270_73f2518c": {
+    "272_73f2518c": {
       "zh": "升级、备份与回滚",
       "en": "Upgrades, backups and rollback"
     },
-    "271_65cc6af5": {
+    "273_65cc6af5": {
       "zh": "<strong>在源码目录里跑，不要在 <code>/opt/2rtk</code> 里跑。</strong><code>/opt/2rtk/update.sh</code> 是安装时留下的一份旧拷贝，永远不自我更新。",
       "en": "<strong>Run it from the source directory, not from <code>/opt/2rtk</code>.</strong> The <code>/opt/2rtk/update.sh</code> there is a stale copy left by the installer and never updates itself."
     },
-    "272_8b2c3e20": {
+    "274_8b2c3e20": {
       "zh": "<code>update.sh</code> 会自动判断你是一键脚本装的还是 Docker 装的，然后：",
       "en": "<code>update.sh</code> detects whether you installed by script or with Docker, then:"
     },
-    "273_0a270edc": {
+    "275_0a270edc": {
       "zh": "备份 <code>config.ini</code> 和数据库；",
       "en": "Backs up <code>config.ini</code> and the database;"
     },
-    "274_ebfb8b5b": {
+    "276_ebfb8b5b": {
       "zh": "找到真正在跑的那个 systemd 服务（哪怕你改过单元名），<code>stop</code> 掉，25 秒还没停就 <code>SIGKILL</code>；",
       "en": "Finds the systemd service actually running (even if you renamed the unit), <code>stop</code>s it, and <code>SIGKILL</code>s if it is still alive after 25 seconds;"
     },
-    "275_7c88738b": {
+    "277_7c88738b": {
       "zh": "顺手杀掉手工 <code>python main.py</code> 起的野进程，等 2101 / 5757 真的空出来；",
       "en": "Kills any stray manual <code>python main.py</code> process and waits until 2101 / 5757 are genuinely free;"
     },
-    "276_18a652ae": {
+    "278_18a652ae": {
       "zh": "替换代码 → 起服务 → 健康检查；失败就用备份回滚。",
       "en": "Replaces the code → starts the service → health-checks; rolls back from the backup on failure."
     },
-    "277_e91d9821": {
+    "279_e91d9821": {
       "zh": "Docker 部署同理：先 <code>stop</code> 再 <code>rm -f</code> 再 <code>up -d --force-recreate</code>。跳过删除这一步，就会出现 <code>container name is already in use</code>，或者旧容器继续占着 2101/5757。",
       "en": "Docker is the same idea: <code>stop</code>, then <code>rm -f</code>, then <code>up -d --force-recreate</code>. Skip the removal and you get <code>container name is already in use</code>, or the old container keeps holding 2101/5757."
     },
-    "278_0ca2805f": {
+    "280_0ca2805f": {
       "zh": "源码目录删了也能救——临时拉一份新的再跑：",
       "en": "Even if you deleted the source directory you can recover — pull a fresh copy and run it again:"
     },
-    "279_549bcd1c": {
+    "281_549bcd1c": {
       "zh": "备份只要两个文件",
       "en": "A backup is just two files"
     },
-    "280_49deaf7d": {
+    "282_49deaf7d": {
       "zh": "文件",
       "en": "File"
     },
-    "281_163aec91": {
+    "283_163aec91": {
       "zh": "内容",
       "en": "Contents"
     },
-    "282_df9d6e79": {
+    "284_df9d6e79": {
       "zh": "端口、管理员口令、密钥、各类参数",
       "en": "Ports, admin password, keys, every parameter"
     },
-    "283_65d3814e": {
+    "285_65d3814e": {
       "zh": "全部用户、挂载点、密码哈希",
       "en": "All users, mountpoints, password hashes"
     },
-    "284_98678d70": {
+    "286_98678d70": {
       "zh": "这两个拷走，换台机器重装一遍再放回去，账号和挂载点原样还在。日志不用备。",
       "en": "Copy those two, reinstall on another machine, put them back, and every account and mountpoint is exactly as it was. Logs need no backup."
     },
-    "285_72554c98": {
+    "287_72554c98": {
       "zh": "安全清单",
       "en": "Security checklist"
     },
-    "286_d60da8f4": {
+    "288_d60da8f4": {
       "zh": "<strong>改掉 admin 默认密码</strong>——文档里公开写着的口令，等于没有。",
       "en": "<strong>Change the default admin password</strong> — a password published in documentation is no password at all."
     },
-    "287_e460f580": {
+    "289_e460f580": {
       "zh": "<strong>只开两个端口</strong>：2101 给 NTRIP，5757 给管理。SSH 别和面板一起暴露在 0.0.0.0。",
       "en": "<strong>Open only two ports</strong>: 2101 for NTRIP, 5757 for administration. Never expose SSH alongside the panel on 0.0.0.0."
     },
-    "288_978950ef": {
+    "290_978950ef": {
       "zh": "<strong>管理端口不要裸奔公网</strong>：用 Nginx 反代到 443 加 HTTPS，再套一层 Basic 认证或限制来源 IP。",
       "en": "<strong>Do not leave the admin port bare on the internet</strong>: reverse-proxy it through Nginx to 443 with HTTPS, then add Basic auth or an IP allow-list."
     },
-    "289_12564fd4": {
+    "291_12564fd4": {
       "zh": "<strong>一个客户一个账号</strong>：停服务时只停一个人，不用改全局密码。",
       "en": "<strong>One account per customer</strong>: suspending someone means stopping one account, not rotating a global password."
     },
-    "290_20cbecd1": {
+    "292_20cbecd1": {
       "zh": "<strong>收紧拉流范围</strong>：多客户多基站时，把 <code>download_enforce_user_binding</code> 打开，只允许拉自己绑定的点。",
       "en": "<strong>Tighten pull scope</strong>: with several customers and base stations, enable <code>download_enforce_user_binding</code> so each account can only pull the mountpoints it is bound to."
     },
-    "291_ad48abfb": {
+    "293_ad48abfb": {
       "zh": "<strong>登录限流保持默认</strong>：5 次失败锁 300 秒，别为了省事关掉。",
       "en": "<strong>Keep login rate limiting at defaults</strong>: 5 failures, 300-second lock. Do not disable it to save trouble."
     },
-    "292_a11898b6": {
+    "294_a11898b6": {
       "zh": "<strong>盯住 <code>/health</code></strong>：定时 curl 一下，非 200 就告警。",
       "en": "<strong>Watch <code>/health</code></strong>: curl it on a schedule and alert on anything that is not 200."
     },
-    "293_0a58e126": {
+    "295_0a58e126": {
       "zh": "<b>套了反向代理记得改两个开关：</b><code>[security] trust_proxy_headers = true</code> 才会信任 <code>X-Forwarded-For</code>（否则日志里全是 127.0.0.1）；上了 HTTPS 再开 <code>session_cookie_secure = true</code>。 另外 <code>[websocket] cors_allowed_origins</code> 跨域时写死白名单，不要用 <code>*</code>。",
       "en": "<b>Two switches to remember behind a reverse proxy:</b> <code>[security] trust_proxy_headers = true</code> so <code>X-Forwarded-For</code> is trusted (otherwise every log entry reads 127.0.0.1); and once on HTTPS, <code>session_cookie_secure = true</code>. Also pin <code>[websocket] cors_allowed_origins</code> to an explicit allow-list — never <code>*</code>."
     },
-    "294_60ed63d1": {
+    "296_60ed63d1": {
       "zh": "排错对照表",
       "en": "Troubleshooting table"
     },
-    "295_6a14cd9a": {
+    "297_6a14cd9a": {
       "zh": "现象",
       "en": "Symptom"
     },
-    "296_0fe5704f": {
+    "298_0fe5704f": {
       "zh": "最可能的原因",
       "en": "Most likely cause"
     },
-    "297_9263e46a": {
+    "299_9263e46a": {
       "zh": "处理",
       "en": "Fix"
     },
-    "298_4a8da300": {
+    "300_4a8da300": {
       "zh": "安装脚本直接退出",
       "en": "Install script exits immediately"
     },
-    "299_4b044788": {
+    "301_4b044788": {
       "zh": "系统版本低于 Debian 11 / Ubuntu 22.04",
       "en": "OS older than Debian 11 / Ubuntu 22.04"
     },
-    "300_ee3eee67": {
+    "302_ee3eee67": {
       "zh": "换系统，Python 3.9 是硬要求",
       "en": "Change OS; Python 3.9 is a hard requirement"
     },
-    "301_708b7b67": {
+    "303_708b7b67": {
       "zh": "<code>systemctl status 2rtk</code> 一直 restart",
       "en": "<code>systemctl status 2rtk</code> keeps restarting"
     },
-    "302_ee219349": {
+    "304_ee219349": {
       "zh": "依赖没装进 venv",
       "en": "Dependencies not installed into the venv"
     },
-    "303_a7e6a8c0": {
+    "305_a7e6a8c0": {
       "zh": "<code>journalctl -u 2rtk -n 50</code> 看报错，再 <code>/opt/2rtk/venv/bin/pip install -r requirements.txt</code>",
       "en": "Read the error with <code>journalctl -u 2rtk -n 50</code>, then <code>/opt/2rtk/venv/bin/pip install -r requirements.txt</code>"
     },
-    "304_f4e29085": {
+    "306_f4e29085": {
       "zh": "5757 打不开",
       "en": "Port 5757 unreachable"
     },
-    "305_ab2024fc": {
+    "307_ab2024fc": {
       "zh": "只在本机监听 / 安全组没开 / Nginx 没起",
       "en": "Listening on localhost only / security group closed / Nginx down"
     },
-    "306_0c7cff0f": {
+    "308_0c7cff0f": {
       "zh": "先 <code>ss -tlnp | grep :5757</code> 确认监听，再查安全组",
       "en": "Confirm with <code>ss -tlnp | grep :5757</code>, then check the security group"
     },
-    "307_72cc5e68": {
+    "309_72cc5e68": {
       "zh": "2101 连不上",
       "en": "Port 2101 unreachable"
     },
-    "308_bd8c64e6": {
+    "310_bd8c64e6": {
       "zh": "云厂商安全组没放行",
       "en": "Cloud security group does not allow it"
     },
-    "309_8c23c36a": {
+    "311_8c23c36a": {
       "zh": "控制台单独加 2101/tcp，ufw 只是本机一层",
       "en": "Add 2101/tcp in the console — ufw is only the local layer"
     },
-    "310_e42723d1": {
+    "312_e42723d1": {
       "zh": "旧进程或另一个服务占了端口",
       "en": "A stale process or another service holds the port"
     },
-    "311_09c30c8a": {
+    "313_09c30c8a": {
       "zh": "<code>sudo fuser -k 2101/tcp</code>，或改 <code>[ntrip] port</code>",
       "en": "<code>sudo fuser -k 2101/tcp</code>, or change <code>[ntrip] port</code>"
     },
-    "312_78bebed2": {
+    "314_78bebed2": {
       "zh": "两个面板只能开一个",
       "en": "Only one panel can run"
     },
-    "313_e21fdfdc": {
+    "315_e21fdfdc": {
       "zh": "2RTK Server 和 Caster 都用了 5757",
       "en": "2RTK Server and the Caster both use 5757"
     },
-    "314_2adcbc01": {
+    "316_2adcbc01": {
       "zh": "改其中一个的 <code>[web] port</code>",
       "en": "Change one of the <code>[web] port</code> values"
     },
-    "315_dbe78cb5": {
+    "317_dbe78cb5": {
       "zh": "基站推流被拒",
       "en": "Base push rejected"
     },
-    "316_ce67f8e3": {
+    "318_ce67f8e3": {
       "zh": "挂载点没建 / 名字大小写不一致 / 密码错",
       "en": "Mountpoint missing / name case mismatch / wrong password"
     },
-    "317_42fc314b": {
+    "319_42fc314b": {
       "zh": "看日志的拒绝原因，挂载点要先在网页上建好",
       "en": "Read the rejection reason in the log; create the mountpoint in the UI first"
     },
-    "318_ed4d99c2": {
+    "320_ed4d99c2": {
       "zh": "流动站 401",
       "en": "Rover gets 401"
     },
-    "319_54340e35": {
+    "321_54340e35": {
       "zh": "客户端选了 Digest / 用户名密码填了挂载点密码",
       "en": "Client set to Digest, or the mountpoint password was used as the user password"
     },
-    "320_a636e566": {
+    "322_a636e566": {
       "zh": "改 Basic 或切 NTRIP 2.0，账号用网页建的用户",
       "en": "Switch to Basic or NTRIP 2.0, and use the account created in the UI"
     },
-    "321_d8dae738": {
+    "323_d8dae738": {
       "zh": "能连上但收不到数据",
       "en": "Connects but receives no data"
     },
-    "322_3cf0b459": {
+    "324_3cf0b459": {
       "zh": "该挂载点没有源在线",
       "en": "No source online for that mountpoint"
     },
-    "323_39673705": {
+    "325_39673705": {
       "zh": "首页看 Mount Point Details 是否 online",
       "en": "Check whether Mount Point Details shows online"
     },
-    "324_0af4b502": {
+    "326_0af4b502": {
       "zh": "源表里位置是错的",
       "en": "Sourcetable position is wrong"
     },
-    "325_b24441cf": {
+    "327_b24441cf": {
       "zh": "流里没有 1005/1006，用了模板默认经纬度",
       "en": "The stream has no 1005/1006, so the template default coordinates are used"
     },
-    "326_5cae6c11": {
+    "328_5cae6c11": {
       "zh": "基站端打开 1005/1006 输出，或改 <code>[caster]</code> 经纬度",
       "en": "Enable 1005/1006 output at the base, or edit the <code>[caster]</code> coordinates"
     },
-    "327_87026107": {
+    "329_87026107": {
       "zh": "升级后起不来",
       "en": "Will not start after upgrading"
     },
-    "328_5717f163": {
+    "330_5717f163": {
       "zh": "旧实例还占着端口",
       "en": "The old instance still holds the port"
     },
-    "329_4d1f5a0a": {
+    "331_4d1f5a0a": {
       "zh": "用 <code>update.sh</code> 升，别手动 <code>git pull</code> 后只 restart",
       "en": "Upgrade with <code>update.sh</code>, not a manual <code>git pull</code> plus restart"
     },
-    "330_6b052abd": {
+    "332_6b052abd": {
       "zh": "Docker 报 name already in use",
       "en": "Docker says name already in use"
     },
-    "331_5340c2b3": {
+    "333_5340c2b3": {
       "zh": "同名容器还在",
       "en": "A container with that name still exists"
     },
-    "332_75e16b2d": {
+    "334_75e16b2d": {
       "zh": "<code>docker rm -f ntrip-caster</code> 再 <code>run</code>",
       "en": "<code>docker rm -f ntrip-caster</code>, then <code>run</code> again"
     },
-    "333_907a5f96": {
+    "335_907a5f96": {
       "zh": "时间戳乱、解算异常",
       "en": "Timestamps scrambled, solutions abnormal"
     },
-    "334_7f78ac6a": {
+    "336_7f78ac6a": {
       "zh": "服务器时间漂移",
       "en": "Server clock drift"
     },
-    "335_72599bf4": {
+    "337_72599bf4": {
       "zh": "开 <code>systemd-timesyncd</code> 或 chrony 校时",
       "en": "Enable <code>systemd-timesyncd</code> or chrony"
     },
-    "336_be8b9f09": {
+    "338_be8b9f09": {
       "zh": "基站侧还没弄好？",
       "en": "Base side not sorted out yet?"
     },
-    "337_b419e70e": {
+    "339_b419e70e": {
       "zh": "Caster 只是中转，流从哪来要看基站。用 Armbian 盒子 + RTK 模块在家搭一台，或者先拿本站测试服务器验证流动站配置。",
       "en": "The Caster only relays — where the stream comes from is the base station’s job. Build one at home with an Armbian box plus an RTK module, or verify your rover configuration against the test server on this site first."
     },
-    "338_4c7c45eb": {
+    "340_4c7c45eb": {
       "zh": "<a href=\"/rtk-base/\">→ RTK 基站搭建</a> · <a href=\"/test-caster/\">→ 免费 NTRIP Caster 测试服务器</a>",
       "en": "<a href=\"/rtk-base/\">→ RTK base station setup</a> · <a href=\"/test-caster/\">→ Free NTRIP Caster test server</a>"
     }
-  },
-  "title_en": "Build an NTRIP Caster: install 2RTK NTRIP Caster on a VPS, step by step | 2RTK",
-  "desc_en": "Stand up your own NTRIP Caster from scratch on a VPS with the open-source 2RTK NTRIP Caster (Python, web admin, Apache-2.0): server sizing, port and security-group setup, three install methods, first login, admin password, users, mountpoints, pushing from a base station, reading the sourcetable, rover connection, upgrades, backups, a security checklist and a troubleshooting table.",
-  "extras": {
-    "服务端教程": "Server guide",
-    "不想自建，点此去使用测试服务器": "No self-hosting? Use the test server instead",
-    "Server（源）": "Server (source)",
-    "基站侧，主动推": "base side, pushes",
-    "占用 1 个上行连接": "uses 1 uplink",
-    "Caster（中枢）": "Caster (hub)",
-    "收 1 份，发 N 份": "receives 1, sends N",
-    "鉴权 + 源表": "auth + sourcetable",
-    "Client（流动站）": "Client (rover)",
-    "主动拉": "pulls",
-    "按挂载点选流": "picks a stream by mountpoint",
-    "shell · 国内服务器（GitCode）": "shell · server in mainland China (GitCode)",
-    "shell · 海外服务器（GitHub）": "shell · overseas server (GitHub)",
-    "shell · Docker 快速试跑": "shell · quick Docker trial",
-    "shell · 带持久化": "shell · with persistence",
-    "shell · 源码运行": "shell · run from source",
-    "shell · 自检": "shell · self-check",
-    "shell · 中继测试": "shell · relay test",
-    "# 国内（腾讯云镜像，免登录）": "# mainland China (Tencent Cloud mirror, no login)",
-    "# 海外（Docker Hub）": "# overseas (Docker Hub)",
-    "# 先把配置模板抠出来": "# first extract the config template",
-    "# 然后改掉里面的 admin 密码": "# then change the admin password inside it",
-    "# 服务在跑没": "# is the service running",
-    "# 两个端口有没有在听": "# are both ports listening",
-    "# 期望 {\"status\":\"ok\",\"version\":\"2.3.4\",...}": "# expected {\"status\":\"ok\",\"version\":\"2.3.4\",...}",
-    "# 从公共源拉一路，转推到自己的 Caster": "# pull one public stream and relay it into your own Caster",
-    "shell · 读源表": "shell · read the sourcetable",
-    "http://你的域名:2101/": "http://YOUR-DOMAIN:2101/",
-    "SOURCETABLE 的实际返回（未在线挂载点不会出现）": "An actual SOURCETABLE response (offline mountpoints do not appear)",
-    "shell · 升级": "shell · upgrade",
-    "# 当初 clone 的目录": "# the directory you originally cloned into",
-    "# 先把 update.sh 自己更新到最新": "# first bring update.sh itself up to date",
-    "shell · 强制更新 / 指定源": "shell · force update / pick the source",
-    "# 不比版本，直接更": "# skip the version check, update directly",
-    "# 源码模式走 GitHub": "# source mode via GitHub",
-    "# 源码模式走 GitCode": "# source mode via GitCode",
-    "# Docker 模式走腾讯云镜像": "# Docker mode via the Tencent Cloud mirror",
-    "shell · 没有源码目录": "shell · no source directory",
-    "你的域名": "YOUR-DOMAIN",
-    "挂载点密码": "MOUNTPOINT_PASSWORD"
   }
 }

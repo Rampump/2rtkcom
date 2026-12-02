@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Free NTRIP Caster test server: self-service mountpoints, 2rtk.net:2101 | 2RTK</title>
-  <meta name="description" content="A free NTRIP Caster test server run by 2RTK, for verifying RTK base station pushing and rover pulling. No application needed: add your own username and mountpoint in the web admin (add-only, no edit or delete). Push with 2RTK_NTRIPserver by filling in the Caster address. Includes connection parameters, registration steps, self-check commands and a troubleshooting table. Testing only, not for production." />
+  <title>免费 NTRIP Caster 测试服务器：自助注册挂载点，2rtk.net:2101 | 2RTK</title>
+  <meta name="description" content="2RTK 自建的免费 NTRIP Caster 测试服务器，用于验证 RTK 基站推流与流动站拉流配置。无需申请，直接在 Web 后台自己添加用户名和挂载点（只能新增，不能修改删除）。推流用 2RTK_NTRIPserver 填一下 Caster 地址即可，含连接参数、注册步骤、自检命令与排查表。仅用于测试，不要用于生产。" />
   <meta name="keywords" content="免费NTRIP Caster,NTRIP测试服务器,NTRIP Caster 测试,自助注册挂载点,RTK测试,2rtk.net 2101,RTCM推流测试" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
@@ -16,8 +16,8 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="2RTK" />
-  <meta property="og:title" content="Free NTRIP Caster test server: self-service mountpoints, 2rtk.net:2101 | 2RTK" />
-  <meta property="og:description" content="A free NTRIP Caster test server run by 2RTK, for verifying RTK base station pushing and rover pulling. No application needed: add your own username and mountpoint in the web admin (add-only, no edit or delete). Push with 2RTK_NTRIPserver by filling in the Caster address. Includes connection parameters, registration steps, self-check commands and a troubleshooting table. Testing only, not for production." />
+  <meta property="og:title" content="免费 NTRIP Caster 测试服务器：自助注册挂载点" />
+  <meta property="og:description" content="无需申请，自己上去添加用户名和挂载点即可。验证基站推流与流动站拉流的最小可用环境。" />
   <meta property="og:url" content="__SITE_ORIGIN__/test-caster/en/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="en_US" />
@@ -67,8 +67,8 @@
     <nav class="nav" aria-label="Site navigation">
       <a href="/">Home</a>
       <a href="/what-is-rtk/en/">What is RTK</a>
-      <a href="/rtk-base/">Base setup</a>
-      <a href="/caster/">Caster setup</a>
+      <a href="/rtk-base/en/">Base setup</a>
+      <a href="/caster/en/">Caster setup</a>
       <a href="/about/en/">About</a>
       <a href="/test-caster/en/" class="is-current" aria-current="page">Test server</a>
       <button id="langSwitch" class="lang-switch" type="button">中文</button>
@@ -78,16 +78,16 @@
 
 <main class="wrap">
   <div class="hero">
-    <span class="eyebrow">Free test service</span>
+    <span class="eyebrow">免费测试服务</span>
     <h1>NTRIP Caster test server</h1>
     <p class="lead">This is an NTRIP Caster I run myself, using the <a href="/caster/">open-source project described on this page</a>, opened up as a public test environment. Before you go live, use it to verify the two most critical links: whether your base station can push, and whether your rover can pull. No server to buy, no domain to configure.</p>
     <p class="lead" style="margin-top:10px"><strong>No application needed.</strong> The admin page is open to anyone — <strong>you add the username and mountpoint yourself</strong>.</p>
     <p><a class="cta" href="http://2rtk.net:5757/" target="_blank" rel="noopener"> <span class="cta-arrow">→</span> Open the admin, add your account and mountpoint </a></p>
     <div class="chips">
-      <span class="chip">Self-service · no application</span>
+      <span class="chip">自助注册 · 无需申请</span>
       <span class="chip">2rtk.net:2101</span>
       <span class="chip">NTRIP 2.0</span>
-      <span class="chip">Testing only</span>
+      <span class="chip">仅限测试</span>
     </div>
   </div>
 
@@ -103,7 +103,8 @@
       <div class="next-up" style="margin-top:18px">
         <div class="label">Backend</div>
         <h3>Admin page</h3>
-        <p>Anyone can open it and add mountpoints and users. The default login is pre-set on the server.</p>
+        <p>Anyone can open it and add mountpoints and users.</p>
+        <p style="margin-top:8px">Default account: <code>admin</code> / <code>admin1234</code> &mdash; a public, shared login. Once you are in, create your own user and mountpoint instead of pushing with this one (a database reset wipes it along with everything else).</p>
         <p style="margin-top:12px">
           <a href="http://2rtk.net:5757/" target="_blank" rel="noopener">→ http://2rtk.net:5757/</a>
         </p>
@@ -130,7 +131,7 @@
         <div class="kv-row"><dt>Web admin port</dt><dd><a href="http://2rtk.net:5757/" target="_blank" rel="noopener">2rtk.net:5757</a> (self-service registration)</dd></div>
         <div class="kv-row"><dt>Protocol</dt><dd>NTRIP 2.0 (accepts NTRIP 1.0 source pushes)</dd></div>
         <div class="kv-row"><dt>Mountpoint</dt><dd>Add your own, e.g. TEST01</dd></div>
-        <div class="kv-row"><dt>Username / password</dt><dd>Add your own; the default login is shown in the admin</dd></div>
+        <div class="kv-row"><dt>Username / password</dt><dd>Backend default <code>admin</code> / <code>admin1234</code>; create your own user and mountpoint after logging in</dd></div>
         <div class="kv-row"><dt>Data retention</dt><dd>Not stored; forwarded in real time only</dd></div>
         <div class="kv-row"><dt>Service status</dt><dd><span class="tag tag-ok">Running</span> database reset periodically</dd></div>
       </dl>
@@ -209,20 +210,20 @@
       <h3>Forward manually with RTKLIB (temporary check)</h3>
       <p>If you only have a laptop and want a quick check of whether the link works, forward the serial port directly with <code>str2str</code>:</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · push a serial port to the test Caster</span></div>
+        <div class="code-head"><span>shell · 串口推到测试 Caster</span></div>
         <pre>str2str -in  serial://ttyACM0:115200:1#rtcm3 \
-        -out "ntrips://USER:PASS@2rtk.net:2101/YOURMOUNT"</pre>
+        -out "ntrips://用户名:密码@2rtk.net:2101/你的挂载点"</pre>
       </div>
       <p>This stops as soon as you close the terminal, so it is only good for a temporary check. For long runs use 2RTK_NTRIPserver, which has auto reconnect and a status page.</p>
 
       <h2 id="check">Step 2: read the sourcetable, confirm the stream is listed</h2>
       <p>A Caster’s sourcetable is the list of streams it currently holds. Open it in a browser, or with curl:</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · fetch the sourcetable and filter your mountpoint</span></div>
-        <pre><span class="cmt"># whole sourcetable</span>
+        <div class="code-head"><span>shell · 拉取源表并筛选自己的挂载点</span></div>
+        <pre><span class="cmt"># 整张源表</span>
 curl -s http://2rtk.net:2101/
 
-<span class="cmt"># only your mountpoint (replace MOUNT with its actual name)</span>
+<span class="cmt"># 只看你的挂载点（把 MOUNT 换成实际名字）</span>
 curl -s http://2rtk.net:2101/ | grep -i "STR;MOUNT"</pre>
       </div>
       <p>If you can see a line like <code>STR;your-mountpoint;…</code>, the Caster has received and registered your stream. If not, check in this order:</p>
@@ -236,12 +237,12 @@ curl -s http://2rtk.net:2101/ | grep -i "STR;MOUNT"</pre>
       <h2 id="pull">Step 3: pull the stream and inspect the messages</h2>
       <p>Saving the stream to a file with RTKLIB’s <code>str2str</code> is the most direct way to inspect messages — you can see whether observation data is really there and whether the interval is steady:</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · pull 60 seconds into an RTCM file</span></div>
-        <pre><span class="cmt"># pull for 60 s and save as an rtcm3 file</span>
-str2str -in  "ntrip://USER:PASS@2rtk.net:2101/YOURMOUNT" \
+        <div class="code-head"><span>shell · 拉 60 秒存成 RTCM 文件</span></div>
+        <pre><span class="cmt"># 拉 60 秒，存成 rtcm3 文件</span>
+str2str -in  "ntrip://用户名:密码@2rtk.net:2101/你的挂载点" \
         -out file://test.rtcm#rtcm3 -t 60
 
-<span class="cmt"># convert to RINEX with RTKLIB rtkconv to inspect the observations</span>
+<span class="cmt"># 用 RTKLIB 的 rtkconv 转成 RINEX 看观测值</span>
 rtkconv -r test.rtcm</pre>
       </div>
       <p>An easier read is <strong>RTKLIB’s strsvr</strong> GUI: set Input to NTRIP Client, fill in the parameters, and the panel below shows received bytes, message types and satellite count in real time. If you see 1005 plus the MSM sets for each constellation scrolling past, the data is healthy.</p>
@@ -323,8 +324,8 @@ rtkconv -r test.rtcm</pre>
     <div class="footer-links">
       <a href="/">Base station map</a>
       <a href="/what-is-rtk/en/">What is RTK</a>
-      <a href="/rtk-base/">RTK base setup</a>
-      <a href="/caster/">NTRIP Caster setup</a>
+      <a href="/rtk-base/en/">RTK base setup</a>
+      <a href="/caster/en/">NTRIP Caster setup</a>
       <a href="/test-caster/en/">Test server</a>
       <a href="/about/en/">About</a>
       <a href="mailto:i@jia.im">i@jia.im</a>

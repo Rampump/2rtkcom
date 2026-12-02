@@ -499,7 +499,7 @@ curl -s http://localhost:5757/health  <span class="cmt"># 期望 {"status":"ok",
         <div class="code-head"><span>shell · 中继测试</span></div>
         <pre><span class="cmt"># 从公共源拉一路，转推到自己的 Caster</span>
 str2str -in  "ntrip://user:pass@rtk2go.com:2101/SOME_MOUNT" \
-        -out "ntrips://:挂载点密码@caster.example.com:2101/BASE01"</pre>
+        -out "ntrips://:挂载点密码@你的服务器IP或域名:2101/BASE01"</pre>
       </div>
       <p>
         推上去后回<strong>总览</strong>看两处：挂载点列表里状态变成绿色「在线」，以及「在线 RTK 基准站」里多出一行，
@@ -588,12 +588,13 @@ ENDSOURCETABLE</pre>
       <h2 id="client">第 8 步：流动站怎么连</h2>
       <p>手簿 / App / 接收机里选 NTRIP，填这几项：</p>
       <dl class="kv">
-        <div class="kv-row"><dt>Caster 地址</dt><dd>caster.example.com</dd></div>
+        <div class="kv-row"><dt>Caster 地址</dt><dd>你 Caster 服务器的公网 IP 或域名（第 6 步基站填的同一个）</dd></div>
         <div class="kv-row"><dt>端口</dt><dd>2101</dd></div>
         <div class="kv-row"><dt>挂载点</dt><dd>BASE01</dd></div>
         <div class="kv-row"><dt>用户名 / 密码</dt><dd>网页上建的用户账号（NTRIP 2.0）</dd></div>
         <div class="kv-row"><dt>NTRIP 版本</dt><dd>优先选 2.0；老设备只有 1.0 时改用挂载点密码</dd></div>
       </dl>
+      <p class="note">地址填的是<strong>你自己那台服务器</strong>的 IP 或域名，不是教程里随便写的示例域名——填错了要么连不上，要么连到别人的 Caster 上。</p>
       <p>认证方式跟版本绑死，选错了就会一直 401：</p>
       <div class="table-wrap compact">
         <table>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Build an NTRIP Caster: install 2RTK NTRIP Caster on a VPS, step by step | 2RTK</title>
-  <meta name="description" content="Stand up your own NTRIP Caster from scratch on a VPS with the open-source 2RTK NTRIP Caster (Python, web admin, Apache-2.0): server sizing, port and security-group setup, three install methods, first login, admin password, users, mountpoints, pushing from a base station, reading the sourcetable, rover connection, upgrades, backups, a security checklist and a troubleshooting table." />
+  <title>自建 RTK CORS / NTRIP Caster 教程：2RTK NTRIP Caster 安装、挂载点与账号配置 | 2RTK</title>
+  <meta name="description" content="自建 RTK CORS 与 NTRIP Caster 的完整教程：用开源项目 2RTK NTRIP Caster 最快最简单部署自己的 RTK 站点链路，一键脚本 / Docker / 源码三种装法、云服务器安全组放行 2101/5757、管理员与用户账号、挂载点与自动 STR、基站推流、流动站拉流、无损升级与排错。" />
   <meta name="keywords" content="自建RTK,自建CORS,自建RTK基站,自建RTK CORS,自建NTRIP Caster,RTK站点链路,NTRIP Caster搭建,2RTK NTRIP Caster,NTRIPcaster,挂载点,源表,STR,RTCM分发,2101,5757,Docker部署,私有CORS,局域网CORS" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
@@ -16,8 +16,8 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="2RTK" />
-  <meta property="og:title" content="Build an NTRIP Caster: install 2RTK NTRIP Caster on a VPS, step by step | 2RTK" />
-  <meta property="og:description" content="Stand up your own NTRIP Caster from scratch on a VPS with the open-source 2RTK NTRIP Caster (Python, web admin, Apache-2.0): server sizing, port and security-group setup, three install methods, first login, admin password, users, mountpoints, pushing from a base station, reading the sourcetable, rover connection, upgrades, backups, a security checklist and a troubleshooting table." />
+  <meta property="og:title" content="自建 RTK CORS / NTRIP Caster 教程：2RTK NTRIP Caster 安装与配置" />
+  <meta property="og:description" content="最快最简单部署自己的 RTK 站点链路：一键脚本 · Docker · 源码三种装法 · 云服务器放行 2101/5757 · 账号与挂载点 · 自动 STR · 推流拉流 · 无损升级。" />
   <meta property="og:url" content="__SITE_ORIGIN__/caster/en/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="en_US" />
@@ -67,7 +67,7 @@
     <nav class="nav" aria-label="Site navigation">
       <a href="/">Home</a>
       <a href="/what-is-rtk/en/">What is RTK</a>
-      <a href="/rtk-base/">Base setup</a>
+      <a href="/rtk-base/en/">Base setup</a>
       <a href="/caster/en/" class="is-current" aria-current="page">Caster setup</a>
       <a href="/about/en/">About</a>
       <a href="/test-caster/en/">Test server</a>
@@ -78,11 +78,11 @@
 
 <main class="wrap">
   <div class="hero">
-    <span class="eyebrow">Server guide</span>
+    <span class="eyebrow">服务端教程</span>
     <h1>Building and running an NTRIP Caster</h1>
     <p class="lead">The Caster is the relay in the middle of the chain: base stations push RTCM up to it, rovers pull streams down by mountpoint, and it handles authentication, forwarding and the sourcetable in between. This page builds my open-source <strong>2RTK NTRIP Caster</strong> (Python, web admin, Apache-2.0) from scratch on a VPS, creates accounts and mountpoints, and finally verifies the whole thing by pushing from a base station and pulling from a rover.</p>
     <a class="cta" href="http://2rtk.net:5757/" target="_blank" rel="noopener">
-      <span class="cta-arrow">→</span> No self-hosting? Use the test server instead
+      <span class="cta-arrow">→</span> 不想自建，点此去使用测试服务器
     </a>
     <div class="chips">
       <span class="chip">2RTK NTRIP Caster</span>
@@ -98,11 +98,11 @@
       <h2 id="what">What a Caster actually does</h2>
       <p>The NTRIP protocol has three roles, and they are easy to mix up:</p>
       <div class="flow">
-        <div class="node"><b>Server (source)</b><span>base side, pushes<br>uses 1 uplink</span></div>
+        <div class="node"><b>Server（源）</b><span>基站侧，主动推<br>占用 1 个上行连接</span></div>
         <div class="arrow">→</div>
-        <div class="node"><b>Caster (hub)</b><span>receives 1, sends N<br>auth + sourcetable</span></div>
+        <div class="node"><b>Caster（中枢）</b><span>收 1 份，发 N 份<br>鉴权 + 源表</span></div>
         <div class="arrow">→</div>
-        <div class="node"><b>Client (rover)</b><span>pulls<br>picks a stream by mountpoint</span></div>
+        <div class="node"><b>Client（流动站）</b><span>主动拉<br>按挂载点选流</span></div>
       </div>
       <p>A Caster does four specific things:</p>
       <ul>
@@ -215,11 +215,11 @@
       <h3>Method A: the install script (recommended)</h3>
       <p>Run it on Debian 11+ / Ubuntu 22.04+. It installs dependencies, creates directories, configures systemd, opens the firewall and adds an Nginx reverse proxy.</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · server in mainland China (GitCode)</span></div>
+        <div class="code-head"><span>shell · 国内服务器（GitCode）</span></div>
         <pre>git clone https://gitcode.com/rampump/NTRIPcaster.git &amp;&amp; cd NTRIPcaster &amp;&amp; sudo bash install.sh</pre>
       </div>
       <div class="code-block">
-        <div class="code-head"><span>shell · overseas server (GitHub)</span></div>
+        <div class="code-head"><span>shell · 海外服务器（GitHub）</span></div>
         <pre>git clone https://github.com/Rampump/NTRIPcaster.git &amp;&amp; cd NTRIPcaster &amp;&amp; sudo bash install.sh</pre>
       </div>
       <p>What the script does: install <code>python3-venv</code> / <code>nginx</code> / <code>git</code> → source to <code>/opt/2rtk</code> → config to <code>/etc/2rtk/config.ini</code> → logs to <code>/var/log/2rtk</code> → register the systemd service <code>2rtk</code> with start on boot → open 2101/5757 in UFW/firewalld → write an Nginx config proxying port 80 to 5757.</p>
@@ -230,21 +230,21 @@
       <h3>Method B: Docker</h3>
       <p>If you would rather not touch the system environment, one command brings it up. In mainland China use the Tencent Cloud mirror (no login needed):</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · quick Docker trial</span></div>
-        <pre><span class="cmt"># mainland China (Tencent Cloud mirror, no login)</span>
+        <div class="code-head"><span>shell · Docker 快速试跑</span></div>
+        <pre><span class="cmt"># 国内（腾讯云镜像，免登录）</span>
 docker run -d --name ntrip-caster -p 2101:2101 -p 5757:5757 \
   ccr.ccs.tencentyun.com/2rtk/ntripcaster:latest
 
-<span class="cmt"># overseas (Docker Hub)</span>
+<span class="cmt"># 海外（Docker Hub）</span>
 docker run -d --name ntrip-caster -p 2101:2101 -p 5757:5757 \
   2rtk/ntripcaster:latest</pre>
       </div>
       <p>For real use, mount the three directories so the database and config live on the host and survive container deletion:</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · with persistence</span></div>
+        <div class="code-head"><span>shell · 带持久化</span></div>
         <pre>mkdir -p ./ntrip-data/{logs,data,config}
 
-<span class="cmt"># first extract the config template</span>
+<span class="cmt"># 先把配置模板抠出来</span>
 docker run --rm ccr.ccs.tencentyun.com/2rtk/ntripcaster:latest \
   cat /app/config.ini.example &gt; ./ntrip-data/config/config.ini
 
@@ -260,10 +260,10 @@ docker run -d --name ntrip-caster \
       <h3>Method C: run from source (no service)</h3>
       <p>Fastest if you just want to try it on your laptop or a test box. Requires Python 3.9+:</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · run from source</span></div>
+        <div class="code-head"><span>shell · 源码运行</span></div>
         <pre>tar -xzf ntripcaster-full.tar.gz &amp;&amp; cd ntripcaster
 
-cp config.ini.example config.ini     <span class="cmt"># then change the admin password inside it</span>
+cp config.ini.example config.ini     <span class="cmt"># 然后改掉里面的 admin 密码</span>
 
 python3 -m venv venv
 source venv/bin/activate
@@ -275,10 +275,10 @@ python3 main.py</pre>
 
       <h3>Verify three things after installing</h3>
       <div class="code-block">
-        <div class="code-head"><span>shell · self-check</span></div>
-        <pre>sudo systemctl status 2rtk            <span class="cmt"># is the service running</span>
-sudo ss -tlnp | grep -E ':2101|:5757' <span class="cmt"># are both ports listening</span>
-curl -s http://localhost:5757/health  <span class="cmt"># expected {"status":"ok","version":"2.3.4",...}</span></pre>
+        <div class="code-head"><span>shell · 自检</span></div>
+        <pre>sudo systemctl status 2rtk            <span class="cmt"># 服务在跑没</span>
+sudo ss -tlnp | grep -E ':2101|:5757' <span class="cmt"># 两个端口有没有在听</span>
+curl -s http://localhost:5757/health  <span class="cmt"># 期望 {"status":"ok","version":"2.3.4",...}</span></pre>
       </div>
       <p><code>/health</code> needs no login and does not query the database, so it is what Docker health checks and uptime monitors use. Point Uptime Kuma or similar straight at it.</p>
 
@@ -453,10 +453,10 @@ curl -s http://localhost:5757/health  <span class="cmt"># expected {"status":"ok
       </dl>
       <p>No base station at hand and want to verify the link? Relay an existing public stream with RTKLIB:</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · relay test</span></div>
-        <pre><span class="cmt"># pull one public stream and relay it into your own Caster</span>
+        <div class="code-head"><span>shell · 中继测试</span></div>
+        <pre><span class="cmt"># 从公共源拉一路，转推到自己的 Caster</span>
 str2str -in  "ntrip://user:pass@rtk2go.com:2101/SOME_MOUNT" \
-        -out "ntrips://:MOUNTPOINT_PASSWORD@caster.example.com:2101/BASE01"</pre>
+        -out "ntrips://:挂载点密码@你的服务器IP或域名:2101/BASE01"</pre>
       </div>
       <p>After pushing, check two places in the <strong>overview</strong>: the mountpoint list turning green “online”, and a new row in “Online RTK base stations” whose <strong>Packets</strong> number keeps climbing — that means the stream is genuinely flowing.</p>
       <div class="danger">
@@ -500,11 +500,11 @@ str2str -in  "ntrip://user:pass@rtk2go.com:2101/SOME_MOUNT" \
       <h3 id="str">What the raw sourcetable looks like</h3>
       <p>To see what a client sees without opening the UI, send one request to port 2101 and it returns the whole sourcetable:</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · read the sourcetable</span></div>
-        <pre>curl -s http://YOUR-DOMAIN:2101/ | iconv -f utf-8</pre>
+        <div class="code-head"><span>shell · 读源表</span></div>
+        <pre>curl -s http://你的域名:2101/ | iconv -f utf-8</pre>
       </div>
       <div class="code-block">
-        <div class="code-head"><span>An actual SOURCETABLE response (offline mountpoints do not appear)</span></div>
+        <div class="code-head"><span>SOURCETABLE 的实际返回（未在线挂载点不会出现）</span></div>
         <pre>SOURCETABLE 200 OK
 Server: NTRIP 2RTK caster 2.3.4
 Ntrip-Version: Ntrip/1.0
@@ -527,12 +527,13 @@ ENDSOURCETABLE</pre>
       <h2 id="client">Step 8: connecting a rover</h2>
       <p>In the controller, app or receiver, choose NTRIP and fill in:</p>
       <dl class="kv">
-        <div class="kv-row"><dt>Caster address</dt><dd>caster.example.com</dd></div>
+        <div class="kv-row"><dt>Caster address</dt><dd>Your Caster server&rsquo;s public IP or domain (the same one you entered for the base in step 6)</dd></div>
         <div class="kv-row"><dt>Port</dt><dd>2101</dd></div>
         <div class="kv-row"><dt>Mountpoint</dt><dd>BASE01</dd></div>
         <div class="kv-row"><dt>Username / password</dt><dd>The user account created in the web UI (NTRIP 2.0)</dd></div>
         <div class="kv-row"><dt>NTRIP version</dt><dd>Prefer 2.0; only use the mountpoint password when the device is 1.0-only</dd></div>
       </dl>
+      <p class="note">Enter the IP or domain of <strong>your own server</strong>, not a placeholder domain copied from a tutorial &mdash; get it wrong and you either fail to connect or end up on somebody else&rsquo;s Caster.</p>
       <p>Authentication is tied to the version — choose wrongly and you get 401 forever:</p>
       <div class="table-wrap compact">
         <table>
@@ -551,9 +552,9 @@ ENDSOURCETABLE</pre>
       <h2 id="upgrade">Upgrades, backups and rollback</h2>
       <p><strong>Run it from the source directory, not from <code>/opt/2rtk</code>.</strong> The <code>/opt/2rtk/update.sh</code> there is a stale copy left by the installer and never updates itself.</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · upgrade</span></div>
-        <pre>cd ~/NTRIPcaster          <span class="cmt"># the directory you originally cloned into</span>
-git pull                  <span class="cmt"># first bring update.sh itself up to date</span>
+        <div class="code-head"><span>shell · 升级</span></div>
+        <pre>cd ~/NTRIPcaster          <span class="cmt"># 当初 clone 的目录</span>
+git pull                  <span class="cmt"># 先把 update.sh 自己更新到最新</span>
 sudo bash update.sh</pre>
       </div>
       <p><code>update.sh</code> detects whether you installed by script or with Docker, then:</p>
@@ -565,15 +566,15 @@ sudo bash update.sh</pre>
       </ul>
       <p>Docker is the same idea: <code>stop</code>, then <code>rm -f</code>, then <code>up -d --force-recreate</code>. Skip the removal and you get <code>container name is already in use</code>, or the old container keeps holding 2101/5757.</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · force update / pick the source</span></div>
-        <pre>sudo bash update.sh --force              <span class="cmt"># skip the version check, update directly</span>
-sudo REPO_SOURCE=github bash update.sh   <span class="cmt"># source mode via GitHub</span>
-sudo REPO_SOURCE=gitcode bash update.sh  <span class="cmt"># source mode via GitCode</span>
-sudo REPO_SOURCE=tcr bash update.sh      <span class="cmt"># Docker mode via the Tencent Cloud mirror</span></pre>
+        <div class="code-head"><span>shell · 强制更新 / 指定源</span></div>
+        <pre>sudo bash update.sh --force              <span class="cmt"># 不比版本，直接更</span>
+sudo REPO_SOURCE=github bash update.sh   <span class="cmt"># 源码模式走 GitHub</span>
+sudo REPO_SOURCE=gitcode bash update.sh  <span class="cmt"># 源码模式走 GitCode</span>
+sudo REPO_SOURCE=tcr bash update.sh      <span class="cmt"># Docker 模式走腾讯云镜像</span></pre>
       </div>
       <p>Even if you deleted the source directory you can recover — pull a fresh copy and run it again:</p>
       <div class="code-block">
-        <div class="code-head"><span>shell · no source directory</span></div>
+        <div class="code-head"><span>shell · 没有源码目录</span></div>
         <pre>cd /tmp &amp;&amp; rm -rf _2rtk_upd
 git clone --depth 1 https://gitcode.com/rampump/NTRIPcaster.git _2rtk_upd
 sudo bash _2rtk_upd/update.sh
@@ -649,7 +650,7 @@ rm -rf /tmp/_2rtk_upd</pre>
     <div class="footer-links">
       <a href="/">Base station map</a>
       <a href="/what-is-rtk/en/">What is RTK</a>
-      <a href="/rtk-base/">RTK base setup</a>
+      <a href="/rtk-base/en/">RTK base setup</a>
       <a href="/caster/en/">NTRIP Caster setup</a>
       <a href="/test-caster/en/">Test server</a>
       <a href="/about/en/">About</a>

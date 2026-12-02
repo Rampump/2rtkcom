@@ -4,9 +4,22 @@ import configparser
 import os
 import sys
 import base64
+import time
 from datetime import datetime, timezone
 from typing import List, Dict, Any, Tuple, Optional
 import requests
+
+# 采集器默认 UA：必须像 NTRIP 客户端，并带一个可联系的邮箱。
+# rtk2go（SNIP）对浏览器式 / 不带 NTRIP 标识的 UA 会回 HTML 包裹页，
+# 带上邮箱后按纯文本源表返回，也符合对方的抓取礼仪。
+DEFAULT_USER_AGENT = 'NTRIP 2RTK-Collector/1.0 (i@jia.im)'
+
+# 主路径重试：rtk2go 偶发在首包前直接关闭连接（读数前 EOF），
+# 一次失败就回落 URL 会误报成"数据源挂了"。
+# 间隔放宽到 5s：rtk2go(SNIP)/earthscope 对短时间重复拉源表会限速甚至封 IP，
+# 刷得太勤反而把自己拉黑，宁可等一会儿。
+NTRIP_RETRY_TIMES = 3
+NTRIP_RETRY_DELAY = 5.0
 
 def load_config(config_path: Optional[str] = None) -> List[Dict[str, Any]]:
     """从配置文件加载NTRIP服务器信息
@@ -34,7 +47,9 @@ def load_config(config_path: Optional[str] = None) -> List[Dict[str, Any]]:
                 'username': config.get(section, 'username', fallback=None),
                 'password': config.get(section, 'password', fallback=None),
                 'output_prefix': config.get(section, 'output_prefix', fallback=section),
-                'address': config.get(section, 'address', fallback=None)
+                'address': config.get(section, 'address', fallback=None),
+                # 个别 Caster 对 UA 有要求，可在 ini 里按源覆盖
+                'user_agent': config.get(section, 'user_agent', fallback=DEFAULT_USER_AGENT)
             })
     
     if not servers:
@@ -50,6 +65,7 @@ def fetch_mountpoints(server: Dict[str, Any]) -> Tuple[bool, str]:
     output_prefix = server['output_prefix']
     username = server.get('username')
     password = server.get('password')
+    user_agent = server.get('user_agent') or DEFAULT_USER_AGENT
     
     print(f"正在处理服务器: {name} ({host}:{port})")
     
@@ -58,12 +74,12 @@ def fetch_mountpoints(server: Dict[str, Any]) -> Tuple[bool, str]:
     os.makedirs(data_dir, exist_ok=True)
     
     # 优先尝试标准NTRIP协议
-    success, message, response_text = try_ntrip_protocol(host, port, username, password)
+    success, message, response_text = try_ntrip_protocol(host, port, username, password, user_agent)
     
     if not success:
         print(f"NTRIP协议方式失败，尝试URL方式: {message}")
         # 尝试URL方式
-        success, message, response_text = try_url_method(host, port)
+        success, message, response_text = try_url_method(host, port, user_agent)
     
     if not success:
         return False, message
@@ -87,12 +103,33 @@ def fetch_mountpoints(server: Dict[str, Any]) -> Tuple[bool, str]:
     except Exception as e:
         return False, f"处理失败: {str(e)}"
 
-def try_ntrip_protocol(host: str, port: int, username: Optional[str], password: Optional[str]) -> Tuple[bool, str, str]:
-    """尝试使用标准NTRIP协议获取挂载点信息"""
+def try_ntrip_protocol(host: str, port: int, username: Optional[str], password: Optional[str],
+                       user_agent: str = DEFAULT_USER_AGENT) -> Tuple[bool, str, str]:
+    """尝试使用标准NTRIP协议获取挂载点信息（失败自动重试）。
+
+    单次失败不立刻判定"源挂了"：rtk2go 这类 SNIP Caster 偶发在首包前
+    直接关连接（read 立刻 EOF），一次抖动就把整轮采集标成失败太脆弱。
+    """
+    last_message = ''
+    for attempt in range(1, NTRIP_RETRY_TIMES + 1):
+        ok, message, text = _try_ntrip_once(host, port, username, password, user_agent)
+        if ok:
+            return True, message, text
+        last_message = message
+        if attempt < NTRIP_RETRY_TIMES:
+            print(f"  第 {attempt}/{NTRIP_RETRY_TIMES} 次失败（{message}），"
+                  f"{NTRIP_RETRY_DELAY}s 后重试")
+            time.sleep(NTRIP_RETRY_DELAY)
+    return False, last_message, ''
+
+
+def _try_ntrip_once(host: str, port: int, username: Optional[str], password: Optional[str],
+                    user_agent: str) -> Tuple[bool, str, str]:
+    """单次 NTRIP 握手取源表。"""
     try:
         # 构建NTRIP请求
         request = f"GET / HTTP/1.0\r\n"
-        request += f"User-Agent: Python-NTRIP-Client\r\n"
+        request += f"User-Agent: {user_agent}\r\n"
         request += f"Accept: */*\r\n"
         request += f"Connection: close\r\n"
         
@@ -133,26 +170,55 @@ def try_ntrip_protocol(host: str, port: int, username: Optional[str], password: 
     except Exception as e:
         return False, f"NTRIP协议异常: {str(e)}", ""
 
-def try_url_method(host: str, port: int) -> Tuple[bool, str, str]:
-    """尝试使用URL方式获取挂载点信息"""
-    try:
-        headers = {
-            'Ntrip-Version': 'Ntrip/2.0',
-            'User-Agent': 'Python-NTRIP-Client'
-        }
-        url = f'http://{host}:{port}/'
-        
-        response = requests.get(url, headers=headers, timeout=30)
-        
-        if response.status_code != 200:
-            return False, f"URL请求失败，状态码: {response.status_code}", ""
-        
-        return True, "URL方式成功", response.text
-    
-    except requests.RequestException as e:
-        return False, f"URL请求异常: {str(e)}", ""
-    except Exception as e:
-        return False, f"URL处理失败: {str(e)}", ""
+def try_url_method(host: str, port: int, user_agent: str = DEFAULT_USER_AGENT) -> Tuple[bool, str, str]:
+    """URL / HTTP 兜底：自己收发字节，不依赖 requests 的 HTTP 解析。
+
+    为什么不用 requests：urllib3 只认标准 HTTP 状态行，NTRIP 1.0 的
+    `SOURCETABLE 200 OK` 会直接抛 BadStatusLine，连响应体都拿不到；
+    rtk2go、earthscope 这类源表全挂在 2101 的 Caster 都属于这种情况。
+    这里自己拼请求、自己判状态行，两种格式都认。
+
+    先试不带 `Ntrip-Version` 的（rtk2go 带这个头会回 400），
+    不行再试 NTRIP 2.0 的（2rtk.net 等支持并回标准 HTTP/1.1）。
+    """
+    variants = [
+        ('NTRIP 1.0', [f'User-Agent: {user_agent}', 'Accept: text/plain,*/*']),
+        ('NTRIP 2.0', ['Ntrip-Version: Ntrip/2.0',
+                       f'User-Agent: {user_agent}', 'Accept: text/plain,*/*']),
+    ]
+    last_message = ''
+    for label, headers in variants:
+        request = 'GET / HTTP/1.0\r\n' + '\r\n'.join(headers) + '\r\nConnection: close\r\n\r\n'
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.settimeout(30)
+                s.connect((host, port))
+                s.sendall(request.encode('ascii'))
+                buf = b''
+                while True:
+                    chunk = s.recv(8192)
+                    if not chunk:
+                        break
+                    buf += chunk
+        except Exception as e:
+            last_message = f"URL请求异常（{label}）: {e}"
+            continue
+
+        text = buf.decode('ascii', errors='replace')
+        first_line = text.splitlines()[0] if text else ''
+        if ' 200 ' not in first_line[:64]:
+            last_message = f"URL请求失败（{label}），状态行: {first_line[:60] or '无响应'}"
+            continue
+        if text.lstrip().startswith('<'):
+            last_message = f"URL方式返回 HTML 包裹页（{label}），非纯文本源表"
+            continue
+        if 'STR;' not in text:
+            last_message = f"URL方式内容不含 STR 行（{label}）"
+            continue
+
+        return True, f"URL方式成功（{label}）", text
+
+    return False, last_message or "URL方式失败", ""
 
 def parse_mountpoint_data(content: str, server_info: Dict[str, Any]) -> List[Dict[str, Any]]:
     """解析NTRIP服务器返回的挂载点数据，并添加服务器连接信息"""

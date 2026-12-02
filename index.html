@@ -854,6 +854,7 @@ Free RTK Base Station Map</p>
     <button id="loadCrtkButton" type="button">CRTK</button>
     <button id="loadRtk2goButton" type="button">RTK2</button>
     <button id="loadAuscorsButton" type="button">AUSCORS</button>
+    <button id="loadEarthscopeButton" type="button">EARTHSCOPE</button>
     <button id="loadIgsButton" type="button">IGS</button>
   </div>
 
@@ -2036,6 +2037,7 @@ Free RTK Base Station Map</p>
       { file: 'France.json',     label: 'CRTK',    type: 'isCrtk',    btn: 'loadCrtkButton',   key: 'crtk' },
       { file: 'rtk2go.json',     label: 'RTK2',    type: 'isRtk2go',  btn: 'loadRtk2goButton', key: 'rtk2' },
       { file: 'auscors.json',    label: 'AUSCORS', type: 'isAuscors', btn: 'loadAuscorsButton', key: 'auscors' },
+      { file: 'earthscope.json', label: 'EARTHSCOPE', type: 'isEarthscope', btn: 'loadEarthscopeButton', key: 'earthscope' },
       { file: 'IGSNetwork.json', label: 'IGS',     type: 'isIgs',     btn: 'loadIgsButton',    key: 'igs' }
     ];
 
@@ -2795,7 +2797,7 @@ Free RTK Base Station Map</p>
         rows.push('<tr><td><b>' + label + '</b></td><td>' + (value === undefined || value === null || value === '' ? 'N/A' : value) + '</td></tr>');
       }
 
-      if (['isRtk', 'isRtk2go', 'isCrtk', 'isAuscors', 'isCustom', 'isWorld'].indexOf(stationType) !== -1) {
+      if (['isRtk', 'isRtk2go', 'isCrtk', 'isAuscors', 'isEarthscope', 'isCustom', 'isWorld'].indexOf(stationType) !== -1) {
         var rtcm = Array.isArray(station.rtcm_types)
           ? (station.rtcm_types.filter(Boolean).join(', ') || 'N/A')
           : 'N/A';
@@ -3189,6 +3191,18 @@ Free RTK Base Station Map</p>
           console.warn('[2RTK] AUSCORS 数据加载失败:', err && err.message);
           showInfoError(t('auscorsNotReady'), t('auscorsNotReadyHint'));
         });
+    });
+
+    document.getElementById('loadEarthscopeButton').addEventListener('click', function () {
+      setActiveButton('loadEarthscopeButton');
+      removeAllStations();
+      fetch('./data/earthscope.json')
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) { addRtkEntities(data, Cesium.Color.SKYBLUE, 'isEarthscope'); })
+        .catch(function (err) { console.warn('[2RTK] EarthScope 数据加载失败:', err && err.message); });
     });
 
     /* ==========================================================

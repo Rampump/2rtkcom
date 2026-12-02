@@ -1,6 +1,6 @@
 [
     {
-        "name": "AGROORSOLIC-I8733",
+        "name": "AGROORSOLIC",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -10,7 +10,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(3)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
@@ -33,7 +33,7 @@
         "password": "none"
     },
     {
-        "name": "AJanasz-I7187",
+        "name": "AJanasz",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -47,6 +47,38 @@
         "country": "POL",
         "latitude": 53.06,
         "longitude": 20.73,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "AR-NET_Siniarzewo",
+        "format": "RTCM 3.3",
+        "rtcm_types": [
+            "1004(1)",
+            " 1005(10)",
+            " 1008(10)",
+            " 1012(1)",
+            " 1019(3)",
+            " 1020(2)",
+            " 1033(10)",
+            " 1042(4)",
+            " 1046(1)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(31)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "POL",
+        "latitude": 52.74,
+        "longitude": 18.68,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -76,7 +108,7 @@
         "password": "none"
     },
     {
-        "name": "arnoldd-I6659",
+        "name": "arnoldd",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -127,7 +159,7 @@
         "name": "Ash_NZ",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(21)",
+            "1005(20)",
             " 1074(2)",
             " 1084(2)",
             " 1094(2)",
@@ -148,7 +180,7 @@
         "password": "none"
     },
     {
-        "name": "AUS_LOFT_GNSS-I8339",
+        "name": "AUS_LOFT_GNSS",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -222,7 +254,7 @@
         "password": "none"
     },
     {
-        "name": "AUT_VIE_27-I6879",
+        "name": "AUT_VIE_27",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -337,7 +369,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -359,7 +391,7 @@
         "password": "none"
     },
     {
-        "name": "Bacsbokod-I6222",
+        "name": "Bacsbokod",
         "format": "CMRx",
         "rtcm_types": [
             "CMR+(1)"
@@ -443,7 +475,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -475,7 +507,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -554,7 +586,7 @@
         "password": "none"
     },
     {
-        "name": "Baraki1-I8680",
+        "name": "Baraki1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -602,7 +634,7 @@
         "password": "none"
     },
     {
-        "name": "BarlbyRTK-I7538",
+        "name": "BarlbyRTK",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -618,29 +650,6 @@
         "longitude": -1.05,
         "height": 1.0,
         "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "Base2024",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(5)",
-            " 1033(10)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1124(1)"
-        ],
-        "systems": "GPS+GLO+BeiDou",
-        "country": "IDN",
-        "latitude": -6.36,
-        "longitude": 106.96,
-        "height": 1.0,
-        "network": "",
         "ntrip_version": "SNIP",
         "server_host": "rtk2go.com",
         "server_port": 2101,
@@ -673,7 +682,7 @@
         "password": "none"
     },
     {
-        "name": "Base_AgroSer-I8082",
+        "name": "Base_AgroSer",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -720,7 +729,7 @@
         "password": "none"
     },
     {
-        "name": "baseHEIMER-I8217",
+        "name": "baseHEIMER",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -779,7 +788,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -802,7 +811,7 @@
         "password": "none"
     },
     {
-        "name": "BAUER_HAUS-I5946",
+        "name": "BAUER_HAUS",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -942,7 +951,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -1026,7 +1035,7 @@
             " 1008(10)",
             " 1012(1)",
             " 1019(3)",
-            " 1020(3)",
+            " 1020(2)",
             " 1033(10)",
             " 1042(4)",
             " 1046(2)",
@@ -1034,7 +1043,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "GBR",
@@ -1060,7 +1069,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
@@ -1083,7 +1092,7 @@
         "password": "none"
     },
     {
-        "name": "Bima-Autodriving-I8296",
+        "name": "Bima-Autodriving",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -1111,7 +1120,7 @@
         "password": "none"
     },
     {
-        "name": "BIRRALIBASE32-I8607",
+        "name": "BIRRALIBASE32",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -1133,7 +1142,7 @@
         "password": "none"
     },
     {
-        "name": "bishopsfalls-I8462",
+        "name": "bishopsfalls",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -1141,11 +1150,11 @@
             " 1006(30)",
             " 1008(15)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(4)",
             " 1020(2)",
             " 1033(15)",
-            " 1042(4)",
-            " 1046(2)",
+            " 1042(5)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -1220,7 +1229,7 @@
         "password": "none"
     },
     {
-        "name": "bldr_SparkFun1-I8347",
+        "name": "bldr_SparkFun1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(30)",
@@ -1248,7 +1257,7 @@
         "name": "BOBASL",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(31)",
+            "1005(30)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)"
@@ -1369,14 +1378,14 @@
         "password": "none"
     },
     {
-        "name": "Bramleys-I8455",
+        "name": "Bramleys",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
@@ -1510,11 +1519,11 @@
         "password": "none"
     },
     {
-        "name": "Bubendorf-I8146",
+        "name": "Bubendorf",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(29)",
+            " 1033(29)",
             " 1077(2)",
             " 1087(2)",
             " 1097(2)",
@@ -1535,7 +1544,7 @@
         "password": "none"
     },
     {
-        "name": "BUCHAREST1-I8516",
+        "name": "BUCHAREST1",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1006(10)",
@@ -1646,7 +1655,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "AUS",
@@ -1672,7 +1681,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -1727,28 +1736,7 @@
         "password": "none"
     },
     {
-        "name": "CambridgeSensoriis",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)"
-        ],
-        "systems": "GPS+GLO",
-        "country": "GBR",
-        "latitude": 52.21,
-        "longitude": -0.05,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "CAR1-I7127",
+        "name": "CAR1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -1779,10 +1767,10 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(4)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(5)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -1836,7 +1824,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(2)",
             " 1020(1)",
             " 1033(10)",
             " 1042(4)",
@@ -1861,7 +1849,7 @@
         "password": "none"
     },
     {
-        "name": "CastlePeak-I6989",
+        "name": "CastlePeak",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -1917,7 +1905,7 @@
         "password": "none"
     },
     {
-        "name": "censis-I7985",
+        "name": "censis",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -1927,7 +1915,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -1974,7 +1962,7 @@
         "password": "none"
     },
     {
-        "name": "cg3104-I7382",
+        "name": "cg3104",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(5)",
@@ -2009,7 +1997,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -2134,7 +2122,7 @@
         "password": "none"
     },
     {
-        "name": "ChezBlackRTK01-I8656",
+        "name": "ChezBlackRTK01",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -2187,7 +2175,7 @@
         "password": "none"
     },
     {
-        "name": "CitrusGrove_RTCM-I7656",
+        "name": "CitrusGrove_RTCM",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -2246,13 +2234,13 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "GBR",
@@ -2268,23 +2256,55 @@
         "password": "none"
     },
     {
-        "name": "CMDC_Shop_B_CAT-I6679",
+        "name": "CMDC_Shop_B_CAT",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(20)",
-            " 1008(26)",
-            " 1013(19)",
-            " 1033(22)",
-            " 1073(6)",
-            " 1083(3)",
+            "1006(15)",
+            " 1008(14)",
+            " 1013(15)",
+            " 1033(13)",
+            " 1073(2)",
+            " 1083(2)",
             " 1093(2)",
             " 1123(2)",
-            " 1230(20)"
+            " 1230(15)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
         "latitude": 35.66,
         "longitude": -78.43,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "CMDCenter",
+        "format": "RTCM 3.3",
+        "rtcm_types": [
+            "1004(1)",
+            " 1005(10)",
+            " 1008(10)",
+            " 1012(1)",
+            " 1019(4)",
+            " 1020(2)",
+            " 1033(10)",
+            " 1042(4)",
+            " 1046(1)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(30)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "CAN",
+        "latitude": 53.92,
+        "longitude": -115.3,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -2302,7 +2322,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
@@ -2345,6 +2365,39 @@
         "country": "GBR",
         "latitude": 52.69,
         "longitude": -2.53,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "COALDALEAB",
+        "format": "RTCM 3.3",
+        "rtcm_types": [
+            "1004(1)",
+            " 1005(10)",
+            " 1008(10)",
+            " 1012(1)",
+            " 1019(3)",
+            " 1020(2)",
+            " 1033(10)",
+            " 1042(4)",
+            " 1046(1)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1107(1)",
+            " 1127(1)",
+            " 1230(31)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou+SBAS",
+        "country": "CAN",
+        "latitude": 49.74,
+        "longitude": -112.65,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -2411,8 +2464,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -2433,7 +2486,7 @@
         "password": "none"
     },
     {
-        "name": "CooperAngusFarm-I8449",
+        "name": "CooperAngusFarm",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -2465,7 +2518,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -2512,26 +2565,7 @@
         "password": "none"
     },
     {
-        "name": "CURRSTHCMR-I7881",
-        "format": "",
-        "rtcm_types": [
-            ""
-        ],
-        "systems": "",
-        "country": "AUS",
-        "latitude": -23.31,
-        "longitude": 148.87,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "sNTRIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "CWM_JAJO_RTK_RTCM3_X-I7757",
+        "name": "CWM_JAJO_RTK_RTCM3_X",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1006(1)",
@@ -2645,10 +2679,10 @@
         "password": "none"
     },
     {
-        "name": "CZChor-I8498",
+        "name": "CZChor",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
+            "1005(31)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -2670,7 +2704,7 @@
         "password": "none"
     },
     {
-        "name": "Dabrowa-I8609",
+        "name": "Dabrowa",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -2694,7 +2728,7 @@
         "password": "none"
     },
     {
-        "name": "DailySweetJay-I7018",
+        "name": "DailySweetJay",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -2785,7 +2819,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "GBR",
@@ -2809,7 +2843,7 @@
             " 1019(3)",
             " 1020(3)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(2)",
             " 1045(2)",
             " 1046(2)",
             " 1077(1)",
@@ -2887,7 +2921,7 @@
         "password": "none"
     },
     {
-        "name": "DE_NDS_WNK-I7605",
+        "name": "DE_NDS_WNK",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -2924,7 +2958,7 @@
             " 1008(10)",
             " 1012(1)",
             " 1019(3)",
-            " 1020(2)",
+            " 1020(3)",
             " 1033(10)",
             " 1042(6)",
             " 1046(1)",
@@ -2932,7 +2966,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
@@ -2948,7 +2982,7 @@
         "password": "none"
     },
     {
-        "name": "deepsouth-I7917",
+        "name": "deepsouth",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -2973,7 +3007,7 @@
         "password": "none"
     },
     {
-        "name": "Deny-I7462",
+        "name": "Deny",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -3026,7 +3060,7 @@
         "password": "none"
     },
     {
-        "name": "DFS-257-I8551",
+        "name": "DFS-257",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -3050,7 +3084,7 @@
         "password": "none"
     },
     {
-        "name": "dha_bailey-I8583",
+        "name": "dha_bailey",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -3074,7 +3108,7 @@
         "password": "none"
     },
     {
-        "name": "DiamondMBase1-I7388",
+        "name": "DiamondMBase1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -3143,7 +3177,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3175,7 +3209,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3329,7 +3363,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3357,9 +3391,9 @@
         "rtcm_types": [
             "1004(2)",
             " 1006(14)",
-            " 1008(14)",
+            " 1008(17)",
             " 1012(2)",
-            " 1013(12)",
+            " 1013(16)",
             " 1033(15)"
         ],
         "systems": "GPS+GLO",
@@ -3413,7 +3447,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3492,7 +3526,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(5)",
+            " 1042(6)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3573,7 +3607,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3619,17 +3653,17 @@
         "password": "none"
     },
     {
-        "name": "EAST_TN-I7672",
+        "name": "EAST_TN",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
             " 1006(31)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
-            " 1020(2)",
+            " 1019(4)",
+            " 1020(3)",
             " 1033(10)",
-            " 1042(32)",
+            " 1042(10)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
@@ -3652,7 +3686,7 @@
         "password": "none"
     },
     {
-        "name": "EDE_FS-I8576",
+        "name": "EDE_FS",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -3662,7 +3696,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3684,18 +3718,18 @@
         "password": "none"
     },
     {
-        "name": "EDLC_Arena_A_CAT-I8601",
+        "name": "EDLC_Arena_A_CAT",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(20)",
-            " 1008(26)",
-            " 1013(20)",
-            " 1033(20)",
-            " 1073(4)",
-            " 1083(3)",
-            " 1093(3)",
-            " 1123(3)",
-            " 1230(20)"
+            "1006(14)",
+            " 1008(13)",
+            " 1013(13)",
+            " 1033(13)",
+            " 1073(2)",
+            " 1083(2)",
+            " 1093(2)",
+            " 1123(1)",
+            " 1230(13)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
@@ -3724,31 +3758,6 @@
         "country": "DEU",
         "latitude": 52.69,
         "longitude": 10.81,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "EIW-Herten-I8702",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1006(10)",
-            " 1008(10)",
-            " 1013(10)",
-            " 1033(10)",
-            " 1073(1)",
-            " 1083(1)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO",
-        "country": "DEU",
-        "latitude": 51.57,
-        "longitude": 7.16,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -3904,7 +3913,7 @@
         "password": "none"
     },
     {
-        "name": "EmsBase-I5830",
+        "name": "EmsBase",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -3938,7 +3947,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3974,6 +3983,30 @@
         "country": "NLD",
         "latitude": 52.22,
         "longitude": 6.85,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "ENSTABRE",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(1)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(1)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "FRA",
+        "latitude": 48.42,
+        "longitude": -4.47,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -4252,7 +4285,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -4274,7 +4307,7 @@
         "password": "none"
     },
     {
-        "name": "fasanv2-I8056",
+        "name": "fasanv2",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -4406,7 +4439,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -4460,7 +4493,7 @@
         "password": "none"
     },
     {
-        "name": "FIN_SAS_KII_KUO-I6333",
+        "name": "FIN_SAS_KII_KUO",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -4493,7 +4526,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -4523,11 +4556,11 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(4)",
-            " 1020(3)",
+            " 1019(3)",
+            " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
-            " 1046(3)",
+            " 1042(5)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -4682,7 +4715,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -4730,11 +4763,16 @@
     },
     {
         "name": "FPELY",
-        "format": "",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            ""
+            "1005(1)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "CAN",
         "latitude": 45.7,
         "longitude": -72.4,
@@ -4903,7 +4941,7 @@
         "password": "none"
     },
     {
-        "name": "geofis_ovni-I6682",
+        "name": "geofis_ovni",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -4913,8 +4951,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
-            " 1046(2)",
+            " 1042(5)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -4935,7 +4973,7 @@
         "password": "none"
     },
     {
-        "name": "geosense_f9p_rtcm-I8735",
+        "name": "geosense_f9p_rtcm",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -4969,7 +5007,7 @@
             " 1124(1)",
             " 1230(5)"
         ],
-        "systems": "GPS+GLO+BeiDou",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "DEU",
         "latitude": 51.49,
         "longitude": 7.42,
@@ -5009,7 +5047,7 @@
         "password": "none"
     },
     {
-        "name": "GILGA-I7889",
+        "name": "GILGA",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -5043,7 +5081,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -5065,7 +5103,7 @@
         "password": "none"
     },
     {
-        "name": "glenfyne-farms-I6790",
+        "name": "glenfyne-farms",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1077(1)",
@@ -5082,7 +5120,7 @@
         "longitude": 0.0,
         "height": 1.0,
         "network": "SNIP",
-        "ntrip_version": "sNTRIP",
+        "ntrip_version": "SNIP",
         "server_host": "rtk2go.com",
         "server_port": 2101,
         "registration_address": "https://www.rtk2go.com/",
@@ -5166,7 +5204,32 @@
         "password": "none"
     },
     {
-        "name": "GR_Kurlak-I8504",
+        "name": "GOT-CIA1",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1006(30)",
+            " 1033(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(1)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "BRA",
+        "latitude": -23.65,
+        "longitude": -52.61,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "GR_Kurlak",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -5302,7 +5365,7 @@
         "password": "none"
     },
     {
-        "name": "GrantRTK-I7229",
+        "name": "GrantRTK",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -5325,31 +5388,6 @@
         "password": "none"
     },
     {
-        "name": "GRAVIS_SG",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1006(1)",
-            " 1033(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(1)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "SGP",
-        "latitude": 1.35,
-        "longitude": 103.71,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "GRENAY",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -5361,7 +5399,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(60)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -5460,19 +5498,19 @@
         "rtcm_types": [
             "1004(1)",
             " 1005(10)",
-            " 1007(31)",
+            " 1007(30)",
             " 1008(10)",
             " 1012(1)",
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "POL",
@@ -5516,6 +5554,52 @@
         "password": "none"
     },
     {
+        "name": "GSI-NGW",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1124(1)"
+        ],
+        "systems": "GPS+GLO+BeiDou",
+        "country": "IDN",
+        "latitude": -7.4,
+        "longitude": 111.41,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "GSM-Samudera",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(10)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(10)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "IDN",
+        "latitude": -7.05,
+        "longitude": 112.68,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "GTER",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -5526,7 +5610,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -5549,7 +5633,7 @@
         "password": "none"
     },
     {
-        "name": "Gtown-I8499",
+        "name": "Gtown",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -5574,7 +5658,7 @@
         "password": "none"
     },
     {
-        "name": "GTT_Cluj-I8659",
+        "name": "GTT_Cluj",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -5653,7 +5737,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "FIN",
@@ -5704,7 +5788,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -5736,7 +5820,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -5800,7 +5884,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "DNK",
@@ -5844,7 +5928,7 @@
         "password": "none"
     },
     {
-        "name": "HenryFarms-I7267",
+        "name": "HenryFarms",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -5971,6 +6055,34 @@
         "password": "none"
     },
     {
+        "name": "HillFarm",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1004(1)",
+            " 1006(10)",
+            " 1008(10)",
+            " 1012(1)",
+            " 1033(30)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(30)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "GBR",
+        "latitude": 52.76,
+        "longitude": 1.3,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "HillsideForestry",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -6000,7 +6112,7 @@
         "password": "none"
     },
     {
-        "name": "HitchcockFarm-I7648",
+        "name": "HitchcockFarm",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -6034,7 +6146,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -6064,11 +6176,11 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(4)",
-            " 1020(2)",
+            " 1019(3)",
+            " 1020(3)",
             " 1033(10)",
-            " 1042(4)",
-            " 1046(1)",
+            " 1042(5)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -6121,7 +6233,7 @@
         "password": "none"
     },
     {
-        "name": "Hongset-I7109",
+        "name": "Hongset",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -6129,15 +6241,15 @@
             " 1008(10)",
             " 1012(1)",
             " 1019(3)",
-            " 1020(4)",
+            " 1020(3)",
             " 1033(10)",
             " 1042(3)",
-            " 1046(4)",
+            " 1046(3)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "NOR",
@@ -6218,7 +6330,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -6298,7 +6410,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -6331,12 +6443,12 @@
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
-            " 1046(1)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
@@ -6352,10 +6464,10 @@
         "password": "none"
     },
     {
-        "name": "Ikarugi212-I6111",
+        "name": "Ikarugi212",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(225)",
+            "1005(150)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -6376,11 +6488,11 @@
         "password": "none"
     },
     {
-        "name": "IndiaTN02-I8586",
+        "name": "IndiaTN02",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(31)",
-            " 1033(31)",
+            "1005(30)",
+            " 1033(30)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -6429,7 +6541,7 @@
         "password": "none"
     },
     {
-        "name": "INGLOCIVIL-I8020",
+        "name": "INGLOCIVIL",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -6662,7 +6774,7 @@
         "name": "JANKO93",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(31)",
+            "1005(30)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)"
@@ -6731,7 +6843,7 @@
         "password": "none"
     },
     {
-        "name": "JavaIoT-I8495",
+        "name": "JavaIoT",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -6796,8 +6908,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -6818,7 +6930,7 @@
         "password": "none"
     },
     {
-        "name": "JensenFarm-I7706",
+        "name": "JensenFarm",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -6870,7 +6982,7 @@
         "password": "none"
     },
     {
-        "name": "JinshitanNB-I8749",
+        "name": "JinshitanNB",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -6903,10 +7015,10 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(4)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -6935,10 +7047,10 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(2)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(5)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -7016,7 +7128,7 @@
         "name": "JOVAID",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(31)",
+            "1005(30)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)"
@@ -7158,7 +7270,7 @@
         "password": "none"
     },
     {
-        "name": "jusmos-I7955",
+        "name": "jusmos",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -7168,8 +7280,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -7225,7 +7337,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -7250,12 +7362,12 @@
         "name": "JWW100",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1008(31)",
+            "1008(30)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
@@ -7377,7 +7489,7 @@
         "password": "none"
     },
     {
-        "name": "KAENKAALI-I8567",
+        "name": "KAENKAALI",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -7433,11 +7545,11 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(4)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -7571,7 +7683,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -7662,10 +7774,10 @@
         "password": "none"
     },
     {
-        "name": "KCLLSouth-I6845",
+        "name": "KCLLSouth",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(29)",
+            "1005(30)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -7711,17 +7823,12 @@
         "password": "none"
     },
     {
-        "name": "kimptonhall-I8747",
-        "format": "RTCM 3.2",
+        "name": "kimptonhall",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1005(10)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(10)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL+BeiDou",
+        "systems": "",
         "country": "GBR",
         "latitude": 51.84,
         "longitude": -0.3,
@@ -7861,7 +7968,7 @@
         "password": "none"
     },
     {
-        "name": "KNAAPILA-I6773",
+        "name": "KNAAPILA",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -7911,7 +8018,7 @@
         "password": "none"
     },
     {
-        "name": "Knockclonagad-I7900",
+        "name": "Knockclonagad",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -7921,7 +8028,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -7947,7 +8054,7 @@
         "name": "knummi_kha",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(5)",
+            "1005(6)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -7977,7 +8084,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
+            " 1044(30)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -7985,7 +8093,7 @@
             " 1107(1)",
             " 1117(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+QZSS+BeiDou+SBAS",
         "country": "FIN",
@@ -8024,7 +8132,7 @@
         "password": "none"
     },
     {
-        "name": "kolmarden-I7868",
+        "name": "kolmarden",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -8049,7 +8157,7 @@
         "password": "none"
     },
     {
-        "name": "Konin-I6289",
+        "name": "Konin",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -8116,7 +8224,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8148,7 +8256,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8180,7 +8288,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8235,7 +8343,7 @@
         "password": "none"
     },
     {
-        "name": "Kozicki-I8096",
+        "name": "Kozicki",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -8267,7 +8375,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8318,12 +8426,12 @@
         "name": "kulhua",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(31)",
-            " 1033(31)",
+            "1006(30)",
+            " 1033(30)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL",
         "country": "FIN",
@@ -8349,8 +8457,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -8371,7 +8479,7 @@
         "password": "none"
     },
     {
-        "name": "Kwiek-I8520",
+        "name": "Kwiek",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -8435,31 +8543,6 @@
         "password": "none"
     },
     {
-        "name": "LACU-COR-ARGENTINA",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1006(10)",
-            " 1033(10)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1127(1)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "ARG",
-        "latitude": -30.98,
-        "longitude": -64.5,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "Laguna01",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -8467,10 +8550,11 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1020(3)",
+            " 1019(4)",
+            " 1020(2)",
             " 1033(10)",
-            " 1042(16)",
-            " 1046(3)",
+            " 1042(10)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -8536,7 +8620,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8585,7 +8669,7 @@
         "password": "none"
     },
     {
-        "name": "Lammintausta-I6575",
+        "name": "Lammintausta",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -8595,7 +8679,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8627,8 +8711,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(5)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -8673,22 +8757,18 @@
     },
     {
         "name": "Lassoo",
-        "format": "RTCM 3.3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
             "1004(1)",
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
-            " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "FIN",
@@ -8713,7 +8793,7 @@
             " 1008(30)",
             " 1012(1)",
             " 1033(30)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8740,16 +8820,16 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(7)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(1)",
+            " 1042(4)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "CHE",
@@ -8765,7 +8845,7 @@
         "password": "none"
     },
     {
-        "name": "LayoutbestBase3-I8616",
+        "name": "LayoutbestBase3",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -8790,7 +8870,7 @@
         "password": "none"
     },
     {
-        "name": "LayoutbestValparaiso-I8743",
+        "name": "LayoutbestValparaiso",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -8848,7 +8928,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8870,7 +8950,7 @@
         "password": "none"
     },
     {
-        "name": "Lengenfeld_AUT-I8193",
+        "name": "Lengenfeld_AUT",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -8933,7 +9013,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8965,7 +9045,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -8998,7 +9078,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -9021,31 +9101,7 @@
         "password": "none"
     },
     {
-        "name": "Litorinanranta2-I7632",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(2)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(1)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "FIN",
-        "latitude": 60.32,
-        "longitude": 22.88,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "LivingOnCrypto-I7770",
+        "name": "LivingOnCrypto",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1005(1)",
@@ -9081,7 +9137,7 @@
         "password": "none"
     },
     {
-        "name": "LodeFarm-I7158",
+        "name": "LodeFarm",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -9091,7 +9147,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -9120,10 +9176,10 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(4)",
+            " 1019(3)",
             " 1020(3)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(5)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
@@ -9171,7 +9227,7 @@
         "password": "none"
     },
     {
-        "name": "loppi-I8323",
+        "name": "loppi",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -9194,7 +9250,7 @@
         "password": "none"
     },
     {
-        "name": "LostwoodRTK-I8035",
+        "name": "LostwoodRTK",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -9309,7 +9365,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -9358,7 +9414,7 @@
         "name": "LUKASU",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
+            "1005(31)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)"
@@ -9410,7 +9466,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -9457,7 +9513,7 @@
         "password": "none"
     },
     {
-        "name": "Maciej-I7922",
+        "name": "Maciej",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -9491,14 +9547,14 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "FIN",
@@ -9573,7 +9629,7 @@
             " 1084(1)",
             " 1094(1)",
             " 1124(1)",
-            " 1230(10)"
+            " 1230(12)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
@@ -9636,7 +9692,7 @@
         "password": "none"
     },
     {
-        "name": "Maptek-I8704",
+        "name": "Maptek",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -9673,7 +9729,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -9695,7 +9751,7 @@
         "password": "none"
     },
     {
-        "name": "MarkovciRTK-I7231",
+        "name": "MarkovciRTK",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -9718,7 +9774,7 @@
         "password": "none"
     },
     {
-        "name": "MASCHERINA-I7247",
+        "name": "MASCHERINA",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -9728,8 +9784,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(5)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -9751,7 +9807,7 @@
         "password": "none"
     },
     {
-        "name": "MastFarms-I6820",
+        "name": "MastFarms",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -9860,8 +9916,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(5)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -9882,7 +9938,7 @@
         "password": "none"
     },
     {
-        "name": "McCaffreyField-I8756",
+        "name": "McCaffreyField",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -9948,7 +10004,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "GBR",
@@ -9964,7 +10020,33 @@
         "password": "none"
     },
     {
-        "name": "MCNKILL1985-I8384",
+        "name": "MCL_TWIN",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1006(10)",
+            " 1008(10)",
+            " 1033(10)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(10)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "CAN",
+        "latitude": 49.8,
+        "longitude": -94.49,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "MCNKILL1985",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -10083,7 +10165,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(30)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -10250,7 +10332,32 @@
         "password": "none"
     },
     {
-        "name": "MillerFarmsRTK-I7422",
+        "name": "MiBi",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1006(1)",
+            " 1033(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(1)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "DEU",
+        "latitude": -26.62,
+        "longitude": 28.08,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "MillerFarmsRTK",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -10366,7 +10473,7 @@
         "password": "none"
     },
     {
-        "name": "MJC_Saltersford-I6822",
+        "name": "MJC_Saltersford",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -10557,7 +10664,7 @@
             " 1019(4)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -10613,7 +10720,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -10683,11 +10790,11 @@
         "password": "none"
     },
     {
-        "name": "MPBSAS001-I8536",
+        "name": "MPBSAS001",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(15)",
+            " 1033(15)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -10826,7 +10933,7 @@
         "password": "none"
     },
     {
-        "name": "MtJoyAOGService-I6693",
+        "name": "MtJoyAOGService",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -10937,7 +11044,7 @@
         "password": "none"
     },
     {
-        "name": "myllytoyry-I6452",
+        "name": "myllytoyry",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -10947,7 +11054,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -10994,7 +11101,7 @@
         "password": "none"
     },
     {
-        "name": "Nakusp1-I8545",
+        "name": "Nakusp1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11090,7 +11197,7 @@
         "password": "none"
     },
     {
-        "name": "NDS-WTM-MR-I7228",
+        "name": "NDS-WTM-MR",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11113,7 +11220,7 @@
         "password": "none"
     },
     {
-        "name": "Nelsonbay-I7123",
+        "name": "Nelsonbay",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11170,8 +11277,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
-            " 1046(2)",
+            " 1042(6)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -11193,7 +11300,7 @@
         "password": "none"
     },
     {
-        "name": "nevala-I7717",
+        "name": "nevala",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11226,7 +11333,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -11273,7 +11380,7 @@
         "password": "none"
     },
     {
-        "name": "Nikishome-I6594",
+        "name": "Nikishome",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -11306,7 +11413,7 @@
         "password": "none"
     },
     {
-        "name": "NLD_DTC-I8149",
+        "name": "NLD_DTC",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11330,7 +11437,7 @@
         "password": "none"
     },
     {
-        "name": "NMN_RT-I7423",
+        "name": "NMN_RT",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(30)",
@@ -11428,7 +11535,7 @@
         "password": "none"
     },
     {
-        "name": "Norbit_HITRA-I6852",
+        "name": "Norbit_HITRA",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(1)",
@@ -11462,13 +11569,13 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "SWE",
@@ -11513,7 +11620,7 @@
         "password": "none"
     },
     {
-        "name": "NowyDwor-I7671",
+        "name": "NowyDwor",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11537,7 +11644,7 @@
         "password": "none"
     },
     {
-        "name": "NPPCentralTorre-I8140",
+        "name": "NPPCentralTorre",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(1)",
@@ -11562,7 +11669,7 @@
         "password": "none"
     },
     {
-        "name": "NTFbombala-I8051",
+        "name": "NTFbombala",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11586,7 +11693,7 @@
         "password": "none"
     },
     {
-        "name": "NTFgulcz-I8295",
+        "name": "NTFgulcz",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11609,17 +11716,12 @@
         "password": "none"
     },
     {
-        "name": "NTFJarek-I8097",
-        "format": "RTCM 3.2",
+        "name": "NTFJarek",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(1)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL+BeiDou",
+        "systems": "",
         "country": "POL",
         "latitude": 52.84,
         "longitude": 20.86,
@@ -11644,7 +11746,7 @@
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
-            " 1046(2)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -11695,7 +11797,7 @@
         "password": "none"
     },
     {
-        "name": "ntyfrm1-I7725",
+        "name": "ntyfrm1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11718,7 +11820,7 @@
         "password": "none"
     },
     {
-        "name": "Nysa-I7860",
+        "name": "Nysa",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -11752,7 +11854,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(12)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -11880,13 +11982,13 @@
         "name": "ojaaare",
         "format": "RTCM 3.3",
         "rtcm_types": [
-            "1005(31)",
+            "1005(30)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)",
             " 1104(1)",
             " 1124(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "EST",
@@ -12077,7 +12179,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -12089,6 +12191,31 @@
         "country": "FIN",
         "latitude": 62.52,
         "longitude": 25.69,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "ORLA_0",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1006(10)",
+            " 1033(10)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(10)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "USA",
+        "latitude": 40.47,
+        "longitude": -115.97,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -12127,7 +12254,7 @@
         "password": "none"
     },
     {
-        "name": "OsgoodeFarms-I7799",
+        "name": "OsgoodeFarms",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -12177,17 +12304,17 @@
         "password": "none"
     },
     {
-        "name": "Overtanget-I6783",
+        "name": "Overtanget",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -12243,7 +12370,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(7)"
+            " 1230(6)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "CAN",
@@ -12319,7 +12446,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -12341,7 +12468,7 @@
         "password": "none"
     },
     {
-        "name": "PalBase-I8508",
+        "name": "PalBase",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(2)",
@@ -12364,7 +12491,7 @@
         "password": "none"
     },
     {
-        "name": "palmitasrtk-I7117",
+        "name": "palmitasrtk",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -12413,7 +12540,7 @@
         "password": "none"
     },
     {
-        "name": "PAW_Farms_HOME-I7851",
+        "name": "PAW_Farms_HOME",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -12436,7 +12563,7 @@
         "password": "none"
     },
     {
-        "name": "PAW_Farms_PYRO-I8723",
+        "name": "PAW_Farms_PYRO",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -12611,16 +12738,16 @@
             " 1008(10)",
             " 1012(1)",
             " 1019(3)",
-            " 1020(1)",
+            " 1020(2)",
             " 1033(10)",
             " 1042(4)",
-            " 1046(2)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(33)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "USA",
@@ -12646,8 +12773,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(5)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -12694,12 +12821,12 @@
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
-            " 1074(2)",
-            " 1084(3)",
+            " 1074(1)",
+            " 1084(7)",
             " 1094(1)",
             " 1230(1)"
         ],
-        "systems": "GAL",
+        "systems": "GPS+GLO+GAL",
         "country": "FIN",
         "latitude": 60.58,
         "longitude": 25.74,
@@ -12796,7 +12923,7 @@
         "name": "PERO",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
+            "1005(31)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)"
@@ -12912,7 +13039,7 @@
         "password": "none"
     },
     {
-        "name": "pieczarka-I8065",
+        "name": "pieczarka",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -12988,6 +13115,30 @@
         "password": "none"
     },
     {
+        "name": "PINOST1",
+        "format": "RTCM 3.0",
+        "rtcm_types": [
+            "1004(1)",
+            " 1006(10)",
+            " 1008(10)",
+            " 1012(1)",
+            " 1013(10)",
+            " 1033(10)"
+        ],
+        "systems": "GPS+GLO",
+        "country": "ABW",
+        "latitude": 12.5,
+        "longitude": -69.98,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "PL_002",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -12995,7 +13146,7 @@
             " 1005(30)",
             " 1008(30)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(2)",
             " 1020(2)",
             " 1033(30)",
             " 1042(3)",
@@ -13165,37 +13316,14 @@
         "password": "none"
     },
     {
-        "name": "PovertyFlats-I8759",
-        "format": "RTCM 3",
+        "name": "PovertyFlats",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(5)",
-            " 1074(5)",
-            " 1084(5)",
-            " 1094(5)",
-            " 1230(5)"
-        ],
-        "systems": "GPS+GLO+GAL",
-        "country": "CAN",
-        "latitude": 51.74,
-        "longitude": -114.68,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "PovertyFlats-I8762",
-        "format": "RTCM 3",
-        "rtcm_types": [
-            "1005(5)",
-            " 1074(5)",
-            " 1084(5)",
-            " 1094(5)",
-            " 1230(5)"
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1230(1)"
         ],
         "systems": "GPS+GLO+GAL",
         "country": "CAN",
@@ -13285,8 +13413,8 @@
         "password": "none"
     },
     {
-        "name": "PRCDS01-I8757",
-        "format": "RTCM 3",
+        "name": "PRCDS01",
+        "format": "RTCM 3.3",
         "rtcm_types": [
             "1006(30)",
             " 1033(30)",
@@ -13346,7 +13474,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -13436,7 +13564,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -13613,7 +13741,7 @@
         "password": "none"
     },
     {
-        "name": "R8_rtk1-I7145",
+        "name": "R8_rtk1",
         "format": "RTCM 3.0",
         "rtcm_types": [
             "1004(1)",
@@ -13726,7 +13854,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -13748,30 +13876,6 @@
         "password": "none"
     },
     {
-        "name": "RAYA_RTCMV3",
-        "format": "RTCM 3.0",
-        "rtcm_types": [
-            "1004(1)",
-            " 1006(10)",
-            " 1012(1)",
-            " 1019(129)",
-            " 1020(129)",
-            " 1033(10)"
-        ],
-        "systems": "GPS+GLO",
-        "country": "ESP",
-        "latitude": 37.67,
-        "longitude": -4.73,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "REDCLIFFE_PERTH_WA",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -13780,7 +13884,7 @@
             " 1008(10)",
             " 1012(1)",
             " 1019(3)",
-            " 1020(3)",
+            " 1020(2)",
             " 1033(10)",
             " 1042(3)",
             " 1046(2)",
@@ -14020,7 +14124,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -14143,7 +14247,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -14165,7 +14269,7 @@
         "password": "none"
     },
     {
-        "name": "RokitnoPS-I7412",
+        "name": "RokitnoPS",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -14259,33 +14363,6 @@
         "password": "none"
     },
     {
-        "name": "RSPU_BASE-I8710",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1006(10)",
-            " 1008(10)",
-            " 1013(10)",
-            " 1033(10)",
-            " 1073(1)",
-            " 1083(1)",
-            " 1093(1)",
-            " 1123(1)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "BLR",
-        "latitude": 52.56,
-        "longitude": 29.33,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "RTK-Andover-MA",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -14340,7 +14417,7 @@
         "password": "none"
     },
     {
-        "name": "RTK42media-I8069",
+        "name": "RTK42media",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -14355,56 +14432,6 @@
         "country": "SWE",
         "latitude": 59.65,
         "longitude": 12.63,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "RTK_BASE-ID_TJ1-I7899",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1117(1)",
-            " 1127(1)"
-        ],
-        "systems": "GPS+GLO+GAL+QZSS+BeiDou",
-        "country": "IDN",
-        "latitude": -6.31,
-        "longitude": 106.68,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "RTK_BASE_KARETAP-I6962",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(24)",
-            " 1033(1)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1117(1)",
-            " 1127(1)"
-        ],
-        "systems": "GPS+GLO+GAL+QZSS+BeiDou",
-        "country": "POL",
-        "latitude": 50.28,
-        "longitude": 18.0,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -14450,7 +14477,7 @@
         "password": "none"
     },
     {
-        "name": "RTK_ROSS-I8565",
+        "name": "RTK_ROSS",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -14508,7 +14535,7 @@
         "password": "none"
     },
     {
-        "name": "RTKsanmiclaus-I6751",
+        "name": "RTKsanmiclaus",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -14580,7 +14607,7 @@
         "password": "none"
     },
     {
-        "name": "RUSE_BG-I8472",
+        "name": "RUSE_BG",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -14630,7 +14657,7 @@
         "password": "none"
     },
     {
-        "name": "RustOhlone-I8386",
+        "name": "RustOhlone",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -14655,7 +14682,7 @@
         "password": "none"
     },
     {
-        "name": "RV_AG-I8424",
+        "name": "RV_AG",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -14679,15 +14706,11 @@
     },
     {
         "name": "RyPeter",
-        "format": "RTCM 3.2",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1005(8)",
-            " 1077(7)",
-            " 1087(8)",
-            " 1097(8)",
-            " 1127(8)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL+BeiDou",
+        "systems": "",
         "country": "UKR",
         "latitude": 48.4,
         "longitude": 31.44,
@@ -14723,7 +14746,7 @@
         "password": "none"
     },
     {
-        "name": "Sadonmaa-I7986",
+        "name": "Sadonmaa",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -14780,7 +14803,7 @@
         "password": "none"
     },
     {
-        "name": "Samudera-Shipyard-I7690",
+        "name": "Samudera-Shipyard",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -14811,10 +14834,10 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
-            " 1020(3)",
+            " 1019(2)",
+            " 1020(4)",
             " 1033(10)",
-            " 1042(5)",
+            " 1042(6)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -14860,7 +14883,7 @@
         "password": "none"
     },
     {
-        "name": "SapsfordStNorthgate-I8519",
+        "name": "SapsfordStNorthgate",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -14941,7 +14964,7 @@
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
-            " 1008(30)",
+            " 1008(29)",
             " 1013(10)",
             " 1033(30)",
             " 1075(1)",
@@ -14993,8 +15016,8 @@
             "1004(1)",
             " 1006(10)",
             " 1012(1)",
-            " 1019(113)",
-            " 1020(113)",
+            " 1019(129)",
+            " 1020(129)",
             " 1033(10)"
         ],
         "systems": "GPS+GLO",
@@ -15055,7 +15078,7 @@
         "password": "none"
     },
     {
-        "name": "SdrKildal-I7280",
+        "name": "SdrKildal",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -15147,7 +15170,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -15236,7 +15259,7 @@
         "password": "none"
     },
     {
-        "name": "SES_LANDFILL-I7302",
+        "name": "SES_LANDFILL",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1004(1)",
@@ -15261,7 +15284,7 @@
         "password": "none"
     },
     {
-        "name": "sfj01-I7629",
+        "name": "sfj01",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(30)",
@@ -15354,7 +15377,7 @@
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
-            " 1046(2)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -15375,7 +15398,7 @@
         "password": "none"
     },
     {
-        "name": "SGMCSURATCMR-I8727",
+        "name": "SGMCSURATCMR",
         "format": "CMR+",
         "rtcm_types": [
             "CMR+(1)"
@@ -15394,18 +15417,12 @@
         "password": "none"
     },
     {
-        "name": "SGMCSURATRTCM-I6262",
-        "format": "RTCM 3.2",
+        "name": "SGMCSURATRTCM",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1004(1)",
-            " 1006(10)",
-            " 1008(10)",
-            " 1012(1)",
-            " 1013(10)",
-            " 1033(10)",
-            " 1230(10)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO",
+        "systems": "",
         "country": "AUS",
         "latitude": -27.25,
         "longitude": 149.08,
@@ -15502,7 +15519,7 @@
         "password": "none"
     },
     {
-        "name": "Sielec-I8754",
+        "name": "Sielec",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -15536,13 +15553,13 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "FIN",
@@ -15583,9 +15600,9 @@
         "name": "SilverMoonlightRanch",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(900)",
-            " 1033(43)",
-            " 1077(4)",
+            "1006(300)",
+            " 1033(75)",
+            " 1077(6)",
             " 1087(5)",
             " 1097(4)",
             " 1127(4)"
@@ -15689,7 +15706,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -15739,7 +15756,7 @@
         "password": "none"
     },
     {
-        "name": "Skrzyszow21-I7773",
+        "name": "Skrzyszow21",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -15889,7 +15906,7 @@
         "rtcm_types": [
             "1005(1)",
             " 1019(1)",
-            " 1020(1)",
+            " 1020(2)",
             " 1042(1)",
             " 1046(1)",
             " 1077(1)",
@@ -15912,7 +15929,7 @@
         "password": "none"
     },
     {
-        "name": "SNsoussane-I7620",
+        "name": "SNsoussane",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1005(1)",
@@ -15950,7 +15967,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
@@ -16004,7 +16021,7 @@
         "name": "SOKACBB",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(31)",
+            "1005(30)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)"
@@ -16099,14 +16116,14 @@
     },
     {
         "name": "SPLI1",
-        "format": "RTCM 3.2",
+        "format": "RTCM 3.3",
         "rtcm_types": [
             "1005(1)",
-            " 1019(19)",
-            " 1020(29)",
+            " 1019(14)",
+            " 1020(53)",
             " 1033(10)",
-            " 1042(45)",
-            " 1046(23)",
+            " 1042(21)",
+            " 1046(26)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)",
@@ -16132,7 +16149,7 @@
         "rtcm_types": [
             "1005(1)",
             " 1008(1)",
-            " 1019(3)",
+            " 1019(4)",
             " 1020(5)",
             " 1033(1)",
             " 1042(8)",
@@ -16158,7 +16175,7 @@
         "password": "none"
     },
     {
-        "name": "ST-WZL-JSN-I8596",
+        "name": "ST-WZL-JSN",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -16275,7 +16292,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -16331,7 +16348,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -16384,16 +16401,12 @@
         "password": "none"
     },
     {
-        "name": "Stewgler-I8549",
-        "format": "RTCM 3.2",
+        "name": "Stewgler",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1230(1)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL",
+        "systems": "",
         "country": "USA",
         "latitude": 40.46,
         "longitude": -75.0,
@@ -16407,7 +16420,7 @@
         "password": "none"
     },
     {
-        "name": "Stok_Lacki_GU-I6520",
+        "name": "Stok_Lacki_GU",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -16431,8 +16444,8 @@
         "password": "none"
     },
     {
-        "name": "STONERTK-I8763",
-        "format": "RTCM 3",
+        "name": "STONERTK",
+        "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
             " 1033(30)",
@@ -16591,7 +16604,7 @@
             " 1019(4)",
             " 1020(3)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(7)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -16620,7 +16633,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(2)",
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
@@ -16811,7 +16824,7 @@
         "password": "none"
     },
     {
-        "name": "SWE_Vaerlinge-I7197",
+        "name": "SWE_Vaerlinge",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -16866,7 +16879,7 @@
         "password": "none"
     },
     {
-        "name": "Szamocin-I6865",
+        "name": "Szamocin",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -16889,7 +16902,7 @@
         "password": "none"
     },
     {
-        "name": "Szarka-I8650",
+        "name": "Szarka",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -16923,7 +16936,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -17057,7 +17070,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -17086,11 +17099,11 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -17130,7 +17143,7 @@
         "password": "none"
     },
     {
-        "name": "Teira-I7984",
+        "name": "Teira",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -17140,7 +17153,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -17162,7 +17175,7 @@
         "password": "none"
     },
     {
-        "name": "Teklin-I7416",
+        "name": "Teklin",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -17272,7 +17285,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -17408,7 +17421,7 @@
         "password": "none"
     },
     {
-        "name": "Tiho1234-I8730",
+        "name": "Tiho1234",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -17432,7 +17445,7 @@
         "password": "none"
     },
     {
-        "name": "Tinge_RTK-I6699",
+        "name": "Tinge_RTK",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -17485,7 +17498,7 @@
         "name": "tjjusten1",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(39)",
+            "1005(31)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)",
@@ -17506,7 +17519,7 @@
         "password": "none"
     },
     {
-        "name": "TohokuUniv-I8546",
+        "name": "TohokuUniv",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -17596,8 +17609,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -17618,7 +17631,7 @@
         "password": "none"
     },
     {
-        "name": "TOMPV22-I8728",
+        "name": "TOMPV22",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -17738,7 +17751,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(30)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "GBR",
@@ -17754,7 +17767,7 @@
         "password": "none"
     },
     {
-        "name": "TR_MALLEMORT-I7120",
+        "name": "TR_MALLEMORT",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(10)",
@@ -17813,7 +17826,7 @@
         "password": "none"
     },
     {
-        "name": "Trippstadt-I8610",
+        "name": "Trippstadt",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -17836,7 +17849,7 @@
         "password": "none"
     },
     {
-        "name": "Trzebieszow-I8661",
+        "name": "Trzebieszow",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -17859,18 +17872,18 @@
         "password": "none"
     },
     {
-        "name": "TSCorsPMB-I8150",
+        "name": "TSCorsPMB",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(13)",
-            " 1013(13)",
-            " 1033(13)",
-            " 1073(4)",
+            "1006(10)",
+            " 1013(12)",
+            " 1033(12)",
+            " 1073(2)",
             " 1083(2)",
             " 1093(2)",
             " 1123(1)",
-            " 1230(13)",
-            " 4094(13)"
+            " 1230(10)",
+            " 4094(10)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "SUR",
@@ -17886,19 +17899,19 @@
         "password": "none"
     },
     {
-        "name": "tsukima2-I8744",
+        "name": "tsukima2",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(12)",
-            " 1008(12)",
+            "1006(10)",
+            " 1008(10)",
             " 1013(10)",
-            " 1033(12)",
+            " 1033(10)",
             " 1073(1)",
             " 1083(1)",
             " 1093(1)",
             " 1113(1)",
             " 1123(1)",
-            " 1230(12)"
+            " 1230(10)"
         ],
         "systems": "GPS+GLO+GAL+QZSS+BeiDou",
         "country": "JPN",
@@ -17941,8 +17954,8 @@
         "password": "none"
     },
     {
-        "name": "Tuulenkuja-I8760",
-        "format": "RTCM 3",
+        "name": "Tuulenkuja",
+        "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
             " 1005(10)",
@@ -18057,7 +18070,7 @@
         "password": "none"
     },
     {
-        "name": "Tystofte-I7022",
+        "name": "Tystofte",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -18200,12 +18213,12 @@
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
-            " 1046(1)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "JPN",
@@ -18257,7 +18270,7 @@
         "password": "none"
     },
     {
-        "name": "USA_CO_Alma1-I6518",
+        "name": "USA_CO_Alma1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -18363,18 +18376,11 @@
     },
     {
         "name": "uuhia",
-        "format": "RTCM 3.2",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1006(10)",
-            " 1033(10)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1114(60)",
-            " 1124(1)",
-            " 1230(10)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL+QZSS+BeiDou",
+        "systems": "",
         "country": "FIN",
         "latitude": 61.05,
         "longitude": 24.21,
@@ -18398,7 +18404,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -18420,6 +18426,29 @@
         "password": "none"
     },
     {
+        "name": "Vahapaa",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1230(1)"
+        ],
+        "systems": "GPS+GLO+GAL",
+        "country": "FIN",
+        "latitude": 61.26,
+        "longitude": 24.56,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "Vahijarvi",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -18430,7 +18459,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -18526,7 +18555,7 @@
         "password": "none"
     },
     {
-        "name": "VargaRTKhr-I8316",
+        "name": "VargaRTKhr",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1006(1)",
@@ -18551,17 +18580,12 @@
         "password": "none"
     },
     {
-        "name": "Vasemmainen-I8556",
-        "format": "RTCM 3.2",
+        "name": "Vasemmainen",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(1)"
+            ""
         ],
-        "systems": "GPS+GLO+GAL+BeiDou",
+        "systems": "",
         "country": "FIN",
         "latitude": 63.13,
         "longitude": 27.38,
@@ -18600,7 +18624,7 @@
         "password": "none"
     },
     {
-        "name": "Velta-I7392",
+        "name": "Velta",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -18610,8 +18634,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -18632,7 +18656,7 @@
         "password": "none"
     },
     {
-        "name": "VENA_F9P-I8554",
+        "name": "VENA_F9P",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -18664,7 +18688,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(2)",
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
@@ -18723,14 +18747,14 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "FIN",
@@ -18756,7 +18780,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -18788,8 +18812,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -18811,7 +18835,7 @@
         "password": "none"
     },
     {
-        "name": "VMAX-LAND-1-I6884",
+        "name": "VMAX-LAND-1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
@@ -18911,7 +18935,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(5)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -18992,7 +19016,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -19024,7 +19048,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -19152,7 +19176,7 @@
         "password": "none"
     },
     {
-        "name": "WarnerFarmsRTK-I7584",
+        "name": "WarnerFarmsRTK",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -19178,7 +19202,7 @@
         "password": "none"
     },
     {
-        "name": "warrakam-I6849",
+        "name": "warrakam",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -19188,8 +19212,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
-            " 1046(1)",
+            " 1042(3)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -19238,7 +19262,7 @@
         "password": "none"
     },
     {
-        "name": "wegenstetten_1-I8258",
+        "name": "wegenstetten_1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(30)",
@@ -19362,32 +19386,6 @@
         "password": "none"
     },
     {
-        "name": "WEXtmp-I8726",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1006(10)",
-            " 1008(10)",
-            " 1013(10)",
-            " 1033(10)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO+GAL",
-        "country": "AUS",
-        "latitude": -34.17,
-        "longitude": 142.15,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "WFDEVON",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -19413,21 +19411,21 @@
     },
     {
         "name": "WGRD_BASE_STATION",
-        "format": "RTCM 3.2",
+        "format": "RTCM 3.3",
         "rtcm_types": [
             "1005(1)",
-            " 1019(14)",
-            " 1020(17)",
+            " 1019(18)",
+            " 1020(15)",
             " 1041(225)",
-            " 1042(12)",
+            " 1042(10)",
             " 1044(113)",
-            " 1046(15)",
-            " 1074(14)",
-            " 1084(14)",
-            " 1094(14)",
-            " 1124(14)"
+            " 1046(13)",
+            " 1074(15)",
+            " 1084(15)",
+            " 1094(15)",
+            " 1124(15)"
         ],
-        "systems": "GPS+GLO+GAL+BeiDou",
+        "systems": "GPS+GLO+GAL+QZSS+BeiDou",
         "country": "USA",
         "latitude": 40.83,
         "longitude": -91.14,
@@ -19441,7 +19439,7 @@
         "password": "none"
     },
     {
-        "name": "WHF1-I7915",
+        "name": "WHF1",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
@@ -19451,8 +19449,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -19473,26 +19471,6 @@
         "password": "none"
     },
     {
-        "name": "WicksonCreekSUD1",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1230(10)"
-        ],
-        "systems": "",
-        "country": "USA",
-        "latitude": 30.74,
-        "longitude": -96.31,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "WIELICZKI",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -19503,7 +19481,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -19560,8 +19538,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(5)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -19582,7 +19560,7 @@
         "password": "none"
     },
     {
-        "name": "Wojtaszyce-I6372",
+        "name": "Wojtaszyce",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -19647,7 +19625,7 @@
         "password": "none"
     },
     {
-        "name": "wrack1-I7446",
+        "name": "wrack1",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -19660,31 +19638,6 @@
         "country": "GBR",
         "latitude": 50.74,
         "longitude": -2.48,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "WWU_KB",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(10)",
-            " 1033(10)",
-            " 1077(2)",
-            " 1087(2)",
-            " 1097(2)",
-            " 1127(2)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "USA",
-        "latitude": 48.73,
-        "longitude": -122.48,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -19729,7 +19682,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(2)",
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
@@ -19789,7 +19742,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -19822,7 +19775,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -19854,7 +19807,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -19887,7 +19840,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(5)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -19956,7 +19909,7 @@
         "password": "none"
     },
     {
-        "name": "YSAO_Peltoniemi-I5829",
+        "name": "YSAO_Peltoniemi",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
@@ -20002,7 +19955,7 @@
         "password": "none"
     },
     {
-        "name": "Zerniki-I7659",
+        "name": "Zerniki",
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",

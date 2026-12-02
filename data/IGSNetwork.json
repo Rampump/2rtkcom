@@ -11332,13 +11332,13 @@
     "Receiver": {
       "DateInstalled": "2025-08-20T12:15Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "6.40",
+      "FirmwareVersion": "6.60",
       "Name": "TRIMBLE ALLOY",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+QZSS+SBAS",
       "SerialNumber": "6023R40130"
     },
     "State": "Wallis and Futuna",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [
       {
         "Distance": 4485,
@@ -17348,13 +17348,13 @@
     "Receiver": {
       "DateInstalled": "2025-09-08T07:05Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "6.40",
+      "FirmwareVersion": "6.60",
       "Name": "TRIMBLE ALLOY",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+QZSS+SBAS",
       "SerialNumber": "6139R40155"
     },
     "State": "",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [
       {
         "Distance": 2649,

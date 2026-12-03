@@ -2801,7 +2801,14 @@ Free RTK Base Station Map</p>
     /* ==========================================================
      * 10. 基准站点
      * ========================================================== */
+    /* 图层加载令牌：切源时 +1。
+     * 没有它会出现"串台"：页面启动会默认加载 IGS（文件大、返回慢），
+     * 用户紧接着点了别的源，新源先到、IGS 后到，IGS 的回调把
+     * activeStationType 改成 isIgs 并清掉覆盖圈 —— 表现就是圆圈怎么点都不出来。 */
+    var layerLoadToken = 0;
+
     function removeAllStations() {
+      layerLoadToken++;
       var toRemove = viewer.entities.values.filter(function (e) { return e.stationType; });
       toRemove.forEach(function (e) { viewer.entities.remove(e); });
       stationIndex = [];
@@ -3244,12 +3251,16 @@ Free RTK Base Station Map</p>
     document.getElementById('loadRtkButton').addEventListener('click', function () {
       setActiveButton('loadRtkButton');
       removeAllStations();
+      var token = layerLoadToken;
       fetch('./data/2rtk.json')
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then(function (data) { addRtkEntities(data, Cesium.Color.CYAN, 'isRtk'); })
+        .then(function (data) {
+          if (token !== layerLoadToken) return;
+          addRtkEntities(data, Cesium.Color.CYAN, 'isRtk');
+        })
         .catch(function (err) {
           console.warn('[2RTK] 2RTK 数据加载失败:', err && err.message);
           showInfoError(t('rtkNotReady'), t('rtkNotReadyHint'));
@@ -3259,18 +3270,26 @@ Free RTK Base Station Map</p>
     document.getElementById('loadRtk2goButton').addEventListener('click', function () {
       setActiveButton('loadRtk2goButton');
       removeAllStations();
+      var token = layerLoadToken;
       fetch('./data/rtk2go.json')
         .then(function (res) { return res.json(); })
-        .then(function (data) { addRtkEntities(data, Cesium.Color.ORANGE, 'isRtk2go'); })
+        .then(function (data) {
+          if (token !== layerLoadToken) return;
+          addRtkEntities(data, Cesium.Color.ORANGE, 'isRtk2go');
+        })
         .catch(function (err) { console.warn('[2RTK] RTK2 数据加载失败:', err && err.message); });
     });
 
     document.getElementById('loadCrtkButton').addEventListener('click', function () {
       setActiveButton('loadCrtkButton');
       removeAllStations();
+      var token = layerLoadToken;
       fetch('./data/France.json')
         .then(function (res) { return res.json(); })
-        .then(function (data) { addRtkEntities(data, Cesium.Color.MAGENTA, 'isCrtk'); })
+        .then(function (data) {
+          if (token !== layerLoadToken) return;
+          addRtkEntities(data, Cesium.Color.MAGENTA, 'isCrtk');
+        })
         .catch(function (err) { console.warn('[2RTK] CRTK 数据加载失败:', err && err.message); });
     });
 
@@ -3316,12 +3335,14 @@ Free RTK Base Station Map</p>
     document.getElementById('loadIgsButton').addEventListener('click', function () {
       setActiveButton('loadIgsButton');
       removeAllStations();
+      var token = layerLoadToken;
       fetch('./data/IGSNetwork.json')
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
         .then(function (raw) {
+          if (token !== layerLoadToken) return;
           addRtkEntities(normalizeIgsStations(raw), Cesium.Color.LIME, 'isIgs');
         })
         .catch(function (err) { console.warn('[2RTK] IGS 数据加载失败:', err && err.message); });
@@ -3330,12 +3351,16 @@ Free RTK Base Station Map</p>
     document.getElementById('loadAuscorsButton').addEventListener('click', function () {
       setActiveButton('loadAuscorsButton');
       removeAllStations();
+      var token = layerLoadToken;
       fetch('./data/auscors.json')
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then(function (data) { addRtkEntities(data, Cesium.Color.GOLD, 'isAuscors'); })
+        .then(function (data) {
+          if (token !== layerLoadToken) return;
+          addRtkEntities(data, Cesium.Color.GOLD, 'isAuscors');
+        })
         .catch(function (err) {
           console.warn('[2RTK] AUSCORS 数据加载失败:', err && err.message);
           showInfoError(t('auscorsNotReady'), t('auscorsNotReadyHint'));
@@ -3345,12 +3370,16 @@ Free RTK Base Station Map</p>
     document.getElementById('loadEarthscopeButton').addEventListener('click', function () {
       setActiveButton('loadEarthscopeButton');
       removeAllStations();
+      var token = layerLoadToken;
       fetch('./data/earthscope.json')
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
         })
-        .then(function (data) { addRtkEntities(data, Cesium.Color.SKYBLUE, 'isEarthscope'); })
+        .then(function (data) {
+          if (token !== layerLoadToken) return;
+          addRtkEntities(data, Cesium.Color.SKYBLUE, 'isEarthscope');
+        })
         .catch(function (err) { console.warn('[2RTK] EarthScope 数据加载失败:', err && err.message); });
     });
 

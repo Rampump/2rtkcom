@@ -1000,6 +1000,7 @@ Free RTK Base Station Map</p>
         hideStationLabels: '隐藏站点标签',
         showCoverage: '显示覆盖范围',
         hideCoverage: '隐藏覆盖范围',
+        coverageZoomHint: '视角太高了，放大到 800 km 以内才会显示 10 km 覆盖范围',
         loading: '数据加载中…',
         updatedAt: '数据更新时间',
         ok: '成功',
@@ -1153,6 +1154,7 @@ Free RTK Base Station Map</p>
         hideStationLabels: 'Hide Station Labels',
         showCoverage: 'Show Coverage Areas',
         hideCoverage: 'Hide Coverage Areas',
+        coverageZoomHint: 'View is too high — zoom in below 800 km to see the 10 km coverage areas',
         loading: 'Loading data…',
         updatedAt: 'Updated',
         ok: 'OK',
@@ -1579,6 +1581,21 @@ Free RTK Base Station Map</p>
 
     var COVERAGE_RADIUS = 10000;   // 覆盖范围半径：10 公里
 
+    /* 覆盖范围的渲染策略（这是之前"只有 2RTK 能看到圆圈"的原因）
+     *
+     * 早期实现给每个站点都塞一个 10 km 的 ellipse。2RTK 只有 1 个站，圆圈正常；
+     * 其它源动辄 700～1300 个站，一下子创建 1300 个带描边的椭圆（折线+填充两套
+     * Geometry），Cesium 要么卡到出不来、要么直接不渲染，看起来就是"点了没反应"。
+     * 而且 10 km 在整球视角下不足 1 像素，本来就画了看不见。
+     *
+     * 现在改成按需生成：只在镜头拉近到 800 km 以下时，为"当前视野内"的站点
+     * 补圆圈，最多 600 个；镜头拉回高处或切换数据源时立刻回收。
+     */
+    var COVERAGE_ZOOM_MAX_HEIGHT = 800000;   // 相机高度阈值（米）
+    var COVERAGE_MAX_RINGS = 600;            // 同屏圆圈上限，兜住密集区
+    var stationIndex = [];                   // 当前图层站点索引（生成圆圈用）
+    var coverageEntities = {};               // stationId -> 覆盖圈 entity
+
     /* ==========================================================
      * 4. 创建 Viewer
      *    baseLayerPicker 使用 Cesium 自带控件，
@@ -1857,10 +1874,13 @@ Free RTK Base Station Map</p>
 
     document.getElementById('toggleCoverage').addEventListener('click', function () {
       coverageVisible = !coverageVisible;
-      viewer.entities.values.forEach(function (entity) {
-        if (entity.ellipse && entity.stationType && entity.parentId) entity.show = coverageVisible;
-      });
       refreshControlLabels();
+      refreshCoverage();
+      // 视角太高时圆圈按设计不画，明确告诉用户原因，别让人以为按钮坏了
+      if (coverageVisible && !hasCoverageRings()
+          && viewer.camera.positionCartographic.height > COVERAGE_ZOOM_MAX_HEIGHT) {
+        showHint(t('coverageZoomHint'));
+      }
     });
 
     /* ==========================================================
@@ -2784,6 +2804,8 @@ Free RTK Base Station Map</p>
     function removeAllStations() {
       var toRemove = viewer.entities.values.filter(function (e) { return e.stationType; });
       toRemove.forEach(function (e) { viewer.entities.remove(e); });
+      stationIndex = [];
+      coverageEntities = {};
     }
 
     /**
@@ -3009,30 +3031,147 @@ Free RTK Base Station Map</p>
 
         if (isIgs) return;
 
-        // 覆盖范围：单圈半径 10 公里的圆
-        var ring = viewer.entities.add({
-          id: stationId + '_coverage',
+        // 覆盖范围不在这里建：登记进索引，由 refreshCoverage() 按视野/缩放按需生成
+        stationIndex.push({
+          id: stationId,
           name: station.name,
-          position: Cesium.Cartesian3.fromDegrees(lon, lat),
-          ellipse: {
-            semiMinorAxis: COVERAGE_RADIUS,
-            semiMajorAxis: COVERAGE_RADIUS,
-            height: 0,
-            material: color.withAlpha(0.06),
-            outline: true,
-            outlineColor: color.withAlpha(0.8)
-          },
-          description: description,
-          stationType: stationType,
-          parentId: stationId,
-          show: coverageVisible
+          lon: lon,
+          lat: lat,
+          color: color,
+          type: stationType,
+          description: description
         });
-        ring._station = station;
-        ring._stationType = stationType;
       });
 
+      refreshCoverage();
       fitToStations(points);
     }
+
+    /* ----------------------------------------------------------
+     * 覆盖范围（10 km 圆圈）按需渲染
+     * 详见文件头部 COVERAGE_* 常量处的说明：
+     * 全量创建上千个椭圆会直接卡死/不渲染，所以只画视野内、且已拉近的那部分。
+     * ---------------------------------------------------------- */
+    function hasCoverageRings() {
+      for (var k in coverageEntities) { if (coverageEntities.hasOwnProperty(k)) return true; }
+      return false;
+    }
+
+    function clearCoverageRings() {
+      Object.keys(coverageEntities).forEach(function (key) {
+        var entity = coverageEntities[key];
+        if (entity) viewer.entities.remove(entity);
+      });
+      coverageEntities = {};
+    }
+
+    function currentViewRectangle() {
+      try {
+        return viewer.camera.computeViewRectangle(viewer.scene.globe.ellipsoid) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function createCoverageRing(st) {
+      return viewer.entities.add({
+        id: st.id + '_coverage',
+        name: st.name,
+        position: Cesium.Cartesian3.fromDegrees(st.lon, st.lat),
+        ellipse: {
+          semiMinorAxis: COVERAGE_RADIUS,
+          semiMajorAxis: COVERAGE_RADIUS,
+          // 抬 30 m：height:0 的平面正好压在椭球面上，会被地球自身遮掉 / 打架
+          height: 30,
+          material: st.color.withAlpha(0.10),
+          outline: true,
+          outlineColor: st.color.withAlpha(0.85),
+          outlineWidth: 1
+        },
+        description: st.description,
+        stationType: st.type,
+        parentId: st.id,
+        show: true
+      });
+    }
+
+    /**
+     * 同步覆盖圈：加视野内该有的、删视野外多余的。
+     * 关掉覆盖范围 / 当前是 IGS 图层 / 视角高于 800 km 时，整批回收。
+     */
+    function refreshCoverage() {
+      if (!coverageVisible || !stationIndex.length || activeStationType === 'isIgs') {
+        clearCoverageRings();
+        return;
+      }
+
+      var cameraHeight = viewer.camera.positionCartographic
+        ? viewer.camera.positionCartographic.height : 0;
+      if (cameraHeight > COVERAGE_ZOOM_MAX_HEIGHT) {
+        clearCoverageRings();
+        return;
+      }
+
+      var rect = currentViewRectangle();
+      if (!rect) {
+        clearCoverageRings();
+        return;
+      }
+
+      // 视野外扩 0.5°，避免镜头边缘的圈一闪一闪
+      var west = Cesium.Math.toDegrees(rect.west) - 0.5;
+      var east = Cesium.Math.toDegrees(rect.east) + 0.5;
+      var south = Cesium.Math.toDegrees(rect.south) - 0.5;
+      var north = Cesium.Math.toDegrees(rect.north) + 0.5;
+      var crossAntimeridian = west > east;   // 视野跨 180° 经线
+
+      var wanted = {};
+      var added = 0;
+      for (var i = 0; i < stationIndex.length && added < COVERAGE_MAX_RINGS; i++) {
+        var st = stationIndex[i];
+        var lonHit = crossAntimeridian
+          ? (st.lon >= west || st.lon <= east)
+          : (st.lon >= west && st.lon <= east);
+        if (!lonHit || st.lat < south || st.lat > north) continue;
+
+        wanted[st.id] = true;
+        added++;
+        if (!coverageEntities[st.id]) coverageEntities[st.id] = createCoverageRing(st);
+      }
+
+      Object.keys(coverageEntities).forEach(function (key) {
+        if (!wanted[key]) {
+          viewer.entities.remove(coverageEntities[key]);
+          delete coverageEntities[key];
+        }
+      });
+    }
+
+    /* 镜头变化后重算覆盖圈：postRender 里节流，签名没变就不干活 */
+    var coverageSignature = '';
+    var coverageLastCheck = 0;
+    viewer.scene.postRender.addEventListener(function () {
+      var now = Date.now();
+      if (now - coverageLastCheck < 400) return;
+      coverageLastCheck = now;
+
+      var rect = currentViewRectangle();
+      var cameraHeight = viewer.camera.positionCartographic
+        ? viewer.camera.positionCartographic.height : 0;
+      var signature = [
+        Math.round(cameraHeight / 25000),
+        rect ? Math.round(Cesium.Math.toDegrees(rect.west) * 5) : 'x',
+        rect ? Math.round(Cesium.Math.toDegrees(rect.east) * 5) : 'x',
+        rect ? Math.round(Cesium.Math.toDegrees(rect.south) * 5) : 'x',
+        rect ? Math.round(Cesium.Math.toDegrees(rect.north) * 5) : 'x',
+        coverageVisible ? 1 : 0,
+        activeStationType || ''
+      ].join('|');
+
+      if (signature === coverageSignature) return;
+      coverageSignature = signature;
+      refreshCoverage();
+    });
 
     /**
      * 切换数据源后统一回到整球视角，并强制打开自转。
@@ -3090,6 +3229,16 @@ Free RTK Base Station Map</p>
       el.innerHTML = '<div class="fail">' + title + '</div>'
         + (hint ? '<div class="sub">' + hint + '</div>' : '');
       setTimeout(renderUpdateInfo, 8000);
+    }
+
+    /* 中性提示：复用底部状态条，几秒后回到"数据更新时间" */
+    var hintTimer = null;
+    function showHint(text) {
+      var el = document.getElementById('updateInfo');
+      if (!el) return;
+      el.innerHTML = '<div class="sub">' + text + '</div>';
+      if (hintTimer) clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () { renderUpdateInfo(); }, 6000);
     }
 
     document.getElementById('loadRtkButton').addEventListener('click', function () {

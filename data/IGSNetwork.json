@@ -3131,7 +3131,7 @@
       "MarkerUp": 0.008,
       "Name": "TRM115000.00",
       "Radome": "NONE",
-      "SerialNumber": "1551129596"
+      "SerialNumber": "65463G0038"
     },
     "City": "Belem",
     "Clock": {
@@ -3182,10 +3182,10 @@
     "Receiver": {
       "DateInstalled": "2024-07-25T14:54Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "48.01",
-      "Name": "TRIMBLE NETR8",
-      "SatelliteSystem": "GPS+GLO",
-      "SerialNumber": "4923K35492"
+      "FirmwareVersion": "6.60",
+      "Name": "TRIMBLE ALLOY",
+      "SatelliteSystem": "GPS+GLO+GAL+BDS+SBAS",
+      "SerialNumber": "6542R40136"
     },
     "State": "Para",
     "Status": 4,
@@ -6120,13 +6120,13 @@
     "Receiver": {
       "DateInstalled": "2025-08-21T07:04Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "6.40",
+      "FirmwareVersion": "6.60",
       "Name": "TRIMBLE ALLOY",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+SBAS",
       "SerialNumber": "5945R40131"
     },
     "State": "Sao Paulo",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [],
     "X": 4163476.669,
     "Y": -4163821.936,
@@ -7633,7 +7633,7 @@
     "Receiver": {
       "DateInstalled": "2025-08-20T12:12Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "6.40",
+      "FirmwareVersion": "6.60",
       "Name": "TRIMBLE ALLOY",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+SBAS",
       "SerialNumber": "6023R40120"
@@ -18785,13 +18785,13 @@
     "Receiver": {
       "DateInstalled": "2025-09-08T05:36Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "6.40",
+      "FirmwareVersion": "6.60",
       "Name": "TRIMBLE ALLOY",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+QZSS+IRNSS+SBAS",
       "SerialNumber": "5829R40084"
     },
     "State": "",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [
       {
         "Distance": 2648,
@@ -27869,13 +27869,13 @@
     "Receiver": {
       "DateInstalled": "2025-08-21T08:43Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "6.40",
+      "FirmwareVersion": "6.60",
       "Name": "TRIMBLE ALLOY",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+QZSS+SBAS",
       "SerialNumber": "5945R40043"
     },
     "State": "Chatham Island",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [
       {
         "Distance": 17899,
@@ -32245,13 +32245,13 @@
     "Receiver": {
       "DateInstalled": "2025-08-20T09:31Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "6.40",
+      "FirmwareVersion": "6.60",
       "Name": "TRIMBLE ALLOY",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+SBAS",
       "SerialNumber": "5823R40011"
     },
     "State": "Tierra del Fuego",
-    "Status": 3,
+    "Status": 4,
     "TideGauges": [
       {
         "Distance": 4753,
@@ -45208,7 +45208,7 @@
     "Receiver": {
       "DateInstalled": "2026-05-07T11:22Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "4.90/7.905",
+      "FirmwareVersion": "4.91/7.905",
       "Name": "LEICA GR50",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+SBAS",
       "SerialNumber": "1873177"
@@ -45349,7 +45349,7 @@
     "Receiver": {
       "DateInstalled": "2026-05-07T08:25Z",
       "ElevCutoff": "5.0",
-      "FirmwareVersion": "4.90/7.905",
+      "FirmwareVersion": "4.91/7.905",
       "Name": "LEICA GR50",
       "SatelliteSystem": "GPS",
       "SerialNumber": "1873172"

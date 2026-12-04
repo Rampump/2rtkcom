@@ -3,17 +3,12 @@
         "name": "2RTK",
         "format": "RTCM3.x",
         "rtcm_types": [
-            "1005(3)",
-            "1074(3)",
-            "1084(3)",
-            "1094(3)",
-            "1124(3)",
-            "1114(3)"
+            "1005"
         ],
-        "systems": "BDS+GAL+GLO+GPS+IRNSS",
+        "systems": "GPS",
         "country": "CHN",
-        "latitude": 25.2082,
-        "longitude": 110.2802,
+        "latitude": 25.2034,
+        "longitude": 110.2775,
         "height": 0.0,
         "network": "2rtk",
         "ntrip_version": "2RTK_NtirpCaster",

@@ -22,30 +22,5 @@
         "registration_address": "https://2rtk.com",
         "username": null,
         "password": null
-    },
-    {
-        "name": "RTKGL",
-        "format": "RTCM3.x",
-        "rtcm_types": [
-            "1094(2)",
-            "1114(2)",
-            "1134(2)",
-            "1005(2)",
-            "1124(5)",
-            "1074(2)",
-            "1084(2)"
-        ],
-        "systems": "BDS+GAL+GLO+GPS+IRNSS",
-        "country": "CHN",
-        "latitude": 25.2035,
-        "longitude": 110.2776,
-        "height": 0.0,
-        "network": "2rtk",
-        "ntrip_version": "2RTK_NtirpCaster",
-        "server_host": "2rtk.net",
-        "server_port": 2101,
-        "registration_address": "https://2rtk.com",
-        "username": null,
-        "password": null
     }
 ]

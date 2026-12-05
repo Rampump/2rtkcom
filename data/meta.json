@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-04T19:59:00+00:00",
+  "last_update": "2026-12-05T04:56:28+00:00",
   "igs_network": {
     "ok": true,
     "file": "IGSNetwork.json"
@@ -17,32 +17,32 @@
       "name": "France",
       "file": "France.json",
       "ok": true,
-      "station_count": 1333,
-      "message": "成功处理 1333 个挂载点",
+      "station_count": 1330,
+      "message": "成功处理 1330 个挂载点",
       "stale": false
     },
     {
       "name": "2rtk",
       "file": "2rtk.json",
       "ok": true,
-      "station_count": 2,
-      "message": "成功处理 2 个挂载点",
+      "station_count": 1,
+      "message": "成功处理 1 个挂载点",
       "stale": false
     },
     {
       "name": "auscors",
       "file": "auscors.json",
       "ok": true,
-      "station_count": 942,
-      "message": "成功处理 942 个挂载点",
+      "station_count": 943,
+      "message": "成功处理 943 个挂载点",
       "stale": false
     },
     {
       "name": "earthscope",
       "file": "earthscope.json",
       "ok": true,
-      "station_count": 1151,
-      "message": "成功处理 1151 个挂载点",
+      "station_count": 1115,
+      "message": "成功处理 1115 个挂载点",
       "stale": false
     }
   ]

@@ -1824,6 +1824,10 @@ Free RTK Base Station Map</p>
       if (!pickerViewModel || !Cesium.knockout) return;
       var obs = Cesium.knockout.getObservable(pickerViewModel, 'selectedImagery');
       if (!obs || !obs.subscribe) return;
+      // 用户手动切到高德时也挂上看门狗（切走时它自己会清掉）
+      obs.subscribe(function () {
+        watchBasemapTiles(currentBasemapId());
+      });
       obs.subscribe(function () {
         var nowGcj = activeBasemapIsGcj();
         if (nowGcj === lastGcjState) return;
@@ -1885,6 +1889,81 @@ Free RTK Base Station Map</p>
       });
     }
 
+
+    /* ----------------------------------------------------------
+     * 高德瓦片看门狗
+     *
+     * 现象：手机端打开站点，高德底图全白，手动切 Esri 反而正常。
+     * 原因不在代码：autonavi 的 is.autonavi.com 只解析出 IPv6 地址
+     * （2408:875c:…，CDN 加速域名），部分移动网络/开代理时这条路径
+     * 拉不到瓦片；而 Viewer 初始化就用高德，失败后没有任何反馈，
+     * 地球就一直停在白色底图上。
+     *
+     * 这里在底图生效后隔几秒探一张瓦片，连续两次失败就自动降级到
+     * Esri 影像（或街道 / OSM），并用底部提示条告诉用户发生了什么。
+     * 成功则什么都不做，正常网络下没有任何额外开销。
+     * ---------------------------------------------------------- */
+    var basemapWatch = { id: null, attempts: 0, timer: null, switching: false };
+
+    function basemapSrcById(id) {
+      for (var i = 0; i < BASEMAPS.length; i++) {
+        if (BASEMAPS[i].id === id) return BASEMAPS[i];
+      }
+      return null;
+    }
+
+    function pickFallbackBasemap(excludeId) {
+      var order = ['esri-imagery', 'esri-street', 'osm'];
+      for (var i = 0; i < order.length; i++) {
+        var id = order[i];
+        if (id === excludeId) continue;
+        // 必须能在切换器里找到，且没被探测判定为不可达
+        for (var k = 0; k < VIEW_MODELS.length; k++) {
+          if (VIEW_MODELS[k].basemapId === id && probeState[id] !== 'fail') return id;
+        }
+      }
+      return null;
+    }
+
+    function watchBasemapTiles(id) {
+      if (basemapWatch.timer) { clearTimeout(basemapWatch.timer); basemapWatch.timer = null; }
+      if (!id || !/^amap/.test(id)) { basemapWatch.id = null; return; }
+      var src = basemapSrcById(id);
+      if (!src || !src.probe) { basemapWatch.id = null; return; }
+
+      basemapWatch.id = id;
+      basemapWatch.attempts = 0;
+
+      function check() {
+        if (basemapWatch.id !== id) return;   // 期间用户已切走
+        src.probe().then(function (ok) {
+          if (basemapWatch.id !== id) return;
+          if (ok) {
+            if (basemapWatch.attempts > 0) console.log('[2RTK] 底图 ' + id + ' 瓦片恢复可达');
+            basemapWatch.attempts = 0;
+            return;
+          }
+          basemapWatch.attempts++;
+          if (basemapWatch.attempts < 2) {
+            basemapWatch.timer = setTimeout(check, 2000);
+            return;
+          }
+          if (basemapWatch.switching) return;
+          var alt = pickFallbackBasemap(id);
+          if (!alt) return;
+          basemapWatch.switching = true;
+          if (activateBasemap(alt)) {
+            var altName = basemapSrcById(alt) ? basemapSrcById(alt).name : alt;
+            console.warn('[2RTK] 高德瓦片连续不可达，已自动降级到 ' + alt);
+            showHint(LANG === 'zh' ? ('高德瓦片在当前网络不可达，已自动切换到 ' + altName)
+                                   : ('AMap tiles unreachable, switched to ' + altName));
+          }
+          setTimeout(function () { basemapWatch.switching = false; }, 5000);
+        });
+      }
+
+      basemapWatch.timer = setTimeout(check, 3000);
+    }
 
     /* ==========================================================
      * 6. 卫星分类配置
@@ -4156,6 +4235,7 @@ Free RTK Base Station Map</p>
      * ========================================================== */
     refreshControlLabels();
     initBasemapAvailability();
+    watchBasemapTiles(currentBasemapId());
     loadMetaInfo();
     loadSatellites();
     loadSatMeta();

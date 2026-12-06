@@ -30,6 +30,8 @@ SITE_DIR = os.path.join(ROOT, 'site')
 
 # files.json 不收录的自身元数据文件
 EXCLUDED = {'files.json', 'meta.json'}
+# 不生成瘦身索引的文件：卫星星历/元信息不是"站点表"，字段有各自语义
+LITE_EXCLUDED = {'sat-meta.json', 'meta.json', 'files.json', 'tle-gnss.json'}
 
 DEFAULT_SITE_ORIGIN = 'https://2rtk.com'
 DEFAULT_HOME_ORIGIN = 'https://2rtk.com'
@@ -89,6 +91,22 @@ def write_files_json():
     return names
 
 
+def config_js_content():
+    """config.js 的内容（同时也是内联进 index.html 的那一段）"""
+    ion_token = os.environ.get('CESIUM_ION_TOKEN', '').strip()
+    payload = {
+        'cesiumIonToken': ion_token,
+        'siteOrigin': get_site_origin(),
+        'homeOrigin': get_home_origin(),
+    }
+    return (
+        '/* 由 scripts/build.py 生成，请勿手工编辑或提交 */\n'
+        'window.__2RTK_CONFIG = '
+        + json.dumps(payload, ensure_ascii=False)
+        + ';\n'
+    )
+
+
 def write_config_js(dist_dir):
     ion_token = os.environ.get('CESIUM_ION_TOKEN', '').strip()
     origin = get_site_origin()
@@ -100,17 +118,7 @@ def write_config_js(dist_dir):
         print("[info] 未配置 Ion 凭证，将使用公共图源（Esri 影像 / Esri 街道 / OSM）")
     print(f"[info] 地图站: {origin} | 首页站: {home}")
 
-    payload = {
-        'cesiumIonToken': ion_token,
-        'siteOrigin': origin,
-        'homeOrigin': home,
-    }
-    content = (
-        '/* 由 scripts/build.py 生成，请勿手工编辑或提交 */\n'
-        'window.__2RTK_CONFIG = '
-        + json.dumps(payload, ensure_ascii=False)
-        + ';\n'
-    )
+    content = config_js_content()
     with open(os.path.join(dist_dir, 'config.js'), 'w', encoding='utf-8') as f:
         f.write(content)
     # 同步一份到根目录，便于本地直接 python -m http.server 预览（已在 .gitignore 中排除）
@@ -118,6 +126,74 @@ def write_config_js(dist_dir):
     if not os.environ.get('CF_PAGES'):
         with open(os.path.join(ROOT, 'config.js'), 'w', encoding='utf-8') as f:
             f.write(content)
+
+
+def write_lite_data(dst_data):
+    """为每个站点数据文件生成瘦身索引 <name>.lite.json。
+
+    为什么需要：全量数据里塞了大量"点开详情才用得到"的字段
+    （NTRIP 源的 registration_address/username/password，IGS 的站志
+    Antenna/Receiver/Product 日期表），单站 0.5~1.3 KB，135 个 IGS 站
+    就要 705 KB，国内链路首屏十几秒。瘦身文件只保留画点与列表所需字段，
+    IGS 705 KB -> 65 KB，其余源各瘦 50%~60%。
+    前端先画瘦身索引秒出点位，再后台拉全量补详情，语义完全不变。
+    """
+    if not os.path.isdir(dst_data):
+        return
+    # NTRIP 类源（数组结构）保留的字段；顺序即输出顺序
+    keep = ['name', 'latitude', 'longitude', 'height', 'country',
+            'network', 'format', 'systems', 'server_host', 'server_port']
+    total_src = total_lite = 0
+    for name in os.listdir(dst_data):
+        if not name.endswith('.json') or name in EXCLUDED or name in LITE_EXCLUDED:
+            continue
+        if name.endswith('.lite.json'):
+            continue
+        src = os.path.join(dst_data, name)
+        try:
+            with open(src, 'r', encoding='utf-8') as f:
+                raw = f.read()
+            data = json.loads(raw)
+        except Exception:
+            continue
+
+        if isinstance(data, dict):
+            # IGS：以站点号为键的对象，字段名保持 PascalCase，
+            # 前端 normalizeIgsStations() 无需改动即可识别
+            lite = {}
+            for key, st in data.items():
+                if not isinstance(st, dict):
+                    continue
+                lite[key] = {
+                    'id': key,
+                    'name': key,
+                    'Latitude': st.get('Latitude'),
+                    'Longitude': st.get('Longitude'),
+                    'Height': st.get('Height', 0),
+                    'CountryOrRegion': st.get('CountryOrRegion', ''),
+                }
+        elif isinstance(data, list):
+            lite = []
+            for st in data:
+                if not isinstance(st, dict):
+                    continue
+                item = {}
+                for k in keep:
+                    if k in st:
+                        item[k] = st[k]
+                lite.append(item)
+        else:
+            continue
+
+        out = json.dumps(lite, ensure_ascii=False, separators=(',', ':'))
+        with open(os.path.join(dst_data, name.replace('.json', '.lite.json')),
+                  'w', encoding='utf-8') as f:
+            f.write(out)
+        total_src += len(raw)
+        total_lite += len(out)
+    if total_src:
+        print(f"[ok] 已生成瘦身索引，{total_src / 1024:.0f} KB -> {total_lite / 1024:.0f} KB"
+              f"（省 {(1 - total_lite / total_src) * 100:.0f}%）")
 
 
 def sync_language_versions(dist_dir):
@@ -266,6 +342,19 @@ def build():
     html = html.replace('__SITE_ORIGIN__', origin)
     html = html.replace('__HOME_ORIGIN__', home)
     html = html.replace('__BUILD_ID__', build_id)
+
+    # config.js 只有 3 个字段（181 字节），却要多花一次完整往返：
+    # 国内链路上这 181 字节实测 4.3 秒，直接内联进 HTML 省掉。
+    inline_cfg = '<script>window.__2RTK_CONFIG = ' + json.dumps(
+        {'cesiumIonToken': os.environ.get('CESIUM_ION_TOKEN', '').strip(),
+         'siteOrigin': origin, 'homeOrigin': home}, ensure_ascii=False) + ';</script>'
+    html_inlined = re.sub(r'<script src="\./config\.js\?v=[^"]*"[^>]*></script>',
+                          inline_cfg, html, count=1)
+    if html_inlined == html:
+        print("[warn] 未找到 config.js 外链标签，保持原样（不内联）")
+    else:
+        html = html_inlined
+        print("[ok] config.js 已内联进 index.html（省 1 次请求）")
     with open(os.path.join(DIST_DIR, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(html)
 
@@ -328,6 +417,7 @@ def build():
         print("       执行 python scripts/fetch_tle.py 生成")
 
     write_config_js(DIST_DIR)
+    write_lite_data(dst_data)
     render_pages(DIST_DIR, build_id, origin)
     sync_language_versions(DIST_DIR)
     write_seo_files(DIST_DIR)

@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-06T04:34:42+00:00",
+  "last_update": "2026-12-06T14:48:26+00:00",
   "igs_network": {
     "ok": true,
     "file": "IGSNetwork.json"
@@ -9,8 +9,8 @@
       "name": "rtk2go",
       "file": "rtk2go.json",
       "ok": true,
-      "station_count": 740,
-      "message": "成功处理 740 个挂载点",
+      "station_count": 738,
+      "message": "成功处理 738 个挂载点",
       "stale": false
     },
     {
@@ -33,16 +33,16 @@
       "name": "auscors",
       "file": "auscors.json",
       "ok": true,
-      "station_count": 938,
-      "message": "成功处理 938 个挂载点",
+      "station_count": 937,
+      "message": "成功处理 937 个挂载点",
       "stale": false
     },
     {
       "name": "earthscope",
       "file": "earthscope.json",
       "ok": true,
-      "station_count": 1121,
-      "message": "成功处理 1121 个挂载点",
+      "station_count": 1107,
+      "message": "成功处理 1107 个挂载点",
       "stale": false
     }
   ]

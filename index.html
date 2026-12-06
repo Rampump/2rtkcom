@@ -2009,6 +2009,24 @@ Free RTK Base Station Map</p>
       return activeBasemapIsGcj() ? wgs84ToGcj02(lon, lat) : { lon: lon, lat: lat };
     }
 
+    /* 当前底图坐标系 → WGS84（读地图、算 PDOP、显示坐标时必须转回来，
+       否则高德底图下读出来的经纬度会带 300~700 米的火星偏移） */
+    function gcj02ToWgs84(lon, lat) {
+      if (outOfChina(lon, lat)) return { lon: lon, lat: lat };
+      // 迭代反解：正向公式偏移量随位置缓慢变化，3 次迭代即可收敛到厘米级
+      var wLon = lon, wLat = lat;
+      for (var i = 0; i < 3; i++) {
+        var g = wgs84ToGcj02(wLon, wLat);
+        wLon += (lon - g.lon);
+        wLat += (lat - g.lat);
+      }
+      return { lon: wLon, lat: wLat };
+    }
+
+    function fromMapFrame(lon, lat) {
+      return activeBasemapIsGcj() ? gcj02ToWgs84(lon, lat) : { lon: lon, lat: lat };
+    }
+
 
     function setActiveButton(activeId) {
       document.querySelectorAll('.data-source-buttons button').forEach(function (btn) {
@@ -2372,7 +2390,8 @@ Free RTK Base Station Map</p>
       var cart = viewer.camera.pickEllipsoid(c, scene.globe.ellipsoid);
       if (!cart) return null;
       var carto = Cesium.Cartographic.fromCartesian(cart);
-      return { lat: Cesium.Math.toDegrees(carto.latitude), lon: Cesium.Math.toDegrees(carto.longitude) };
+      // 高德底图下屏幕中心是 GCJ-02，转回 WGS84 再交给工具面板
+      return fromMapFrame(Cesium.Math.toDegrees(carto.longitude), Cesium.Math.toDegrees(carto.latitude));
     }
 
     function viewCenter() {
@@ -2384,10 +2403,7 @@ Free RTK Base Station Map</p>
       var lon = Cesium.Math.toDegrees((rect.west + rect.east) / 2);
       if (lon > 180) lon -= 360;
       if (lon < -180) lon += 360;
-      var rectCenter = {
-        lat: Cesium.Math.toDegrees((rect.south + rect.north) / 2),
-        lon: lon
-      };
+      var rectCenter = fromMapFrame(lon, Cesium.Math.toDegrees((rect.south + rect.north) / 2));
       if (lonSpan > 180 || latSpan > 120) {
         var alt = pickCenterCoord();
         if (alt) return alt;
@@ -2415,7 +2431,9 @@ Free RTK Base Station Map</p>
     function focusStation(rec) {
       // 定位到站点：垂直俯视、150 km 高度，站点和覆盖圈居中，还能看到整片城区与山形；
       // 原来写死 30 km，等于把镜头贴到地面上，地球直接被放到最大（底图也没有更细的瓦片）
-      var dest = Cesium.Cartesian3.fromDegrees(rec.lon, rec.lat, 150000);
+      // 站点是按当前底图坐标系摆放的，镜头也要用同一坐标系，否则高德下会偏到旁边去
+      var fpos = toMapFrame(rec.lon, rec.lat);
+      var dest = Cesium.Cartesian3.fromDegrees(fpos.lon, fpos.lat, 150000);
       var fly = function () {
         // 近距离视角里自转等于在飞，定位前先停转
         if (rotationEnabled) {
@@ -2926,7 +2944,8 @@ Free RTK Base Station Map</p>
         suppressFitUntil = Date.now() + 15000;
         if (btn) btn.click();
       }
-      viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(lon, lat, h) });
+      var fcenter = toMapFrame(lon, lat);
+      viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(fcenter.lon, fcenter.lat, h) });
       rotationEnabled = false;
       refreshControlLabels();
       fillToolCoord(lat, lon);

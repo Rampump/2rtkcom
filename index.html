@@ -1454,14 +1454,15 @@ Free RTK Base Station Map</p>
     //   · Esri（server.arcgisonline.com）影像 + 街道：免 key、无水印、国内 1~2 秒可达 ← 默认
     //   · CARTO（basemaps.cartocdn.com）：已强制 API Key，无 key 返回 "API KEY REQUIRED" 水印 → 已移除
     //   · OpenStreetMap 官方瓦片：国内不可达，海外正常 → 海外兜底
-    //   · 高德（AMap）：免 key、国内最快，但瓦片是 GCJ-02（火星坐标），
-    //     与基准站的 WGS84 坐标差 300~700 米，只能手动选择，绝不做默认
+    //   · 高德（AMap）：免 key、国内最快。瓦片是 GCJ-02（火星坐标），
+    //     与基准站 WGS84 差 300~700 米 —— 已在前端做双向纠偏，可安全做默认；
+    //     国内默认用卫星影像（深色底 + 中文注记），小屏上站点更清楚
     //   · NASA GIBS：免 key 全球可达，但是静态蓝地球，最高 8 级
     //   · 天地图：需要「浏览器端」Key，已停止使用（2026-11 移除）
     var BASEMAPS = [
       {
         id: 'esri-imagery',
-        priority: 2,
+        priority: 3,
         name: 'Esri 影像',
         tooltip: 'Esri World Imagery · 免 Key · WGS84',
         category: '影像 · Imagery',
@@ -1479,7 +1480,7 @@ Free RTK Base Station Map</p>
       },
       {
         id: 'ion',
-        priority: 2,
+        priority: 3,
         name: 'Bing 影像',
         tooltip: 'Cesium Ion · 需要免费 token',
         category: '影像 · Imagery',
@@ -1548,7 +1549,7 @@ Free RTK Base Station Map</p>
       },
       {
         id: 'amap-street',
-        priority: 1,
+        priority: 2,
         cnPreferred: true,     // 国内网络优先选它：瓦片走境内节点，免跨境
         gcj02: true,
         name: '高德街道',
@@ -1569,11 +1570,13 @@ Free RTK Base Station Map</p>
       },
       {
         id: 'amap-sat',
-        priority: 21,
-        manualOnly: true,
+        priority: 1,           // 国内首选：深色影像，小屏上看站点更清楚
+        cnPreferred: true,
+        cnDefault: true,       // 国内网络默认用它（见 buildBasemapViewModels）
         gcj02: true,
+        labelsOverlay: true,   // 叠一层 webst style=8 的透明注记（中文路名/地名）
         name: '高德卫星',
-        tooltip: 'AMap 免 Key · 但为 GCJ-02 火星坐标，站点会偏移 300~700 米',
+        tooltip: 'AMap 免 Key · 卫星影像 + 中文注记 · 已自动做 GCJ-02 显示纠偏',
         category: '影像 · Imagery',
         icon: svgIcon('#1f7a4d', '#0a3320', GLYPH_SAT),
         probe: function () {
@@ -1652,13 +1655,15 @@ Free RTK Base Station Map</p>
           creationFunction: src.create
         });
         vm.basemapId = src.id;
+        vm.cnDefault = !!src.cnDefault;
         models.push(vm);
       });
-      /* 国内网络：把高德提到第一位，Viewer 初始化时直接用它，
-         不必先拉一批 Esri 瓦片再切走（省掉一轮跨境请求） */
+      /* 国内网络：把「国内默认底图」提到第一位，Viewer 初始化时直接用它，
+         不必先拉一批 Esri 瓦片再切走（省掉一轮跨境请求）。
+         当前是国内默认的是高德卫星（深色影像，小屏上站点更醒目）。 */
       if (CN_NET) {
         for (var k = 0; k < models.length; k++) {
-          if (models[k].basemapId === 'amap-street' && k > 0) {
+          if (models[k].cnDefault && k > 0) {
             models.unshift(models.splice(k, 1)[0]);
             break;
           }
@@ -1820,6 +1825,38 @@ Free RTK Base Station Map</p>
       refreshCoverage();
     }
 
+    /* ----------------------------------------------------------
+     * 高德卫星的地名注记层
+     *
+     * 卫星影像（webst style=6）本身没有路名/地名，整球视角下只有色块。
+     * 高德另有一个 style=8 的透明注记层（RGBA PNG，已实测），
+     * 叠在卫星上面就能得到「影像 + 中文注记」的效果。
+     * 切到别的底图时要把这一层移除，否则会糊在 Esri 影像上。
+     * ---------------------------------------------------------- */
+    var amapLabelLayer = null;
+
+    function syncAmapLabelOverlay() {
+      var src = basemapSrcById(currentBasemapId());
+      var want = !!(src && src.labelsOverlay);
+      if (want && !amapLabelLayer) {
+        try {
+          amapLabelLayer = viewer.imageryLayers.addImageryProvider(
+            new Cesium.UrlTemplateImageryProvider({
+              url: 'https://webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}',
+              subdomains: ['1', '2', '3', '4'],
+              maximumLevel: 18
+            })
+          );
+          console.log('[2RTK] 已叠加高德注记层');
+        } catch (e) {
+          console.warn('[2RTK] 高德注记层创建失败:', e && e.message);
+        }
+      } else if (!want && amapLabelLayer) {
+        viewer.imageryLayers.remove(amapLabelLayer, true);
+        amapLabelLayer = null;
+      }
+    }
+
     function bindBasemapSwitch() {
       if (!pickerViewModel || !Cesium.knockout) return;
       var obs = Cesium.knockout.getObservable(pickerViewModel, 'selectedImagery');
@@ -1827,6 +1864,7 @@ Free RTK Base Station Map</p>
       // 用户手动切到高德时也挂上看门狗（切走时它自己会清掉）
       obs.subscribe(function () {
         watchBasemapTiles(currentBasemapId());
+        syncAmapLabelOverlay();
       });
       obs.subscribe(function () {
         var nowGcj = activeBasemapIsGcj();
@@ -4236,6 +4274,7 @@ Free RTK Base Station Map</p>
     refreshControlLabels();
     initBasemapAvailability();
     watchBasemapTiles(currentBasemapId());
+    syncAmapLabelOverlay();
     loadMetaInfo();
     loadSatellites();
     loadSatMeta();

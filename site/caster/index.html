@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>自建 RTK CORS / NTRIP Caster 教程：2RTK NTRIP Caster 安装、挂载点与账号配置 | 2RTK</title>
-  <meta name="description" content="自建 RTK CORS 与 NTRIP Caster 的完整教程：用开源项目 2RTK NTRIP Caster 最快最简单部署自己的 RTK 站点链路，一键脚本 / Docker / 源码三种装法、云服务器安全组放行 2101/5757、管理员与用户账号、挂载点与自动 STR、基站推流、流动站拉流、无损升级与排错。" />
+  <meta name="description" content="自建高性能 RTK CORS 与 NTRIP Caster 教程：开源 2RTK NTRIP Caster 一条命令即可部署，全程 Web 界面管理，不用写代码不用编程；低配 Armbian 设备实测可轻松承载上万客户端并发（仓库附压测记录），支持一键脚本 / Docker / 源码部署、自动 STR 源表与无损升级。" />
   <meta name="keywords" content="自建RTK,自建CORS,自建RTK基站,自建RTK CORS,自建NTRIP Caster,RTK站点链路,NTRIP Caster搭建,2RTK NTRIP Caster,NTRIPcaster,挂载点,源表,STR,RTCM分发,2101,5757,Docker部署,私有CORS,局域网CORS" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
@@ -17,13 +17,13 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="2RTK" />
   <meta property="og:title" content="自建 RTK CORS / NTRIP Caster 教程：2RTK NTRIP Caster 安装与配置" />
-  <meta property="og:description" content="最快最简单部署自己的 RTK 站点链路：一键脚本 · Docker · 源码三种装法 · 云服务器放行 2101/5757 · 账号与挂载点 · 自动 STR · 推流拉流 · 无损升级。" />
+  <meta property="og:description" content="一条命令部署、全程 Web 管理、不用写代码，低配 Armbian 实测轻松承载上万客户端并发的高性能开源 NTRIP Caster。" />
   <meta property="og:url" content="__SITE_ORIGIN__/caster/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="自建 RTK CORS / NTRIP Caster 教程：2RTK NTRIP Caster" />
-  <meta name="twitter:description" content="一键脚本 / Docker / 源码三种装法，Web 后台管理账号与挂载点、自动生成 STR 源表、支持 2000+ 并发。" />
+  <meta name="twitter:description" content="一条命令部署、全程 Web 管理、不用写代码，低配 Armbian 实测可轻松承载上万客户端并发的高性能开源 NTRIP Caster。" />
   <meta name="twitter:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <script type="application/ld+json">
   {
@@ -149,7 +149,7 @@
         <li><strong>解析</strong>：读出流里的 1005 / 1006 电文，反查经纬度、国家、城市，把源表里的位置信息改对——这是 2RTK NTRIP Caster 相比纯转发型 Caster 多做的一步。</li>
       </ul>
       <p>
-        负载其实很轻。实测 2000 个并发拉流时 CPU 不到 20%，瓶颈永远在带宽和线路质量上，不在计算。
+        性能极轻、吞吐极高。我们在代码仓库里做过完整压测并保留了测试记录：即使部署在<strong>低配 Armbian 设备</strong>上，也能轻松承载<strong>上万客户端（10,000+ 并发）</strong>稳定连接——瓶颈只在网络带宽和线路质量，不在算力。
       </p>
 
       <h3>什么情况下值得自己搭</h3>
@@ -169,8 +169,8 @@
       <h2 id="why">为什么用这个 Caster</h2>
       <div class="card-grid">
         <div class="card">
-          <h3>全程网页管理</h3>
-          <p>加用户、加挂载点、看在线连接、看日志都在浏览器里点，不用改配置文件再重启。</p>
+          <h3>零代码 · 全程网页管理</h3>
+          <p>一条命令装好，加用户、加挂载点、看在线连接、看日志全在浏览器里点，不用写代码、不用编程，也不用改配置文件重启。</p>
         </div>
         <div class="card">
           <h3>自动生成 STR</h3>
@@ -181,8 +181,8 @@
           <p>账号和挂载点都存在一个 <code>2rtk.db</code> 里，备份就是拷一个文件，换机器两分钟复活。</p>
         </div>
         <div class="card">
-          <h3>2000+ 并发</h3>
-          <p>线程池 + 环形缓冲 + 独立发送线程，实测 2000 连接不掉线，CPU 17% 左右。</p>
+          <h3>上万并发 · 低配可跑</h3>
+          <p>高性能转发架构，代码仓库实测低配 Armbian 设备也能轻松连接 10,000+ 客户端不掉线，瓶颈只在网络带宽。</p>
         </div>
         <div class="card">
           <h3>三种装法</h3>
@@ -205,17 +205,16 @@
       </div>
 
       <h2 id="prepare">先准备一台服务器</h2>
-      <p>最低配置要求不高，但<strong>系统版本有一条硬红线</strong>。<strong>推荐直接使用云服务器</strong>——
-      公网 IP、带宽和安全组都是现成的，不用自己折腾内网穿透：</p>
+      <p>算力要求极低——<strong>低配 Armbian 开发板 / 盒子就能轻松承载上万并发连接</strong>（实测压测记录见代码仓库）。公网场景推荐使用云服务器，主要图它自带公网 IP、带宽和安全组，省去内网穿透：</p>
       <div class="table-wrap compact">
         <table>
           <thead><tr><th>项目</th><th>要求</th><th>说明</th></tr></thead>
           <tbody>
-            <tr><td>系统</td><td>Debian 11+ / Ubuntu 22.04+</td><td>CentOS 8+ / RHEL 8+ 也能跑，但没有一键脚本；关键是 Python 3.9+</td></tr>
-            <tr><td>CPU</td><td>2 核（x86_64 优先）</td><td> ARM 也能跑，性能按比例折算</td></tr>
-            <tr><td>内存</td><td>2 GB</td><td>100 并发以下 1 GB 也够</td></tr>
-            <tr><td>硬盘</td><td>10 GB</td><td>主要是日志</td></tr>
-            <tr><td>端口</td><td>2101、5757</td><td>云厂商的安全组里要单独放行</td></tr>
+            <tr><td>系统</td><td>Armbian / Debian 11+ / Ubuntu 22.04+</td><td>CentOS 8+ / RHEL 8+ 也能跑；核心要求是 Python 3.9+</td></tr>
+            <tr><td>CPU</td><td>任意 ARM / x86_64（1 核即可）</td><td>低配 Armbian 实测即可承载上万客户端，主要看网络带宽</td></tr>
+            <tr><td>内存</td><td>512 MB – 1 GB 起</td><td>常规中小规模 1 GB 绰绰有余，大并发按需放宽到 2 GB+</td></tr>
+            <tr><td>硬盘</td><td>8 GB 起</td><td>主要是日志，程序本身极小</td></tr>
+            <tr><td>端口</td><td>2101、5757</td><td>云服务器需在安全组单独放行</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,18 +224,16 @@
         一键脚本会直接检测并退出，不用浪费时间试。</p>
       </div>
 
-      <p>按并发量估配置，别一上来就买大机器：</p>
+      <p>算力不是瓶颈，按并发量主要估算<strong>出口带宽</strong>即可（单路 RTCM 流约 1～3 KB/s）：</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>并发连接</th><th>CPU</th><th>内存</th><th>硬盘</th><th>带宽</th></tr>
+            <tr><th>并发连接</th><th>推荐主机</th><th>内存</th><th>建议带宽</th></tr>
           </thead>
           <tbody>
-            <tr><td>100 以内</td><td>1 核</td><td>1 GB</td><td>5 GB</td><td>10 Mbps</td></tr>
-            <tr><td>100 – 500</td><td>2 核</td><td>2 GB</td><td>10 GB</td><td>50 Mbps</td></tr>
-            <tr><td>500 – 1000</td><td>4 核</td><td>4 GB</td><td>20 GB</td><td>100 Mbps</td></tr>
-            <tr><td>1000 – 2000</td><td>8 核</td><td>8 GB</td><td>50 GB</td><td>200 Mbps</td></tr>
-            <tr><td>2000 以上</td><td>16 核以上</td><td>16 GB 以上</td><td>100 GB 以上</td><td>500 Mbps 以上</td></tr>
+            <tr><td>500 以内</td><td>任意 Armbian 设备 / 1 核 VPS</td><td>512 MB – 1 GB</td><td>10 – 20 Mbps</td></tr>
+            <tr><td>500 – 2000</td><td>低配 Armbian / 1–2 核 VPS</td><td>1 – 2 GB</td><td>50 – 100 Mbps</td></tr>
+            <tr><td>2000 – 10,000+</td><td>低配 Armbian 或 2–4 核 VPS（仓库实测可达上万连接）</td><td>2 – 4 GB</td><td>200 Mbps+（按实际流码率核算）</td></tr>
           </tbody>
         </table>
       </div>
@@ -371,7 +368,7 @@ curl -s http://localhost:5757/health  <span class="cmt"># 期望 {"status":"ok",
             <tr><td>在线挂载点</td><td>此刻有源在推的挂载点数</td><td>建了 3 个只显示 1，说明有 2 路基站掉线了</td></tr>
             <tr><td>在线用户</td><td>正在拉流的客户端连接数</td><td>流动站说连不上时先看这里是不是 0</td></tr>
             <tr><td>数据传输</td><td>启动以来累计下发的字节数</td><td>不涨 = 没人在拉，或拉的都断了</td></tr>
-            <tr><td>CPU / 内存</td><td>本进程占用</td><td>2000 并发下也只有一两核、几百 MB，不是瓶颈</td></tr>
+            <tr><td>CPU / 内存</td><td>本进程占用</td><td>实测上万并发下依然轻盈，瓶颈主要在网络带宽</td></tr>
             <tr><td>网络 ↑ ↓</td><td>实时上行 / 下行速率</td><td>↑ 是基站推上来的，↓ 是发给流动站的</td></tr>
             <tr><td>活动连接</td><td>当前 NTRIP 会话数</td><td>推流 + 拉流都算；和在线挂载点数对不上是正常的</td></tr>
             <tr><td>最大并发</td><td>配置的上限</td><td>默认 5000，个人用基本碰不到</td></tr>

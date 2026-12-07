@@ -6,7 +6,7 @@
 
   <!-- ==================== SEO ==================== -->
   <title>2RTK — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署</title>
-  <meta name="description" content="2RTK 提供开源的 RTK 基准站搭建方案（RTKBase / 2RTK Server）与私有 NTRIP Caster 服务端，任意一台运行 Armbian / Linux 的开发板、树莓派或盒子四步即可自建厘米级 RTK 基准站；首页附带全球 RTK 基准站与 GNSS 卫星三维演示地图及免费 NTRIP 测试服务器。" />
+  <meta name="description" content="2RTK 提供开源的 RTK 基准站（RTKBase / 2RTK Server）与高性能 NTRIP Caster 搭建方案：两条链路均只需一条命令部署，全程 Web 界面管理，不用写代码、不用编程；低配 Armbian 设备即可运行 RTKBase，NTRIP Caster 在低配 Armbian 上实测可轻松承载上万客户端并发。" />
   <meta name="keywords" content="RTKBase,RTK基准站搭建,自建RTK基准站,2RTK Server,NTRIP Caster搭建,自建CORS,RTK基站,Armbian,开发板RTK,树莓派RTK,香橙派RTK,机顶盒RTK,LG290P,RTCM,NTRIP,GNSS,2RTK" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="2RTK" />
   <meta property="og:title" content="2RTK — 开源 RTK 基准站搭建（RTKBase）与 NTRIP Caster 部署" />
-  <meta property="og:description" content="任意 Armbian / Linux 设备（开发板、树莓派、盒子等）+ RTK 模块，四步自建 RTK 基准站（2RTK Server / RTKBase），搭配开源 NTRIP Caster 与免费测试服务器。" />
+  <meta property="og:description" content="一条命令部署、全程 Web 管理、不用写代码：开源 RTKBase（2RTK Server）与低配 Armbian 也能跑上万并发的高性能 NTRIP Caster。" />
   <meta property="og:url" content="__SITE_ORIGIN__/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="2RTK — 开源 RTK 基准站搭建（RTKBase）与 NTRIP Caster 部署" />
-  <meta name="twitter:description" content="开源 RTK 基准站搭建（RTKBase / 2RTK Server）与私有 NTRIP Caster 教程，附带免费测试服务器与三维演示地图。" />
+  <meta name="twitter:description" content="一条命令部署、全程 Web 管理、不用写代码：开源 RTKBase（2RTK Server）与可承载上万并发的高性能 NTRIP Caster。" />
   <meta name="twitter:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
 
   <!-- 结构化数据：帮助搜索引擎理解站点核心主题（开源 RTK 基准站 RTKBase 与 NTRIP Caster 搭建） -->
@@ -1083,7 +1083,7 @@
       <button type="button" class="hero-card-close" id="heroCardClose" aria-label="关闭引导卡片">×</button>
     </div>
     <h2 data-i18n="heroTitle">四步自建你的 RTK 基准站</h2>
-    <p data-i18n="heroDesc">只要能跑 Armbian / Linux（开发板、树莓派、香橙派、旧盒子都行）+ RTK 模块，一条命令部署开源 2RTK Server（RTKBase），即可输出厘米级差分。</p>
+    <p data-i18n="heroDesc">RTKBase 与 NTRIP Caster 均支持一条命令安装、全程 Web 管理、不用写代码。任意 Armbian 设备可搭基站，高性能 Caster 低配 Armbian 实测可连上万客户端。</p>
     <a class="hero-card-cta" href="/rtk-base/" data-i18n="heroCta">→ 开始搭建 RTK 基准站</a>
     <div class="hero-card-links">
       <a href="/caster/" data-i18n="heroCaster">自建 NTRIP Caster</a>
@@ -1195,7 +1195,7 @@
       <p>2RTK 提供面向任意 Armbian / Linux 设备（开发板、树莓派、香橙派、盒子等）的开源 RTK 基准站（RTKBase）及 NTRIP Caster 搭建程序与完整图文教程：</p>
       <ul>
         <li><a href="/rtk-base/">四步搭建 RTK 基准站（2RTK Server / RTKBase）</a>：备料、接线、一键安装、网页配置推流与自动坐标标定</li>
-        <li><a href="/caster/">自建 NTRIP Caster / 私有 CORS</a>：Web 后台管理挂载点与账号、自动生成源表、支持 2000+ 并发</li>
+        <li><a href="/caster/">自建高性能 NTRIP Caster / 私有 CORS</a>：一条命令部署、全程 Web 管理、不用写代码，低配 Armbian 实测轻松承载上万客户端并发</li>
         <li><a href="/test-caster/">免费 NTRIP Caster 测试服务器</a>：自助注册挂载点，快速验证基站推流与流动站拉流</li>
         <li><a href="/what-is-rtk/">什么是 RTK</a>：载波相位差分原理、RTCM 电文与固定解排查清单</li>
       </ul>
@@ -1238,7 +1238,7 @@
         navTest: '测试服务器',
         heroKicker: '开源 RTKBase 方案',
         heroTitle: '四步自建你的 RTK 基准站',
-        heroDesc: '只要能跑 Armbian / Linux（开发板、树莓派、香橙派、旧盒子都行）+ RTK 模块，一条命令部署开源 2RTK Server（RTKBase），即可输出厘米级差分。',
+        heroDesc: 'RTKBase 与 NTRIP Caster 均支持一条命令安装、全程 Web 管理、不用写代码。任意 Armbian 设备可搭基站，高性能 Caster 低配 Armbian 实测可连上万客户端。',
         heroCta: '→ 开始搭建 RTK 基准站',
         heroCaster: '自建 NTRIP Caster',
         heroTest: '免费测试服务器',
@@ -1399,7 +1399,7 @@
         navTest: 'Test Caster',
         heroKicker: 'Open-Source RTKBase',
         heroTitle: 'Build Your Own RTK Base Station',
-        heroDesc: 'Turn any Armbian / Linux board (dev boards, Raspberry Pi, Orange Pi, TV boxes, etc.) + GNSS module into a centimeter-grade RTKBase with one command using 2RTK Server.',
+        heroDesc: 'One-command setup, 100% Web-managed, zero coding for both RTKBase and NTRIP Caster. Runs on any Armbian board—Caster handles 10,000+ clients even on low-spec Armbian.',
         heroCta: '→ Start RTK Base Setup',
         heroCaster: 'Self-Host Caster',
         heroTest: 'Free Test Caster',

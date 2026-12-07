@@ -9966,7 +9966,7 @@
     "Receiver": {
       "DateInstalled": "2025-08-26T08:18Z",
       "ElevCutoff": "0.0",
-      "FirmwareVersion": "5.6.0",
+      "FirmwareVersion": "5.7.0",
       "Name": "SEPT POLARX5",
       "SatelliteSystem": "GPS+GLO+GAL+BDS+IRNSS+SBAS",
       "SerialNumber": "3035113"

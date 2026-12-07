@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Build your own RTK base station in four steps: Armbian box + RTK module + 2RTK Server | 2RTK</title>
-  <meta name="description" content="A complete walkthrough of building an RTK base station from scratch: an Armbian TV box, a base-capable RTK module and a sky-view antenna. Install 2RTK Server with one command, configure serial and your NTRIP Caster, verify the stream, then use the appendices for antenna choice and mounting, flashing Armbian, one-click coordinate calibration, relay mode, the built-in local Caster and radio output." />
-  <meta name="keywords" content="RTK基准站,自建RTK基准站,RTK基站搭建,Armbian,机顶盒刷Armbian,玩客云,树莓派,2RTK Server,LG290P,RTCM,NTRIP,Caster,基准站标定,数传电台" />
+  <title>Build Your Own RTK Base Station (RTKBase / 2RTK Server): Armbian Box + GNSS Module | 2RTK</title>
+  <meta name="description" content="Build your own centimeter-grade RTK base station (RTKBase) in four steps using an Armbian TV box or Raspberry Pi, a base-capable GNSS module, and an outdoor antenna. Install open-source 2RTK Server with one command, configure serial and NTRIP Caster via Web UI, plus appendices for calibration, relay mode, local Caster, and radio output." />
+  <meta name="keywords" content="RTKBase,RTK base station,DIY RTK base station,2RTK Server,Armbian,Raspberry Pi RTK,LG290P,RTCM 3,NTRIP,NTRIP Caster,GNSS base station,base calibration,radio telemetry" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <meta name="theme-color" content="#080b10" />
@@ -22,6 +22,45 @@
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Build Your Own RTK Base Station (RTKBase / 2RTK Server)" />
+  <meta name="twitter:description" content="Four steps to build an open-source RTKBase on an Armbian box or Raspberry Pi with 2RTK Server." />
+  <meta name="twitter:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "2RTK", "item": "__SITE_ORIGIN__/" },
+          { "@type": "ListItem", "position": 2, "name": "RTKBase Setup", "item": "__SITE_ORIGIN__/rtk-base/en/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Build Your Own RTK Base Station in Four Steps (RTKBase / 2RTK Server)",
+        "description": "Use an Armbian TV box or Raspberry Pi, a GNSS RTK module, and an outdoor antenna with open-source 2RTK Server to build a centimeter-grade RTK base station.",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Prepare hardware", "text": "Gather an Armbian box or Raspberry Pi, a base-capable RTK module, a USB data cable, and an outdoor GNSS antenna.", "url": "__SITE_ORIGIN__/rtk-base/en/#step1" },
+          { "@type": "HowToStep", "position": 2, "name": "Wire up and place the antenna outdoors", "text": "Switch the module to base-station mode, wire it up, and place the antenna with a clear view of the sky.", "url": "__SITE_ORIGIN__/rtk-base/en/#step2" },
+          { "@type": "HowToStep", "position": 3, "name": "Install 2RTK Server with one command", "text": "Run the one-line installer on your Linux box to deploy 2RTK Server with systemd auto-start.", "url": "__SITE_ORIGIN__/rtk-base/en/#step3" },
+          { "@type": "HowToStep", "position": 4, "name": "Configure serial and Caster in the Web UI", "text": "Select your serial port, enter your NTRIP Caster credentials, save and restart to start streaming RTCM 3.", "url": "__SITE_ORIGIN__/rtk-base/en/#step4" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "2RTK Server (RTKBase)",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux, Armbian, Debian, Raspberry Pi OS",
+        "softwareVersion": "3.1.3",
+        "url": "__SITE_ORIGIN__/rtk-base/en/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "isAccessibleForFree": true
+      }
+    ]
+  }
+  </script>
   <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
   <script>
     (function () {
@@ -68,15 +107,15 @@
   <div class="header-inner">
     <div class="brand-wrap">
       <a class="brand" href="/" aria-label="2RTK.COM home">2RTK<span class="brand-tld">.COM</span></a>
-      <span class="brand-sub">Free RTK base station map · Setup guides · NTRIP Caster</span>
+      <span class="brand-sub">Open-Source RTK Base Station (RTKBase) · NTRIP Caster · Demo Map</span>
     </div>
     <nav class="nav" aria-label="Site navigation">
-      <a href="/">Home</a>
+      <a href="/">Demo Map</a>
+      <a href="/rtk-base/en/" class="is-current" aria-current="page">RTKBase Setup</a>
+      <a href="/caster/en/">Caster Setup</a>
       <a href="/what-is-rtk/en/">What is RTK</a>
-      <a href="/rtk-base/en/" class="is-current" aria-current="page">Base setup</a>
-      <a href="/caster/en/">Caster setup</a>
+      <a href="/test-caster/en/">Test Server</a>
       <a href="/about/en/">About</a>
-      <a href="/test-caster/en/">Test server</a>
       <button id="langSwitch" class="lang-switch" type="button">中文</button>
 </nav>
   </div>
@@ -810,8 +849,8 @@ free -m                  <span class="cmt"># 512 MB runs it, 1 GB is safer</span
       <a href="mailto:i@jia.im">i@jia.im</a>
     </div>
     <div>
-      2rtk.com indexes free public RTK base stations · provides a free NTRIP Caster for testing · data refreshed every 6 hours<br />
-      If your station is listed and you would rather it were not, or you believe your rights are being infringed, contact i@jia.im
+      2rtk.com — Open-Source RTK Base Station (RTKBase / 2RTK Server) &amp; NTRIP Caster Setup · Demo Map<br />
+      Free NTRIP Caster test server · Contact: i@jia.im
     </div>
   </div>
 </footer>

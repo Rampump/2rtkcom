@@ -22,6 +22,39 @@
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Self-Host an NTRIP Caster / Private RTK CORS (2RTK NTRIP Caster)" />
+  <meta name="twitter:description" content="Deploy your own NTRIP Caster via one-line script, Docker, or source with Web UI, automatic STR sourcetable, and 2000+ concurrent connections." />
+  <meta name="twitter:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "2RTK", "item": "__SITE_ORIGIN__/" },
+          { "@type": "ListItem", "position": 2, "name": "NTRIP Caster Setup", "item": "__SITE_ORIGIN__/caster/en/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Self-Host an NTRIP Caster / Private RTK CORS with 2RTK NTRIP Caster",
+        "url": "__SITE_ORIGIN__/caster/en/",
+        "author": { "@type": "Organization", "name": "2RTK", "url": "__SITE_ORIGIN__/" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "2RTK NTRIP Caster",
+        "applicationCategory": "NetworkingApplication",
+        "operatingSystem": "Linux, Debian, Ubuntu, Docker",
+        "url": "__SITE_ORIGIN__/caster/en/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "isAccessibleForFree": true
+      }
+    ]
+  }
+  </script>
   <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
   <script>
     (function () {
@@ -62,15 +95,15 @@
   <div class="header-inner">
     <div class="brand-wrap">
       <a class="brand" href="/" aria-label="2RTK.COM home">2RTK<span class="brand-tld">.COM</span></a>
-      <span class="brand-sub">Free RTK base station map · Setup guides · NTRIP Caster</span>
+      <span class="brand-sub">Open-Source RTK Base Station (RTKBase) · NTRIP Caster · Demo Map</span>
     </div>
     <nav class="nav" aria-label="Site navigation">
-      <a href="/">Home</a>
+      <a href="/">Demo Map</a>
+      <a href="/rtk-base/en/">RTKBase Setup</a>
+      <a href="/caster/en/" class="is-current" aria-current="page">Caster Setup</a>
       <a href="/what-is-rtk/en/">What is RTK</a>
-      <a href="/rtk-base/en/">Base setup</a>
-      <a href="/caster/en/" class="is-current" aria-current="page">Caster setup</a>
+      <a href="/test-caster/en/">Test Server</a>
       <a href="/about/en/">About</a>
-      <a href="/test-caster/en/">Test server</a>
       <button id="langSwitch" class="lang-switch" type="button">中文</button>
 </nav>
   </div>
@@ -657,8 +690,8 @@ rm -rf /tmp/_2rtk_upd</pre>
       <a href="mailto:i@jia.im">i@jia.im</a>
     </div>
     <div>
-      2rtk.com indexes free public RTK base stations · provides a free NTRIP Caster for testing · data refreshed every 6 hours<br />
-      If your station is listed and you would rather it were not, or you believe your rights are being infringed, contact i@jia.im
+      2rtk.com — Open-Source RTK Base Station (RTKBase / 2RTK Server) &amp; NTRIP Caster Setup · Demo Map<br />
+      Free NTRIP Caster test server · Contact: i@jia.im
     </div>
   </div>
 </footer>

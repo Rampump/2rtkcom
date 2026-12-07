@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>搭一台 RTK 基准站：材料、接线、一键安装、推流（2RTK Server v3.1.3） | 2RTK</title>
-  <meta name="description" content="用一台旧电视盒子 + RTK 模块 + 室外天线搭自己的 RTK 基准站。四步搭完：备料、接线固定天线、盒子上一条命令装好 2RTK Server、网页里选串口填 Caster 地址保存重启，流动站就能收到差分。刷系统、坐标标定、中继、本地 Caster、数传电台放在附篇。" />
-  <meta name="keywords" content="RTK基准站,自建RTK基准站,RTK基站搭建,Armbian,机顶盒刷Armbian,玩客云,树莓派,2RTK Server,LG290P,RTCM,NTRIP,Caster,基准站标定,数传电台" />
+  <title>RTK 基准站搭建教程（RTKBase / 2RTK Server v3.1.3）：备料、接线、一键安装与推流 | 2RTK</title>
+  <meta name="description" content="用一台旧电视盒子或树莓派 + RTK 模块 + 室外天线自建开源 RTK 基准站（RTKBase / 2RTK Server）。四步搭完：备料、接线固定天线、一条命令装好 2RTK Server、网页里选串口填 Caster 地址保存重启，流动站即可获得厘米级差分。刷系统、坐标标定、中继、本地 Caster、数传电台放在附篇。" />
+  <meta name="keywords" content="RTKBase,RTK基准站,自建RTK基准站,RTK基站搭建,RTK基准站搭建,Armbian,机顶盒刷Armbian,玩客云,树莓派RTK,2RTK Server,LG290P,RTCM,NTRIP,Caster,基准站标定,数传电台" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <meta name="theme-color" content="#080b10" />
@@ -16,11 +16,50 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="2RTK" />
-  <meta property="og:title" content="搭一台 RTK 基准站：四步、一条命令、一个网页" />
-  <meta property="og:description" content="备料 → 接线 → 一键安装 → 网页配串口和 Caster。其余功能单独成篇。" />
+  <meta property="og:title" content="四步搭一台 RTK 基准站（RTKBase / 2RTK Server）：一条命令、一个网页" />
+  <meta property="og:description" content="旧电视盒子 / 树莓派 + RTK 模块自建 RTK 基准站：备料 → 接线 → 一键安装 2RTK Server → 网页配串口和 Caster。" />
   <meta property="og:url" content="__SITE_ORIGIN__/rtk-base/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="四步搭一台 RTK 基准站（RTKBase / 2RTK Server）" />
+  <meta name="twitter:description" content="备料 → 接线 → 一键安装 2RTK Server → 网页配置推流，附坐标标定、中继、本地 Caster 与电台方案。" />
+  <meta name="twitter:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "2RTK", "item": "__SITE_ORIGIN__/" },
+          { "@type": "ListItem", "position": 2, "name": "RTK 基准站搭建 (RTKBase)", "item": "__SITE_ORIGIN__/rtk-base/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "四步搭建一台自己的 RTK 基准站（RTKBase / 2RTK Server）",
+        "description": "使用旧电视盒子或树莓派（Armbian/Debian）+ RTK 模块 + 室外天线，部署开源 2RTK Server 程序搭建 RTK 基准站。",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "准备材料", "text": "凑齐已刷 Armbian 的机顶盒或树莓派、支持基准站模式的 RTK 模块、USB 数据线与室外 GNSS 天线。", "url": "__SITE_ORIGIN__/rtk-base/#step1" },
+          { "@type": "HowToStep", "position": 2, "name": "接线、架设室外天线", "text": "确认模块处于基准站模式，连接电源与串口，将天线固定到开阔可见天空的室外位置。", "url": "__SITE_ORIGIN__/rtk-base/#step2" },
+          { "@type": "HowToStep", "position": 3, "name": "一键安装 2RTK Server", "text": "在终端运行一条安装命令部署开源 2RTK Server 并配置开机自启。", "url": "__SITE_ORIGIN__/rtk-base/#step3" },
+          { "@type": "HowToStep", "position": 4, "name": "网页配置串口与 Caster 推流", "text": "打开浏览器访问管理面板，选择串口、填写 NTRIP Caster 地址与挂载点，保存重启即可输出 RTCM 差分数据。", "url": "__SITE_ORIGIN__/rtk-base/#step4" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "2RTK Server (RTKBase)",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux, Armbian, Debian, Raspberry Pi OS",
+        "softwareVersion": "3.1.3",
+        "url": "__SITE_ORIGIN__/rtk-base/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "isAccessibleForFree": true
+      }
+    ]
+  }
+  </script>
   <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
   <script>
     (function () {
@@ -67,15 +106,15 @@
   <div class="header-inner">
     <div class="brand-wrap">
       <a class="brand" href="/" aria-label="2RTK.COM 首页">2RTK<span class="brand-tld">.COM</span></a>
-      <span class="brand-sub">免费 RTK 基准站地图 · 搭建教程 · NTRIP Caster</span>
+      <span class="brand-sub">开源 RTK 基准站搭建（RTKBase）· NTRIP Caster · 演示地图</span>
     </div>
     <nav class="nav" aria-label="站点导航">
-      <a href="/">首页</a>
-      <a href="/what-is-rtk/">什么是 RTK</a>
-      <a href="/rtk-base/" class="is-current" aria-current="page">基站搭建</a>
+      <a href="/">演示地图</a>
+      <a href="/rtk-base/" class="is-current" aria-current="page">基站搭建 (RTKBase)</a>
       <a href="/caster/">Caster 搭建</a>
-      <a href="/about/">关于我</a>
+      <a href="/what-is-rtk/">什么是 RTK</a>
       <a href="/test-caster/">测试服务器</a>
+      <a href="/about/">关于我</a>
       <button id="langSwitch" class="lang-switch" type="button">EN</button>
 </nav>
   </div>
@@ -86,8 +125,8 @@
     <span class="eyebrow">在家搭站 · 四步上手</span>
     <h1>四步搭一台自己的 RTK 基准站</h1>
     <p class="lead">
-      一台刷好 Armbian 的旧电视盒子，一个能进基准站模式的 RTK 模块，一根能看见天空的天线。
-      装好开源的 <strong>2RTK Server</strong>，填上你的 Caster 地址，流动站当天就能拿到厘米级定位。
+      一台刷好 Armbian 的旧电视盒子（或树莓派），一个能进基准站模式的 RTK 模块，一根能看见天空的天线。
+      装好开源的 <strong>2RTK Server</strong>（轻量级 <strong>RTKBase</strong> 基准站方案），填上你的 Caster 地址，流动站当天就能拿到厘米级定位。
     </p>
     <p class="lead" style="margin-top:10px">
       这一页只讲<strong>从拆包装到出数据</strong>，四步，中间不绕路。
@@ -1131,8 +1170,8 @@ free -m                  <span class="cmt"># 512 MB 也能跑，1 GB 更稳</spa
       <a href="mailto:i@jia.im">i@jia.im</a>
     </div>
     <div>
-      2rtk.com 展示免费的 RTK 基准站公共资源 · 提供免费 NTRIP Caster 测试 · 数据每 6 小时更新<br />
-      若你的站点被收录且不希望展示，或认为侵犯了你的权益，请联系 i@jia.im
+      2rtk.com — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署 · 首页地图仅作演示参考<br />
+      提供免费 NTRIP 测试服务器 · 联系与纠错：i@jia.im
     </div>
   </div>
 </footer>

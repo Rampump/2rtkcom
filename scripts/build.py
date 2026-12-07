@@ -20,6 +20,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime
 
@@ -39,7 +40,7 @@ DEFAULT_HOME_ORIGIN = 'https://2rtk.com'
 # 内容页清单：目录名 -> (sitemap 权重, 更新频率)
 # 顺序即 sitemap 中的顺序，首页单独处理
 PAGES = [
-    ('rtk-base', '0.9', 'monthly'),
+    ('rtk-base', '1.0', 'monthly'),
     ('caster', '0.9', 'monthly'),
     ('what-is-rtk', '0.8', 'monthly'),
     ('test-caster', '0.7', 'weekly'),
@@ -225,6 +226,29 @@ def sync_language_versions(dist_dir):
     return downgraded
 
 
+def get_file_lastmod(rel_path, fallback):
+    """获取源文件真实最后修改日期（优先 Git 提交日期，回退文件 mtime）。
+
+    避免每 6 小时自动采集 data/ 触发重建时，把未改动教程页的 lastmod 全部刷成当天。
+    """
+    abs_path = os.path.join(ROOT, rel_path)
+    try:
+        out = subprocess.check_output(
+            ['git', 'log', '-1', '--format=%cs', '--', rel_path],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        if len(out) == 10 and out[4] == '-' and out[7] == '-':
+            return out
+    except Exception:
+        pass
+    try:
+        return datetime.fromtimestamp(os.path.getmtime(abs_path)).strftime('%Y-%m-%d')
+    except Exception:
+        return fallback
+
+
 def write_seo_files(dist_dir):
     """生成 robots.txt 与 sitemap.xml。
 
@@ -242,21 +266,25 @@ def write_seo_files(dist_dir):
         f.write(robots)
 
     today = datetime.now().strftime('%Y-%m-%d')
-    urls = [('/', '1.0', 'daily')]
-    urls += [('/%s/' % slug, prio, freq) for slug, prio, freq in PAGES]
+    urls = [('/', '1.0', 'daily', today)]
+    for slug, prio, freq in PAGES:
+        rel_zh = os.path.join('site', slug, 'index.html')
+        urls.append(('/%s/' % slug, prio, freq, get_file_lastmod(rel_zh, today)))
     # 英文版单独收录；缺失的页面不写进 sitemap，避免出现 404 条目
-    urls += [('/%s/en/' % slug, prio, freq) for slug, prio, freq in PAGES
-             if os.path.exists(os.path.join(SITE_DIR, slug, 'en', 'index.html'))]
+    for slug, prio, freq in PAGES:
+        rel_en = os.path.join('site', slug, 'en', 'index.html')
+        if os.path.exists(os.path.join(ROOT, rel_en)):
+            urls.append(('/%s/en/' % slug, prio, freq, get_file_lastmod(rel_en, today)))
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    for path, prio, freq in urls:
+    for path, prio, freq, lastmod in urls:
         lines += [
             '  <url>',
             f'    <loc>{origin}{path}</loc>',
-            f'    <lastmod>{today}</lastmod>',
+            f'    <lastmod>{lastmod}</lastmod>',
             f'    <changefreq>{freq}</changefreq>',
             f'    <priority>{prio}</priority>',
             '  </url>',

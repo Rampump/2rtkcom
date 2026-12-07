@@ -21,6 +21,40 @@
   <meta property="og:url" content="__SITE_ORIGIN__/caster/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="自建 RTK CORS / NTRIP Caster 教程：2RTK NTRIP Caster" />
+  <meta name="twitter:description" content="一键脚本 / Docker / 源码三种装法，Web 后台管理账号与挂载点、自动生成 STR 源表、支持 2000+ 并发。" />
+  <meta name="twitter:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "2RTK", "item": "__SITE_ORIGIN__/" },
+          { "@type": "ListItem", "position": 2, "name": "NTRIP Caster 搭建", "item": "__SITE_ORIGIN__/caster/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "自建 RTK CORS / NTRIP Caster 教程：2RTK NTRIP Caster 安装、挂载点与账号配置",
+        "description": "使用开源项目 2RTK NTRIP Caster 部署私有 RTK CORS 与 NTRIP Caster 的完整教程。",
+        "url": "__SITE_ORIGIN__/caster/",
+        "author": { "@type": "Organization", "name": "2RTK", "url": "__SITE_ORIGIN__/" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "2RTK NTRIP Caster",
+        "applicationCategory": "NetworkingApplication",
+        "operatingSystem": "Linux, Debian, Ubuntu, Docker",
+        "url": "__SITE_ORIGIN__/caster/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "isAccessibleForFree": true
+      }
+    ]
+  }
+  </script>
   <!-- 语言偏好：?lang= > localStorage > 浏览器语言（zh* 用中文，其余用英文） -->
   <script>
     (function () {
@@ -61,15 +95,15 @@
   <div class="header-inner">
     <div class="brand-wrap">
       <a class="brand" href="/" aria-label="2RTK.COM 首页">2RTK<span class="brand-tld">.COM</span></a>
-      <span class="brand-sub">免费 RTK 基准站地图 · 搭建教程 · NTRIP Caster</span>
+      <span class="brand-sub">开源 RTK 基准站搭建（RTKBase）· NTRIP Caster · 演示地图</span>
     </div>
     <nav class="nav" aria-label="站点导航">
-      <a href="/">首页</a>
-      <a href="/what-is-rtk/">什么是 RTK</a>
-      <a href="/rtk-base/">基站搭建</a>
+      <a href="/">演示地图</a>
+      <a href="/rtk-base/">基站搭建 (RTKBase)</a>
       <a href="/caster/" class="is-current" aria-current="page">Caster 搭建</a>
-      <a href="/about/">关于我</a>
+      <a href="/what-is-rtk/">什么是 RTK</a>
       <a href="/test-caster/">测试服务器</a>
+      <a href="/about/">关于我</a>
       <button id="langSwitch" class="lang-switch" type="button">EN</button>
 </nav>
   </div>
@@ -728,8 +762,8 @@ rm -rf /tmp/_2rtk_upd</pre>
       <a href="mailto:i@jia.im">i@jia.im</a>
     </div>
     <div>
-      2rtk.com 展示免费的 RTK 基准站公共资源 · 提供免费 NTRIP Caster 测试 · 数据每 6 小时更新<br />
-      若你的站点被收录且不希望展示，或认为侵犯了你的权益，请联系 i@jia.im
+      2rtk.com — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署 · 首页地图仅作演示参考<br />
+      提供免费 NTRIP 测试服务器 · 联系与纠错：i@jia.im
     </div>
   </div>
 </footer>

@@ -5,33 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <!-- ==================== SEO ==================== -->
-  <title>全球免费 RTK 基准站地图 | 2RTK NTRIP Caster 基站可视化</title>
-  <meta name="description" content="2RTK 提供全球免费 RTK 基准站（RTK Base Station）地图，可查看 2RTK、CRTK、rtk2go 等 NTRIP Caster 的挂载点分布与 10 公里覆盖范围，并实时显示 GNSS 卫星轨道。同时提供免费 NTRIP Caster 测试服务和 RTK 基准站搭建教程。" />
-  <meta name="keywords" content="RTK,RTK基准站,RTK Base Station,NTRIP Caster,NTRIP,GNSS,rtk2go,CRTK,RTCM,免费NTRIP,RTK搭建教程,2RTK,厘米级定位,网络RTK,基准站地图" />
+  <title>2RTK — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署</title>
+  <meta name="description" content="2RTK 提供开源的 RTK 基准站搭建方案（RTKBase / 2RTK Server）与私有 NTRIP Caster 服务端，用旧电视盒子或树莓派四步即可自建厘米级 RTK 基准站；首页附带全球 RTK 基准站与 GNSS 卫星三维演示地图及免费 NTRIP 测试服务器。" />
+  <meta name="keywords" content="RTKBase,RTK基准站搭建,自建RTK基准站,2RTK Server,NTRIP Caster搭建,自建CORS,RTK基站,Armbian,树莓派RTK,机顶盒RTK,LG290P,RTCM,NTRIP,GNSS,2RTK" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <meta name="theme-color" content="#0b0f14" />
 
   <link rel="canonical" href="__SITE_ORIGIN__/" />
-  <link rel="alternate" hreflang="zh-CN" href="__SITE_ORIGIN__/?lang=zh" />
-  <link rel="alternate" hreflang="en" href="__SITE_ORIGIN__/?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="__SITE_ORIGIN__/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="2RTK" />
-  <meta property="og:title" content="全球免费 RTK 基准站地图 | 2RTK" />
-  <meta property="og:description" content="查看全球 RTK 基准站（NTRIP Caster 挂载点）覆盖分布与 GNSS 卫星轨道，提供免费 NTRIP Caster 测试与 RTK 搭建教程。" />
+  <meta property="og:title" content="2RTK — 开源 RTK 基准站搭建（RTKBase）与 NTRIP Caster 部署" />
+  <meta property="og:description" content="用旧电视盒子 / 树莓派 + RTK 模块四步自建 RTK 基准站（2RTK Server / RTKBase），搭配开源 NTRIP Caster 与免费测试服务器。" />
   <meta property="og:url" content="__SITE_ORIGIN__/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
 
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="全球免费 RTK 基准站地图 | 2RTK" />
-  <meta name="twitter:description" content="全球 RTK 基准站覆盖分布 + GNSS 卫星轨道 + 免费 NTRIP Caster 测试" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2RTK — 开源 RTK 基准站搭建（RTKBase）与 NTRIP Caster 部署" />
+  <meta name="twitter:description" content="开源 RTK 基准站搭建（RTKBase / 2RTK Server）与私有 NTRIP Caster 教程，附带免费测试服务器与三维演示地图。" />
   <meta name="twitter:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
 
-  <!-- 结构化数据：帮助搜索引擎理解站点主题（免费 RTK 基准站地图服务） -->
+  <!-- 结构化数据：帮助搜索引擎理解站点核心主题（开源 RTK 基准站 RTKBase 与 NTRIP Caster 搭建） -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,24 +38,40 @@
         "@id": "__SITE_ORIGIN__/#organization",
         "name": "2RTK",
         "url": "__SITE_ORIGIN__/",
-        "description": "2RTK 提供免费的 RTK 基准站地图、免费 NTRIP Caster 测试服务与 RTK 基准站搭建教程。"
+        "logo": "__SITE_ORIGIN__/images/2rtk.webp",
+        "email": "mailto:i@jia.im",
+        "description": "2RTK 提供开源的 RTK 基准站搭建程序（2RTK Server / RTKBase）、开源 NTRIP Caster 服务端、搭建教程及免费测试服务器。"
       },
       {
         "@type": "WebSite",
         "@id": "__SITE_ORIGIN__/#website",
         "url": "__SITE_ORIGIN__/",
-        "name": "2RTK 全球 RTK 基准站地图",
+        "name": "2RTK — 开源 RTK 基准站（RTKBase）与 NTRIP Caster 搭建",
         "inLanguage": ["zh-CN", "en"],
         "publisher": { "@id": "__SITE_ORIGIN__/#organization" }
       },
       {
+        "@type": "SoftwareApplication",
+        "@id": "__SITE_ORIGIN__/#software-base",
+        "name": "2RTK Server (RTKBase)",
+        "url": "__SITE_ORIGIN__/rtk-base/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux, Armbian, Debian, Raspberry Pi OS",
+        "softwareVersion": "3.1.3",
+        "description": "轻量级开源 RTK 基准站程序（RTKBase 方案），支持 Armbian 机顶盒与树莓派，提供 Web 界面配置串口、推流 NTRIP Caster、自动标定坐标、本地 Caster 与数传电台输出。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "isAccessibleForFree": true,
+        "author": { "@id": "__SITE_ORIGIN__/#organization" }
+      },
+      {
         "@type": "WebApplication",
-        "name": "2RTK GNSS RTK 基准站地图",
+        "@id": "__SITE_ORIGIN__/#demo-map",
+        "name": "2RTK 全球 RTK 基准站与 GNSS 卫星三维演示地图",
         "url": "__SITE_ORIGIN__/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires WebGL",
-        "description": "基于 Cesium 的全球 RTK 基准站与 GNSS 卫星三维可视化地图，数据覆盖 2RTK、CRTK、rtk2go 三个 NTRIP Caster。",
+        "description": "2RTK 官网首页三维演示地图，可视化展示全球部分公开 NTRIP Caster 基准站分布与 GNSS 卫星实时轨道。",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
         "isAccessibleForFree": true,
         "provider": { "@id": "__SITE_ORIGIN__/#organization" }
@@ -291,6 +304,121 @@
     .site-nav a.is-current {
       background: rgba(0, 255, 136, 0.18);
       color: var(--accent);
+    }
+
+    .site-nav a.nav-primary {
+      background: rgba(0, 255, 136, 0.14);
+      border: 1px solid rgba(0, 255, 136, 0.42);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .site-nav a.nav-primary:hover {
+      background: rgba(0, 255, 136, 0.26);
+      color: #fff;
+    }
+
+    /* ============ 首页核心引导卡（RTKBase 基准站搭建入口） ============ */
+    .hero-card {
+      position: fixed;
+      right: 20px;
+      bottom: 92px;
+      z-index: 998;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      background: rgba(10, 15, 22, 0.84);
+      border: 1px solid rgba(0, 255, 136, 0.36);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #eef5f1;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      box-sizing: border-box;
+    }
+
+    .hero-card.is-hidden { display: none; }
+
+    .hero-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-card-close {
+      background: transparent;
+      border: 0;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .hero-card-close:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      line-height: 1.35;
+      color: #fff;
+    }
+
+    .hero-card p {
+      margin: 0 0 11px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: rgba(232, 242, 236, 0.78);
+    }
+
+    .hero-card-cta {
+      display: block;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #06140d;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .hero-card-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .hero-card-links {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .hero-card-links a {
+      color: #9cecc4;
+      text-decoration: none;
+    }
+
+    .hero-card-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
     }
 
     /* Cesium 自带工具栏（底图选择 / 投影切换）需要盖在自定义顶栏之上，
@@ -659,6 +787,16 @@
         max-height: 56vh;
       }
       .tool-panel canvas { max-width: 100%; }
+
+      .hero-card {
+        left: 10px;
+        right: 10px;
+        bottom: 112px;
+        width: auto;
+        padding: 10px 12px;
+      }
+
+      .hero-card p { display: none; }
     }
 
     /* ============ 工具面板（最近基站 / 天空视图 / 搜索导出） ============ */
@@ -909,7 +1047,7 @@
   </style>
 </head>
 <body>
-  <h1 class="sr-only">2RTK 全球免费 RTK 基准站地图 — NTRIP Caster 基站覆盖与 GNSS 卫星可视化</h1>
+  <h1 class="sr-only">2RTK — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署，附全球基准站三维演示地图</h1>
 
   <div id="bootMask">
     <div class="boot-title">2RTK</div>
@@ -924,20 +1062,35 @@
       <div class="brand-row">
         <a class="brand" href="/" aria-label="2RTK.COM 首页">2RTK<span class="brand-tld">.COM</span></a>
       </div>
-      <p class="brand-sub" id="brandSub">全球免费 RTK 基准站地图
-Free RTK Base Station Map</p>
+      <p class="brand-sub" id="brandSub">开源 RTK 基准站搭建（RTKBase）
+自建 NTRIP Caster · 演示地图</p>
       <div class="update-info" id="updateInfo">数据加载中…</div>
     </div>
 
     <nav class="site-nav" id="siteNav" aria-label="站点导航">
-      <a href="/" class="is-current" data-i18n="navHome" aria-current="page">首页</a>
-      <a href="/what-is-rtk/" data-i18n="navRtk">什么是 RTK</a>
-      <a href="/rtk-base/" data-i18n="navBase">基站搭建</a>
+      <a href="/" class="is-current" data-i18n="navHome" aria-current="page">演示地图</a>
+      <a href="/rtk-base/" class="nav-primary" data-i18n="navBase">基站搭建 (RTKBase)</a>
       <a href="/caster/" data-i18n="navCaster">Caster 搭建</a>
-      <a href="/about/" data-i18n="navAbout">关于我</a>
+      <a href="/what-is-rtk/" data-i18n="navRtk">什么是 RTK</a>
       <a href="/test-caster/" data-i18n="navTest">测试服务器</a>
+      <a href="/about/" data-i18n="navAbout">关于我</a>
     </nav>
   </header>
+
+  <aside class="hero-card" id="heroCard" aria-label="RTK 基准站搭建入口">
+    <div class="hero-card-head">
+      <span class="hero-card-kicker" data-i18n="heroKicker">开源 RTKBase 方案</span>
+      <button type="button" class="hero-card-close" id="heroCardClose" aria-label="关闭引导卡片">×</button>
+    </div>
+    <h2 data-i18n="heroTitle">四步自建你的 RTK 基准站</h2>
+    <p data-i18n="heroDesc">用旧电视盒子 / 树莓派 + RTK 模块，一条命令部署开源 2RTK Server（RTKBase），搭配自建或免费测试 Caster 即可输出厘米级差分。</p>
+    <a class="hero-card-cta" href="/rtk-base/" data-i18n="heroCta">→ 开始搭建 RTK 基准站</a>
+    <div class="hero-card-links">
+      <a href="/caster/" data-i18n="heroCaster">自建 NTRIP Caster</a>
+      <a href="/test-caster/" data-i18n="heroTest">免费测试服务器</a>
+      <a href="/what-is-rtk/" data-i18n="heroRtk">RTK 原理</a>
+    </div>
+  </aside>
 
   <!-- 语言切换：位置由 positionLangSwitch() 对齐 Cesium 右上角控件 -->
   <button id="langSwitch" class="lang-switch" type="button" aria-label="Switch language">EN</button>
@@ -1032,22 +1185,21 @@ Free RTK Base Station Map</p>
     </div>
 
     <div class="bottom-mask">
-      <span id="footerNote">2rtk.com 展示免费的 RTK 基准站公共资源 · 提供免费 NTRIP Caster 测试 · 数据每 6 小时更新<br>若你的站点被收录且不希望展示，或认为侵犯了你的权益，请联系 i@jia.im</span>
+      <span id="footerNote">2rtk.com — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署 · 首页三维地图仅作演示参考<br>提供免费 NTRIP 测试服务器 · 联系与纠错：i@jia.im</span>
     </div>
   </div>
 
   <noscript>
     <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:#fff;color:#111;padding:24px;max-width:640px;border-radius:10px;line-height:1.7;font-size:14px;">
-      <h2 style="margin-top:0;">2RTK 全球免费 RTK 基准站地图</h2>
-      <p>本页面需要启用 JavaScript 才能显示三维地球。请开启 JavaScript 后重新访问。</p>
-      <p>2RTK 是一个免费开放的 RTK 基准站（RTK Base Station）信息平台，提供：</p>
+      <h2 style="margin-top:0;">2RTK — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）</h2>
+      <p>2RTK 提供面向旧电视盒子、树莓派与 Linux 主机的开源 RTK 基准站（RTKBase）及 NTRIP Caster 搭建程序与完整图文教程：</p>
       <ul>
-        <li>全球 NTRIP Caster 挂载点分布地图（2RTK、CRTK、rtk2go）</li>
-        <li>GNSS 卫星实时轨道可视化（GPS、北斗、GLONASS、Galileo）</li>
-        <li>RTK 基准站搭建教程与 RTCM 数据格式说明</li>
-        <li>免费 NTRIP Caster 测试服务，无需自备云服务器</li>
+        <li><a href="/rtk-base/">四步搭建 RTK 基准站（2RTK Server / RTKBase）</a>：备料、接线、一键安装、网页配置推流与自动坐标标定</li>
+        <li><a href="/caster/">自建 NTRIP Caster / 私有 CORS</a>：Web 后台管理挂载点与账号、自动生成源表、支持 2000+ 并发</li>
+        <li><a href="/test-caster/">免费 NTRIP Caster 测试服务器</a>：自助注册挂载点，快速验证基站推流与流动站拉流</li>
+        <li><a href="/what-is-rtk/">什么是 RTK</a>：载波相位差分原理、RTCM 电文与固定解排查清单</li>
       </ul>
-      <p><a href="/">返回 2RTK 首页</a></p>
+      <p>本页三维地球演示地图需要启用 JavaScript 才能显示。</p>
     </div>
   </noscript>
 
@@ -1076,16 +1228,23 @@ Free RTK Base Station Map</p>
      * ========================================================== */
     var I18N = {
       zh: {
-        pageTitle: '全球免费 RTK 基准站地图 | 2RTK NTRIP Caster 基站可视化',
-        brandSub: '全球免费 RTK 基准站地图\nFree RTK Base Station Map',
-        navHome: '首页',
+        pageTitle: '2RTK — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署',
+        brandSub: '开源 RTK 基准站搭建（RTKBase）\n自建 NTRIP Caster · 演示地图',
+        navHome: '演示地图',
         navRtk: '什么是 RTK',
-        navBase: '基站搭建',
+        navBase: '基站搭建 (RTKBase)',
         navCaster: 'Caster 搭建',
         navAbout: '关于我',
         navTest: '测试服务器',
-        footer: '2rtk.com 展示免费的 RTK 基准站公共资源 · 提供免费 NTRIP Caster 测试 · 数据每 6 小时更新'
-          + '<br>若你的站点被收录且不希望展示，或认为侵犯了你的权益，请联系 i@jia.im',
+        heroKicker: '开源 RTKBase 方案',
+        heroTitle: '四步自建你的 RTK 基准站',
+        heroDesc: '用旧电视盒子 / 树莓派 + RTK 模块，一条命令部署开源 2RTK Server（RTKBase），搭配自建或免费测试 Caster 即可输出厘米级差分。',
+        heroCta: '→ 开始搭建 RTK 基准站',
+        heroCaster: '自建 NTRIP Caster',
+        heroTest: '免费测试服务器',
+        heroRtk: 'RTK 原理',
+        footer: '2rtk.com — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署 · 首页三维地图仅作演示参考'
+          + '<br>提供免费 NTRIP 测试服务器 · 联系与纠错：i@jia.im',
         pauseRotation: '暂停旋转',
         resumeRotation: '开始旋转',
         showSatellites: '显示卫星',
@@ -1230,16 +1389,23 @@ Free RTK Base Station Map</p>
         switchLang: 'EN'
       },
       en: {
-        pageTitle: 'Free Global RTK Base Station Map | 2RTK NTRIP Caster Viewer',
-        brandSub: 'Free RTK Base Station Map',
-        navHome: 'Home',
+        pageTitle: '2RTK — Open-Source RTK Base Station (RTKBase / 2RTK Server) & NTRIP Caster Setup',
+        brandSub: 'Open-Source RTK Base Station (RTKBase)\nNTRIP Caster · Live Demo Map',
+        navHome: 'Demo Map',
         navRtk: 'What is RTK',
-        navBase: 'RTK Base Setup',
+        navBase: 'RTKBase Setup',
         navCaster: 'NTRIP Caster Setup',
-        navAbout: 'About Me',
-        navTest: 'Our Test NTRIP Caster',
-        footer: '2rtk.com lists free public RTK base station resources · Free NTRIP Caster trial · Data refreshed every 6 hours'
-          + '<br>To have your station removed or report a rights concern, contact i@jia.im',
+        navAbout: 'About',
+        navTest: 'Test Caster',
+        heroKicker: 'Open-Source RTKBase',
+        heroTitle: 'Build Your Own RTK Base Station',
+        heroDesc: 'Turn an Armbian TV box or Raspberry Pi + GNSS module into a centimeter-grade RTKBase with one command using 2RTK Server.',
+        heroCta: '→ Start RTK Base Setup',
+        heroCaster: 'Self-Host Caster',
+        heroTest: 'Free Test Caster',
+        heroRtk: 'What is RTK',
+        footer: '2rtk.com — Open-Source RTK Base Station (RTKBase / 2RTK Server) & NTRIP Caster Setup · Demo Map'
+          + '<br>Free NTRIP Caster test server · Contact: i@jia.im',
         pauseRotation: 'Pause Rotation',
         resumeRotation: 'Resume Rotation',
         showSatellites: 'Show Satellites',
@@ -2195,6 +2361,27 @@ Free RTK Base Station Map</p>
       try { localStorage.setItem('2rtk-lang', LANG); } catch (e) { /* 忽略 */ }
       refreshControlLabels();
     });
+
+    (function initHeroCard() {
+      var card = document.getElementById('heroCard');
+      var closeBtn = document.getElementById('heroCardClose');
+      var toolBtn = document.getElementById('toggleToolPanel');
+      if (!card || !closeBtn) return;
+      try {
+        if (sessionStorage.getItem('2rtk-hero-closed') === '1') {
+          card.classList.add('is-hidden');
+        }
+      } catch (e) { /* 忽略 */ }
+      closeBtn.addEventListener('click', function () {
+        card.classList.add('is-hidden');
+        try { sessionStorage.setItem('2rtk-hero-closed', '1'); } catch (e) { /* 忽略 */ }
+      });
+      if (toolBtn) {
+        toolBtn.addEventListener('click', function () {
+          card.classList.add('is-hidden');
+        });
+      }
+    })();
 
     document.getElementById('toggleButton').addEventListener('click', function () {
       rotationEnabled = !rotationEnabled;

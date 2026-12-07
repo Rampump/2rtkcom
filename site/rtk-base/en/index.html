@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Build Your Own RTK Base Station (RTKBase / 2RTK Server): Armbian Box + GNSS Module | 2RTK</title>
-  <meta name="description" content="Build your own centimeter-grade RTK base station (RTKBase) in four steps using an Armbian TV box or Raspberry Pi, a base-capable GNSS module, and an outdoor antenna. Install open-source 2RTK Server with one command, configure serial and NTRIP Caster via Web UI, plus appendices for calibration, relay mode, local Caster, and radio output." />
-  <meta name="keywords" content="RTKBase,RTK base station,DIY RTK base station,2RTK Server,Armbian,Raspberry Pi RTK,LG290P,RTCM 3,NTRIP,NTRIP Caster,GNSS base station,base calibration,radio telemetry" />
+  <title>Build Your Own RTK Base Station (RTKBase / 2RTK Server): Any Armbian Board + GNSS Module | 2RTK</title>
+  <meta name="description" content="Build your own centimeter-grade RTK base station (RTKBase) in four steps using any Armbian / Linux device (dev boards, Raspberry Pi, Orange Pi, TV boxes, etc.), a base-capable GNSS module, and an outdoor antenna. Install open-source 2RTK Server with one command, configure serial and NTRIP Caster via Web UI, plus appendices for calibration, relay mode, local Caster, and radio output." />
+  <meta name="keywords" content="RTKBase,RTK base station,DIY RTK base station,2RTK Server,Armbian,SBC,dev board,Raspberry Pi RTK,Orange Pi,LG290P,RTCM 3,NTRIP,NTRIP Caster,GNSS base station,base calibration,radio telemetry" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <meta name="theme-color" content="#080b10" />
@@ -16,15 +16,15 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="2RTK" />
-  <meta property="og:title" content="Build your own RTK base station in four steps: Armbian box + RTK module + 2RTK Server | 2RTK" />
-  <meta property="og:description" content="A complete walkthrough of building an RTK base station from scratch: an Armbian TV box, a base-capable RTK module and a sky-view antenna. Install 2RTK Server with one command, configure serial and your NTRIP Caster, verify the stream, then use the appendices for antenna choice and mounting, flashing Armbian, one-click coordinate calibration, relay mode, the built-in local Caster and radio output." />
+  <meta property="og:title" content="Build Your Own RTK Base Station (RTKBase / 2RTK Server): Any Armbian Board + GNSS Module | 2RTK" />
+  <meta property="og:description" content="Build an open-source RTK base station (RTKBase) on any Armbian / Linux board (dev boards, Raspberry Pi, Orange Pi, TV boxes, etc.) with 2RTK Server in four steps." />
   <meta property="og:url" content="__SITE_ORIGIN__/rtk-base/en/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Build Your Own RTK Base Station (RTKBase / 2RTK Server)" />
-  <meta name="twitter:description" content="Four steps to build an open-source RTKBase on an Armbian box or Raspberry Pi with 2RTK Server." />
+  <meta name="twitter:description" content="Four steps to build an open-source RTKBase on any Armbian / Linux board (SBCs, dev boards, Raspberry Pi, TV boxes) with 2RTK Server." />
   <meta name="twitter:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <script type="application/ld+json">
   {
@@ -40,9 +40,9 @@
       {
         "@type": "HowTo",
         "name": "Build Your Own RTK Base Station in Four Steps (RTKBase / 2RTK Server)",
-        "description": "Use an Armbian TV box or Raspberry Pi, a GNSS RTK module, and an outdoor antenna with open-source 2RTK Server to build a centimeter-grade RTK base station.",
+        "description": "Use any Armbian / Debian host (dev boards, Raspberry Pi, Orange Pi, TV boxes, etc.), a GNSS RTK module, and an outdoor antenna with open-source 2RTK Server to build a centimeter-grade RTK base station.",
         "step": [
-          { "@type": "HowToStep", "position": 1, "name": "Prepare hardware", "text": "Gather an Armbian box or Raspberry Pi, a base-capable RTK module, a USB data cable, and an outdoor GNSS antenna.", "url": "__SITE_ORIGIN__/rtk-base/en/#step1" },
+          { "@type": "HowToStep", "position": 1, "name": "Prepare hardware", "text": "Gather any Armbian / Linux host (dev board, Raspberry Pi, Orange Pi, TV box, etc.), a base-capable RTK module, a USB data cable, and an outdoor GNSS antenna.", "url": "__SITE_ORIGIN__/rtk-base/en/#step1" },
           { "@type": "HowToStep", "position": 2, "name": "Wire up and place the antenna outdoors", "text": "Switch the module to base-station mode, wire it up, and place the antenna with a clear view of the sky.", "url": "__SITE_ORIGIN__/rtk-base/en/#step2" },
           { "@type": "HowToStep", "position": 3, "name": "Install 2RTK Server with one command", "text": "Run the one-line installer on your Linux box to deploy 2RTK Server with systemd auto-start.", "url": "__SITE_ORIGIN__/rtk-base/en/#step3" },
           { "@type": "HowToStep", "position": 4, "name": "Configure serial and Caster in the Web UI", "text": "Select your serial port, enter your NTRIP Caster credentials, save and restart to start streaming RTCM 3.", "url": "__SITE_ORIGIN__/rtk-base/en/#step4" }
@@ -125,7 +125,7 @@
   <div class="hero">
     <span class="eyebrow">Home base station · four steps</span>
     <h1>Build your own RTK base station in four steps</h1>
-    <p class="lead">An old TV box flashed with Armbian, an RTK module that can enter base-station mode, and an antenna that can see the sky. Install the open-source <strong>2RTK Server</strong>, enter your Caster address, and your rover can get centimetre-level positioning the same day.</p>
+    <p class="lead">Any device running Armbian / Debian (dev boards, Raspberry Pi, Orange Pi, old TV boxes, etc.), an RTK module that can enter base-station mode, and an antenna that can see the sky. Install the open-source <strong>2RTK Server</strong> (a lightweight <strong>RTKBase</strong> solution), enter your Caster address, and your rover can get centimetre-level positioning the same day.</p>
     <p class="lead" style="margin-top:10px">This page covers only <strong>from unboxing to output data</strong>, in four steps with no detours. Flashing, coordinate calibration, relay, the local Caster and radios are not on the main line — they live in the <a href="#manual">appendices</a>.</p>
     <div class="chips">
       <span class="chip">Armbian / Debian</span>
@@ -220,7 +220,7 @@
           <table>
             <thead><tr><th>Part</th><th>What to check when choosing</th></tr></thead>
             <tbody>
-              <tr><td>Set-top box</td><td>Any model that can run Armbian; 1 GB RAM and 8 GB storage (TF card or eMMC) is enough. Raspberry Pi and Orange Pi work the same way</td></tr>
+              <tr><td>Armbian host</td><td>Any device that runs Armbian / Debian — dev boards, Raspberry Pi, Orange Pi, NanoPi, or repurposed TV / set-top boxes; 1 GB RAM and 8 GB storage (TF card or eMMC) is enough</td></tr>
               <tr><td>RTK module</td><td>Must support base-station mode. <strong>LG290P is the only model validated on real hardware by this project</strong></td></tr>
               <tr><td>USB cable</td><td><strong>It must be a data cable</strong> — a charge-only cable never shows up as a serial port</td></tr>
               <tr><td>Antenna</td><td>Temporary testing: four-arm helix with magnetic base. Permanent install: a GNSS survey mushroom head on a mast; how to choose is in <a href="#antenna-outdoor">appendix 1: choosing an antenna</a></td></tr>

@@ -6,8 +6,8 @@
 
   <!-- ==================== SEO ==================== -->
   <title>2RTK — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）与 NTRIP Caster 部署</title>
-  <meta name="description" content="2RTK 提供开源的 RTK 基准站搭建方案（RTKBase / 2RTK Server）与私有 NTRIP Caster 服务端，用旧电视盒子或树莓派四步即可自建厘米级 RTK 基准站；首页附带全球 RTK 基准站与 GNSS 卫星三维演示地图及免费 NTRIP 测试服务器。" />
-  <meta name="keywords" content="RTKBase,RTK基准站搭建,自建RTK基准站,2RTK Server,NTRIP Caster搭建,自建CORS,RTK基站,Armbian,树莓派RTK,机顶盒RTK,LG290P,RTCM,NTRIP,GNSS,2RTK" />
+  <meta name="description" content="2RTK 提供开源的 RTK 基准站搭建方案（RTKBase / 2RTK Server）与私有 NTRIP Caster 服务端，任意一台运行 Armbian / Linux 的开发板、树莓派或盒子四步即可自建厘米级 RTK 基准站；首页附带全球 RTK 基准站与 GNSS 卫星三维演示地图及免费 NTRIP 测试服务器。" />
+  <meta name="keywords" content="RTKBase,RTK基准站搭建,自建RTK基准站,2RTK Server,NTRIP Caster搭建,自建CORS,RTK基站,Armbian,开发板RTK,树莓派RTK,香橙派RTK,机顶盒RTK,LG290P,RTCM,NTRIP,GNSS,2RTK" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <meta name="theme-color" content="#0b0f14" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="2RTK" />
   <meta property="og:title" content="2RTK — 开源 RTK 基准站搭建（RTKBase）与 NTRIP Caster 部署" />
-  <meta property="og:description" content="用旧电视盒子 / 树莓派 + RTK 模块四步自建 RTK 基准站（2RTK Server / RTKBase），搭配开源 NTRIP Caster 与免费测试服务器。" />
+  <meta property="og:description" content="任意 Armbian / Linux 设备（开发板、树莓派、盒子等）+ RTK 模块，四步自建 RTK 基准站（2RTK Server / RTKBase），搭配开源 NTRIP Caster 与免费测试服务器。" />
   <meta property="og:url" content="__SITE_ORIGIN__/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
@@ -58,7 +58,7 @@
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Linux, Armbian, Debian, Raspberry Pi OS",
         "softwareVersion": "3.1.3",
-        "description": "轻量级开源 RTK 基准站程序（RTKBase 方案），支持 Armbian 机顶盒与树莓派，提供 Web 界面配置串口、推流 NTRIP Caster、自动标定坐标、本地 Caster 与数传电台输出。",
+        "description": "轻量级开源 RTK 基准站程序（RTKBase 方案），支持任意运行 Armbian / Debian 的开发板、树莓派、香橙派与电视盒子，提供 Web 界面配置串口、推流 NTRIP Caster、自动标定坐标、本地 Caster 与数传电台输出。",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
         "isAccessibleForFree": true,
         "author": { "@id": "__SITE_ORIGIN__/#organization" }
@@ -1083,7 +1083,7 @@
       <button type="button" class="hero-card-close" id="heroCardClose" aria-label="关闭引导卡片">×</button>
     </div>
     <h2 data-i18n="heroTitle">四步自建你的 RTK 基准站</h2>
-    <p data-i18n="heroDesc">用旧电视盒子 / 树莓派 + RTK 模块，一条命令部署开源 2RTK Server（RTKBase），搭配自建或免费测试 Caster 即可输出厘米级差分。</p>
+    <p data-i18n="heroDesc">只要能跑 Armbian / Linux（开发板、树莓派、香橙派、旧盒子都行）+ RTK 模块，一条命令部署开源 2RTK Server（RTKBase），即可输出厘米级差分。</p>
     <a class="hero-card-cta" href="/rtk-base/" data-i18n="heroCta">→ 开始搭建 RTK 基准站</a>
     <div class="hero-card-links">
       <a href="/caster/" data-i18n="heroCaster">自建 NTRIP Caster</a>
@@ -1192,7 +1192,7 @@
   <noscript>
     <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:#fff;color:#111;padding:24px;max-width:640px;border-radius:10px;line-height:1.7;font-size:14px;">
       <h2 style="margin-top:0;">2RTK — 开源 RTK 基准站搭建（RTKBase / 2RTK Server）</h2>
-      <p>2RTK 提供面向旧电视盒子、树莓派与 Linux 主机的开源 RTK 基准站（RTKBase）及 NTRIP Caster 搭建程序与完整图文教程：</p>
+      <p>2RTK 提供面向任意 Armbian / Linux 设备（开发板、树莓派、香橙派、盒子等）的开源 RTK 基准站（RTKBase）及 NTRIP Caster 搭建程序与完整图文教程：</p>
       <ul>
         <li><a href="/rtk-base/">四步搭建 RTK 基准站（2RTK Server / RTKBase）</a>：备料、接线、一键安装、网页配置推流与自动坐标标定</li>
         <li><a href="/caster/">自建 NTRIP Caster / 私有 CORS</a>：Web 后台管理挂载点与账号、自动生成源表、支持 2000+ 并发</li>
@@ -1238,7 +1238,7 @@
         navTest: '测试服务器',
         heroKicker: '开源 RTKBase 方案',
         heroTitle: '四步自建你的 RTK 基准站',
-        heroDesc: '用旧电视盒子 / 树莓派 + RTK 模块，一条命令部署开源 2RTK Server（RTKBase），搭配自建或免费测试 Caster 即可输出厘米级差分。',
+        heroDesc: '只要能跑 Armbian / Linux（开发板、树莓派、香橙派、旧盒子都行）+ RTK 模块，一条命令部署开源 2RTK Server（RTKBase），即可输出厘米级差分。',
         heroCta: '→ 开始搭建 RTK 基准站',
         heroCaster: '自建 NTRIP Caster',
         heroTest: '免费测试服务器',
@@ -1399,7 +1399,7 @@
         navTest: 'Test Caster',
         heroKicker: 'Open-Source RTKBase',
         heroTitle: 'Build Your Own RTK Base Station',
-        heroDesc: 'Turn an Armbian TV box or Raspberry Pi + GNSS module into a centimeter-grade RTKBase with one command using 2RTK Server.',
+        heroDesc: 'Turn any Armbian / Linux board (dev boards, Raspberry Pi, Orange Pi, TV boxes, etc.) + GNSS module into a centimeter-grade RTKBase with one command using 2RTK Server.',
         heroCta: '→ Start RTK Base Setup',
         heroCaster: 'Self-Host Caster',
         heroTest: 'Free Test Caster',

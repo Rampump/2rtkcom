@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>RTK 基准站搭建教程（RTKBase / 2RTK Server v3.1.3）：备料、接线、一键安装与推流 | 2RTK</title>
-  <meta name="description" content="用一台旧电视盒子或树莓派 + RTK 模块 + 室外天线自建开源 RTK 基准站（RTKBase / 2RTK Server）。四步搭完：备料、接线固定天线、一条命令装好 2RTK Server、网页里选串口填 Caster 地址保存重启，流动站即可获得厘米级差分。刷系统、坐标标定、中继、本地 Caster、数传电台放在附篇。" />
-  <meta name="keywords" content="RTKBase,RTK基准站,自建RTK基准站,RTK基站搭建,RTK基准站搭建,Armbian,机顶盒刷Armbian,玩客云,树莓派RTK,2RTK Server,LG290P,RTCM,NTRIP,Caster,基准站标定,数传电台" />
+  <meta name="description" content="只要是一台能跑 Armbian 的设备（各类开发板、树莓派、香橙派、旧电视盒子等）+ RTK 模块 + 室外天线，就能自建开源 RTK 基准站（RTKBase / 2RTK Server）。四步搭完：备料、接线固定天线、一条命令装好 2RTK Server、网页里选串口填 Caster 地址保存重启，流动站即可获得厘米级差分。刷系统、坐标标定、中继、本地 Caster、数传电台放在附篇。" />
+  <meta name="keywords" content="RTKBase,RTK基准站,自建RTK基准站,RTK基站搭建,RTK基准站搭建,Armbian,开发板,香橙派,机顶盒刷Armbian,玩客云,树莓派RTK,2RTK Server,LG290P,RTCM,NTRIP,Caster,基准站标定,数传电台" />
   <meta name="author" content="2RTK" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <meta name="theme-color" content="#080b10" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="2RTK" />
   <meta property="og:title" content="四步搭一台 RTK 基准站（RTKBase / 2RTK Server）：一条命令、一个网页" />
-  <meta property="og:description" content="旧电视盒子 / 树莓派 + RTK 模块自建 RTK 基准站：备料 → 接线 → 一键安装 2RTK Server → 网页配串口和 Caster。" />
+  <meta property="og:description" content="任意 Armbian 设备（开发板、树莓派、盒子等）+ RTK 模块自建 RTK 基准站：备料 → 接线 → 一键安装 2RTK Server → 网页配串口和 Caster。" />
   <meta property="og:url" content="__SITE_ORIGIN__/rtk-base/" />
   <meta property="og:image" content="__SITE_ORIGIN__/images/2rtk.webp" />
   <meta property="og:locale" content="zh_CN" />
@@ -39,9 +39,9 @@
       {
         "@type": "HowTo",
         "name": "四步搭建一台自己的 RTK 基准站（RTKBase / 2RTK Server）",
-        "description": "使用旧电视盒子或树莓派（Armbian/Debian）+ RTK 模块 + 室外天线，部署开源 2RTK Server 程序搭建 RTK 基准站。",
+        "description": "使用任意运行 Armbian / Debian 的设备（开发板、树莓派、香橙派、电视盒子等）+ RTK 模块 + 室外天线，部署开源 2RTK Server 程序搭建 RTK 基准站。",
         "step": [
-          { "@type": "HowToStep", "position": 1, "name": "准备材料", "text": "凑齐已刷 Armbian 的机顶盒或树莓派、支持基准站模式的 RTK 模块、USB 数据线与室外 GNSS 天线。", "url": "__SITE_ORIGIN__/rtk-base/#step1" },
+          { "@type": "HowToStep", "position": 1, "name": "准备材料", "text": "凑齐任意运行 Armbian / Debian 的主机（开发板、树莓派、盒子等）、支持基准站模式的 RTK 模块、USB 数据线与室外 GNSS 天线。", "url": "__SITE_ORIGIN__/rtk-base/#step1" },
           { "@type": "HowToStep", "position": 2, "name": "接线、架设室外天线", "text": "确认模块处于基准站模式，连接电源与串口，将天线固定到开阔可见天空的室外位置。", "url": "__SITE_ORIGIN__/rtk-base/#step2" },
           { "@type": "HowToStep", "position": 3, "name": "一键安装 2RTK Server", "text": "在终端运行一条安装命令部署开源 2RTK Server 并配置开机自启。", "url": "__SITE_ORIGIN__/rtk-base/#step3" },
           { "@type": "HowToStep", "position": 4, "name": "网页配置串口与 Caster 推流", "text": "打开浏览器访问管理面板，选择串口、填写 NTRIP Caster 地址与挂载点，保存重启即可输出 RTCM 差分数据。", "url": "__SITE_ORIGIN__/rtk-base/#step4" }
@@ -125,7 +125,7 @@
     <span class="eyebrow">在家搭站 · 四步上手</span>
     <h1>四步搭一台自己的 RTK 基准站</h1>
     <p class="lead">
-      一台刷好 Armbian 的旧电视盒子（或树莓派），一个能进基准站模式的 RTK 模块，一根能看见天空的天线。
+      任意一台运行 Armbian 的设备（各类开发板、树莓派、香橙派、旧电视盒子等都行），一个能进基准站模式的 RTK 模块，一根能看见天空的天线。
       装好开源的 <strong>2RTK Server</strong>（轻量级 <strong>RTKBase</strong> 基准站方案），填上你的 Caster 地址，流动站当天就能拿到厘米级定位。
     </p>
     <p class="lead" style="margin-top:10px">
@@ -237,7 +237,7 @@
           <table>
             <thead><tr><th>器件</th><th>挑的时候注意什么</th></tr></thead>
             <tbody>
-              <tr><td>机顶盒</td><td>能刷 Armbian 的型号，1 GB 内存、8 GB 存储（TF 卡或 eMMC）就够。树莓派、香橙派也一样</td></tr>
+              <tr><td>Armbian 主机</td><td>只要能跑 Armbian / Debian 的设备都行：各类开发板、树莓派、香橙派、NanoPi、旧电视盒子/机顶盒都可以，1 GB 内存、8 GB 存储（TF 卡或 eMMC）就够</td></tr>
               <tr><td>RTK 模块</td><td>必须能设成基准站模式。<strong>LG290P 是本程序唯一做过真机验证的型号</strong></td></tr>
               <tr><td>USB 线</td><td><strong>必须是数据线</strong>，只供电的充电线插上去系统里看不到串口</td></tr>
               <tr><td>天线</td><td>临时测试：四臂螺旋 + 磁吸底座。永久固定：换 GNSS 测量蘑菇头 + 立杆，怎么挑见<a href="#antenna-outdoor">附篇一：天线怎么选</a></td></tr>

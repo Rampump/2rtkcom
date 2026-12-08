@@ -2264,7 +2264,7 @@
       "SerialNumber": "5945R40128"
     },
     "State": "British Overseas Territory",
-    "Status": 4,
+    "Status": 3,
     "TideGauges": [
       {
         "Distance": 9265,
@@ -11439,7 +11439,7 @@
       "SerialNumber": "6148R40018"
     },
     "State": "Gambier Archipelago",
-    "Status": 4,
+    "Status": 3,
     "TideGauges": [
       {
         "Distance": 1462,

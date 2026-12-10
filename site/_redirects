@@ -10,6 +10,14 @@
 /rtkbase/*              /rtk-base/:splat  301
 /caster-setup/*         /caster/:splat    301
 
+# 旧版站点路径迁移（精确匹配，避免吞掉已废弃的 /stations/data/* 等文件）
+/download               /rtk-base/        301
+/download/              /rtk-base/        301
+/equipment              /rtk-base/        301
+/equipment/             /rtk-base/        301
+/stations               /                 301
+/stations/              /                 301
+
 # 尾斜杠统一：带 .html 的访问跳到干净路径
 /about.html             /about/           301
 /test-caster.html       /test-caster/     301

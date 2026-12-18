@@ -1,29 +1,5 @@
 [
     {
-        "name": "DOCDEMO",
-        "format": "RTCM3.x",
-        "rtcm_types": [
-            "1127(51)",
-            "1077(25)",
-            "1087(25)",
-            "1097(25)",
-            "1117(25)",
-            "1137(25)"
-        ],
-        "systems": "BDS+GAL+GLO+GPS+IRNSS",
-        "country": "CHN",
-        "latitude": 25.2034,
-        "longitude": 110.2775,
-        "height": 0.0,
-        "network": "2rtk",
-        "ntrip_version": "2RTK_NtirpCaster",
-        "server_host": "2rtk.net",
-        "server_port": 2101,
-        "registration_address": "https://2rtk.com",
-        "username": null,
-        "password": null
-    },
-    {
         "name": "2RTK",
         "format": "RTCM3.x",
         "rtcm_types": [

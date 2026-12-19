@@ -22,5 +22,29 @@
         "registration_address": "https://2rtk.com",
         "username": null,
         "password": null
+    },
+    {
+        "name": "WALKER79",
+        "format": "RTCM3.x",
+        "rtcm_types": [
+            "1074(3)",
+            "1084(3)",
+            "1094(3)",
+            "1124(3)",
+            "1005(3)",
+            "1230(1)"
+        ],
+        "systems": "BDS+GAL+GLO+GPS",
+        "country": "DEU",
+        "latitude": 49.6496,
+        "longitude": 11.2086,
+        "height": 0.0,
+        "network": "2rtk",
+        "ntrip_version": "2RTK_NtirpCaster",
+        "server_host": "2rtk.net",
+        "server_port": 2101,
+        "registration_address": "https://2rtk.com",
+        "username": null,
+        "password": null
     }
 ]

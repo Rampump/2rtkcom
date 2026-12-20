@@ -198,6 +198,29 @@
         "password": "none"
     },
     {
+        "name": "AUT_STY_AVL",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1230(1)"
+        ],
+        "systems": "GPS+GLO+GAL",
+        "country": "AUT",
+        "latitude": 48.08,
+        "longitude": 14.43,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "AUT_VIE_27",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -314,12 +337,12 @@
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
-            " 1046(1)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(32)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "FIN",
@@ -416,7 +439,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
@@ -581,8 +604,8 @@
         "name": "BarlbyRTK",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(31)",
+            " 1033(31)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -748,7 +771,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(2)",
             " 1020(1)",
             " 1033(10)",
             " 1042(3)",
@@ -848,6 +871,38 @@
         "password": "none"
     },
     {
+        "name": "bethel_park",
+        "format": "RTCM 3.3",
+        "rtcm_types": [
+            "1004(1)",
+            " 1005(10)",
+            " 1008(10)",
+            " 1012(1)",
+            " 1019(4)",
+            " 1020(2)",
+            " 1033(10)",
+            " 1042(5)",
+            " 1046(1)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(30)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "USA",
+        "latitude": 40.31,
+        "longitude": -80.03,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "BG-BRESTOVO-ST",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -919,16 +974,16 @@
             " 1008(10)",
             " 1012(1)",
             " 1019(2)",
-            " 1020(2)",
+            " 1020(1)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(32)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "NLD",
@@ -1214,7 +1269,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "GBR",
@@ -1374,8 +1429,8 @@
         "name": "Bubendorf",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(31)",
+            " 1033(31)",
             " 1077(2)",
             " 1087(2)",
             " 1097(2)",
@@ -1397,22 +1452,11 @@
     },
     {
         "name": "BUCHAREST1",
-        "format": "RTCM 3.3",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1006(10)",
-            " 1019(10)",
-            " 1020(10)",
-            " 1033(30)",
-            " 1042(10)",
-            " 1045(15)",
-            " 1046(15)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1127(1)",
-            " 1230(10)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL+BeiDou",
+        "systems": "",
         "country": "ROU",
         "latitude": 44.51,
         "longitude": 26.02,
@@ -1513,6 +1557,25 @@
         "country": "AUS",
         "latitude": -26.07,
         "longitude": 150.94,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "CAGX_RTCM23",
+        "format": "RTCM 2",
+        "rtcm_types": [
+            "PENDING"
+        ],
+        "systems": "",
+        "country": "ITA",
+        "latitude": 0.0,
+        "longitude": 0.0,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -1752,8 +1815,8 @@
         "name": "CDN204",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(31)",
+            " 1033(31)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -1805,8 +1868,8 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
-            " 1020(2)",
+            " 1019(4)",
+            " 1020(1)",
             " 1033(10)",
             " 1042(5)",
             " 1046(1)",
@@ -1835,45 +1898,21 @@
         "rtcm_types": [
             "1005(10)",
             " 1019(3)",
-            " 1020(4)",
-            " 1042(3)",
-            " 1045(8)",
+            " 1020(6)",
+            " 1042(4)",
+            " 1045(6)",
             " 1046(2)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)",
             " 1114(1)",
             " 1124(1)",
-            " 1230(56)"
+            " 1230(60)"
         ],
         "systems": "GPS+GLO+GAL+QZSS+BeiDou",
         "country": "USA",
         "latitude": 38.53,
         "longitude": -76.98,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "Chavarria",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "USA",
-        "latitude": 29.6,
-        "longitude": -95.14,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -1987,11 +2026,17 @@
     },
     {
         "name": "CitrusGrove_RTCM",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1005(10)",
+            " 1033(10)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(10)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
         "latitude": 34.16,
         "longitude": -118.06,
@@ -2064,15 +2109,15 @@
         "name": "CMDC_Shop_B_CAT",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(15)",
+            "1006(30)",
             " 1008(13)",
-            " 1013(17)",
-            " 1033(14)",
-            " 1073(3)",
+            " 1013(13)",
+            " 1033(13)",
+            " 1073(8)",
             " 1083(2)",
             " 1093(2)",
             " 1123(2)",
-            " 1230(14)"
+            " 1230(23)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
@@ -2236,7 +2281,7 @@
             " 1019(2)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -2355,7 +2400,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "CAN",
@@ -2575,31 +2620,6 @@
         "country": "USA",
         "latitude": 37.25,
         "longitude": -76.5,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "dclab",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(10)",
-            " 1033(10)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1117(1)",
-            " 1127(1)"
-        ],
-        "systems": "GPS+GLO+GAL+QZSS+BeiDou",
-        "country": "KHM",
-        "latitude": 11.57,
-        "longitude": 104.9,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -3025,7 +3045,39 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
+            " 1020(2)",
+            " 1033(10)",
+            " 1042(4)",
+            " 1046(2)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(30)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "GBR",
+        "latitude": 51.79,
+        "longitude": -2.79,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "DJAM",
+        "format": "RTCM 3.3",
+        "rtcm_types": [
+            "1004(1)",
+            " 1005(10)",
+            " 1008(10)",
+            " 1012(1)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
@@ -3038,8 +3090,8 @@
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "GBR",
-        "latitude": 51.79,
-        "longitude": -2.79,
+        "latitude": 55.05,
+        "longitude": -6.36,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -3066,6 +3118,30 @@
         "longitude": 9.93,
         "height": 1.0,
         "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "DMGCP",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(14)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "USA",
+        "latitude": 27.84,
+        "longitude": -82.74,
+        "height": 1.0,
+        "network": "",
         "ntrip_version": "SNIP",
         "server_host": "rtk2go.com",
         "server_port": 2101,
@@ -3160,7 +3236,7 @@
             " 1019(2)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3187,11 +3263,11 @@
         "format": "RTCM 3.0",
         "rtcm_types": [
             "1004(2)",
-            " 1006(15)",
+            " 1006(19)",
             " 1008(16)",
             " 1012(2)",
-            " 1013(15)",
-            " 1033(14)"
+            " 1013(12)",
+            " 1033(13)"
         ],
         "systems": "GPS+GLO",
         "country": "USA",
@@ -3266,30 +3342,6 @@
         "password": "none"
     },
     {
-        "name": "Droneqube001",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "TUR",
-        "latitude": 38.31,
-        "longitude": 26.63,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "Droneqube002",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -3324,8 +3376,8 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
-            " 1046(2)",
+            " 1042(5)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -3689,8 +3741,8 @@
         "name": "EmsBase",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(31)",
+            " 1033(31)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -3720,7 +3772,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -3834,30 +3886,6 @@
         "country": "FIN",
         "latitude": 61.0,
         "longitude": 22.83,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "Eryaman3RTK",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(5)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "TUR",
-        "latitude": 39.96,
-        "longitude": 32.87,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -4050,35 +4078,6 @@
         "password": "none"
     },
     {
-        "name": "farone",
-        "format": "RTCM 3.3",
-        "rtcm_types": [
-            "1006(1)",
-            " 1008(10)",
-            " 1019(15)",
-            " 1020(15)",
-            " 1033(10)",
-            " 1042(10)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1107(1)",
-            " 1127(1)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou+SBAS",
-        "country": "BRA",
-        "latitude": -11.93,
-        "longitude": -61.98,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "FasadiAlavus",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -4086,10 +4085,10 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -4135,20 +4134,11 @@
     },
     {
         "name": "FAY_BOGO",
-        "format": "RTCM 3.2",
+        "format": "",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
-            " 1074(1)",
-            " 1077(1)",
-            " 1084(1)",
-            " 1087(1)",
-            " 1094(1)",
-            " 1097(1)",
-            " 1124(1)",
-            " 1127(1)"
+            ""
         ],
-        "systems": "GPS+GLO+GAL+BeiDou",
+        "systems": "",
         "country": "USA",
         "latitude": 35.04,
         "longitude": -79.1,
@@ -4381,7 +4371,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
@@ -4693,6 +4683,30 @@
         "password": "none"
     },
     {
+        "name": "FreeStation",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(13)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "GBR",
+        "latitude": 51.54,
+        "longitude": 0.66,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "FULLYRTK",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -4708,7 +4722,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(31)"
+            " 1230(32)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "CHE",
@@ -4878,7 +4892,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "DOM",
@@ -5478,8 +5492,8 @@
         "name": "Gtown",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(31)",
+            " 1033(31)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -5501,15 +5515,11 @@
     },
     {
         "name": "GTT_Cluj",
-        "format": "RTCM 3.2",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1230(1)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL",
+        "systems": "",
         "country": "ROU",
         "latitude": 46.77,
         "longitude": 23.55,
@@ -5872,30 +5882,6 @@
         "password": "none"
     },
     {
-        "name": "HickoryHillsArcadia",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(10)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1114(1)",
-            " 1124(1)"
-        ],
-        "systems": "GPS+GLO+GAL+QZSS+BeiDou",
-        "country": "USA",
-        "latitude": 35.67,
-        "longitude": -97.28,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "HillFarm",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -6011,8 +5997,8 @@
             " 1019(2)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
-            " 1046(1)",
+            " 1042(3)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -6385,8 +6371,8 @@
         "name": "IndiaTN02",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(32)",
+            " 1033(32)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -6713,7 +6699,8 @@
         "name": "JavaIoT",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1074(1)",
+            "1005(1)",
+            " 1074(1)",
             " 1084(1)",
             " 1094(1)",
             " 1124(1)",
@@ -6817,11 +6804,18 @@
     },
     {
         "name": "JinshitanNB",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1005(30)",
+            " 1033(30)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1117(1)",
+            " 1127(1)",
+            " 1137(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+QZSS+BeiDou+NavIC",
         "country": "CHN",
         "latitude": 39.09,
         "longitude": 122.03,
@@ -6843,9 +6837,9 @@
             " 1008(10)",
             " 1012(1)",
             " 1019(3)",
-            " 1020(1)",
+            " 1020(2)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -6874,8 +6868,8 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
-            " 1020(2)",
+            " 1019(3)",
+            " 1020(1)",
             " 1033(10)",
             " 1042(4)",
             " 1046(1)",
@@ -7109,13 +7103,13 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(3)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(32)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "FIN",
@@ -7273,13 +7267,13 @@
         "name": "kaapa",
         "format": "RTCM 3.3",
         "rtcm_types": [
-            "1005(30)",
+            "1005(31)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)",
             " 1104(1)",
             " 1124(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "EST",
@@ -7406,10 +7400,10 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(4)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(4)",
+            " 1042(5)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
@@ -7874,7 +7868,7 @@
         "name": "knummi_kha",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(5)",
+            "1005(6)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -8381,7 +8375,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "CAN",
@@ -9507,7 +9501,7 @@
         "rtcm_types": [
             "1006(10)",
             " 1008(10)",
-            " 1013(13)",
+            " 1013(10)",
             " 1033(10)",
             " 1073(1)",
             " 1083(1)",
@@ -9779,10 +9773,10 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -9806,18 +9800,11 @@
     },
     {
         "name": "MCL_TWIN",
-        "format": "RTCM 3.2",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1006(10)",
-            " 1008(10)",
-            " 1033(10)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(10)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL+BeiDou",
+        "systems": "",
         "country": "CAN",
         "latitude": 49.8,
         "longitude": -94.49,
@@ -10144,31 +10131,6 @@
         "password": "none"
     },
     {
-        "name": "MiBi",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1006(1)",
-            " 1033(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(1)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "DEU",
-        "latitude": -26.62,
-        "longitude": 28.08,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "Mila",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -10183,6 +10145,32 @@
         "country": "USA",
         "latitude": 35.21,
         "longitude": -97.44,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "MillerFarmsRTK",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(1)",
+            " 1074(1)",
+            " 1077(1)",
+            " 1084(1)",
+            " 1087(1)",
+            " 1094(1)",
+            " 1097(1)",
+            " 1230(1)"
+        ],
+        "systems": "GPS+GLO+GAL",
+        "country": "USA",
+        "latitude": 41.35,
+        "longitude": -85.27,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -10367,7 +10355,7 @@
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
-            " 1033(14)",
+            " 1033(13)",
             " 1074(2)",
             " 1084(2)",
             " 1094(2)",
@@ -10472,7 +10460,7 @@
             " 1008(10)",
             " 1012(1)",
             " 1019(4)",
-            " 1020(1)",
+            " 1020(2)",
             " 1033(10)",
             " 1042(3)",
             " 1046(1)",
@@ -10841,11 +10829,17 @@
     },
     {
         "name": "MYMP0",
-        "format": "",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            ""
+            "1005(10)",
+            " 1033(10)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1117(1)",
+            " 1127(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+QZSS+BeiDou",
         "country": "BRA",
         "latitude": -27.69,
         "longitude": -48.49,
@@ -10908,30 +10902,6 @@
         "password": "none"
     },
     {
-        "name": "NC_NAGANO",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(10)",
-            " 1075(1)",
-            " 1085(1)",
-            " 1095(1)",
-            " 1115(1)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO+GAL+QZSS",
-        "country": "JPN",
-        "latitude": 36.62,
-        "longitude": 138.21,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "NCALM-UH",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -10948,6 +10918,63 @@
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "NEAR-England",
+        "format": "",
+        "rtcm_types": [
+            ""
+        ],
+        "systems": "GPS",
+        "country": "",
+        "latitude": 52.25,
+        "longitude": -1.07,
+        "height": 1.0,
+        "network": "",
+        "ntrip_version": "",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "NEAR-Fin",
+        "format": "RTCM 3",
+        "rtcm_types": [
+            ""
+        ],
+        "systems": "",
+        "country": "",
+        "latitude": 62.32,
+        "longitude": 24.23,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "sNTRIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "NEAR-POL",
+        "format": "",
+        "rtcm_types": [
+            ""
+        ],
+        "systems": "GPS",
+        "country": "",
+        "latitude": 51.69,
+        "longitude": 18.89,
+        "height": 1.0,
+        "network": "",
+        "ntrip_version": "",
         "server_host": "rtk2go.com",
         "server_port": 2101,
         "registration_address": "https://www.rtk2go.com/",
@@ -11036,11 +11063,15 @@
     },
     {
         "name": "nevala",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1230(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL",
         "country": "FIN",
         "latitude": 63.0,
         "longitude": 22.86,
@@ -11096,14 +11127,14 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "DEU",
@@ -11247,7 +11278,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
@@ -11322,11 +11353,16 @@
     },
     {
         "name": "NTFbombala",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "POL",
         "latitude": 52.51,
         "longitude": 19.97,
@@ -11388,11 +11424,16 @@
     },
     {
         "name": "NTFJarek",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "POL",
         "latitude": 52.84,
         "longitude": 20.86,
@@ -11516,11 +11557,16 @@
     },
     {
         "name": "Nysa",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1005(1)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1124(1)",
+            " 1230(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "POL",
         "latitude": 50.42,
         "longitude": 17.43,
@@ -11859,29 +11905,6 @@
         "password": "none"
     },
     {
-        "name": "opihi",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1230(1)"
-        ],
-        "systems": "GPS+GLO+GAL",
-        "country": "NZL",
-        "latitude": -44.2,
-        "longitude": 171.04,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "OpsFarmRtk",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -11921,7 +11944,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
@@ -11930,7 +11953,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "FIN",
@@ -12059,7 +12082,7 @@
             " 1019(2)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -12110,12 +12133,12 @@
         "name": "OvilleOne",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(16)",
+            "1005(20)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(6)"
+            " 1230(8)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "CAN",
@@ -12166,7 +12189,7 @@
             " 1019(2)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -12446,37 +12469,13 @@
         "password": "none"
     },
     {
-        "name": "Pennovation",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)",
-            " 1230(5)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "USA",
-        "latitude": 39.94,
-        "longitude": -75.2,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "Pernik",
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1005(10)",
             " 1019(30)",
             " 1020(30)",
-            " 1041(38)",
+            " 1041(45)",
             " 1042(30)",
             " 1044(30)",
             " 1045(30)",
@@ -12683,7 +12682,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(33)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "CHN",
@@ -12703,20 +12702,20 @@
         "format": "RTCM 3.3",
         "rtcm_types": [
             "1004(1)",
-            " 1005(30)",
-            " 1008(30)",
+            " 1005(31)",
+            " 1008(31)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
-            " 1033(30)",
-            " 1042(3)",
+            " 1033(31)",
+            " 1042(4)",
             " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "POL",
@@ -13074,7 +13073,7 @@
             " 1019(3)",
             " 1020(1)",
             " 1033(10)",
-            " 1042(2)",
+            " 1042(3)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -13137,7 +13136,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(32)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",
@@ -13193,32 +13192,6 @@
         "longitude": -155.11,
         "height": 1.0,
         "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "PWitoon7992",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1114(1)",
-            " 1124(1)",
-            " 1134(1)",
-            " 4090(1)"
-        ],
-        "systems": "GPS+GLO+GAL+QZSS+BeiDou+NavIC",
-        "country": "THA",
-        "latitude": 16.3,
-        "longitude": 100.41,
-        "height": 1.0,
-        "network": "",
         "ntrip_version": "SNIP",
         "server_host": "rtk2go.com",
         "server_port": 2101,
@@ -13368,8 +13341,8 @@
             " 1019(2)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
-            " 1046(1)",
+            " 1042(4)",
+            " 1046(2)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -13390,35 +13363,11 @@
         "password": "none"
     },
     {
-        "name": "RAYA_RTCMV3",
-        "format": "RTCM 3.0",
-        "rtcm_types": [
-            "1004(1)",
-            " 1006(10)",
-            " 1012(1)",
-            " 1019(129)",
-            " 1020(129)",
-            " 1033(10)"
-        ],
-        "systems": "GPS+GLO",
-        "country": "ESP",
-        "latitude": 37.67,
-        "longitude": -4.73,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "RD1_STATION_SO",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(31)",
+            " 1033(31)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -13445,7 +13394,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(4)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
@@ -14003,33 +13952,6 @@
         "password": "none"
     },
     {
-        "name": "RSPU_BASE",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1006(10)",
-            " 1008(10)",
-            " 1013(10)",
-            " 1033(10)",
-            " 1073(1)",
-            " 1083(1)",
-            " 1093(1)",
-            " 1123(1)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "BLR",
-        "latitude": 52.56,
-        "longitude": 29.33,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "rtk1_whero_net_nz",
         "format": "RTCM 3.3",
         "rtcm_types": [
@@ -14375,8 +14297,8 @@
         "name": "RustOhlone",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
-            " 1033(30)",
+            "1005(31)",
+            " 1033(31)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -14421,11 +14343,15 @@
     },
     {
         "name": "RyPeter",
-        "format": "",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            ""
+            "1005(2)",
+            " 1077(2)",
+            " 1087(2)",
+            " 1097(2)",
+            " 1127(2)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "UKR",
         "latitude": 48.4,
         "longitude": 31.44,
@@ -14578,7 +14504,7 @@
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(1)",
-            " 1077(2)",
+            " 1077(1)",
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
@@ -14750,6 +14676,25 @@
         "password": "none"
     },
     {
+        "name": "sccad_base_ec",
+        "format": "",
+        "rtcm_types": [
+            ""
+        ],
+        "systems": "",
+        "country": "ECU",
+        "latitude": 0.09,
+        "longitude": -76.88,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "schlossgarten",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -14787,29 +14732,6 @@
         "country": "USA",
         "latitude": 40.53,
         "longitude": -87.82,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "Sclocref",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1005(1)",
-            " 1074(1)",
-            " 1084(1)",
-            " 1094(1)",
-            " 1124(1)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou",
-        "country": "CAN",
-        "latitude": 45.38,
-        "longitude": -73.03,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -14865,29 +14787,24 @@
         "password": "none"
     },
     {
-        "name": "SDS_RTK",
-        "format": "RTCM 3.3",
+        "name": "se_skpl_akerholmsv",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "1004(1)",
-            " 1005(10)",
-            " 1008(10)",
-            " 1012(1)",
-            " 1019(2)",
-            " 1020(2)",
-            " 1033(10)",
-            " 1042(4)",
-            " 1046(1)",
+            "1005(1)",
+            " 1074(1)",
             " 1077(1)",
+            " 1084(1)",
             " 1087(1)",
+            " 1094(1)",
             " 1097(1)",
-            " 1107(1)",
+            " 1124(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(5)"
         ],
-        "systems": "GPS+GLO+GAL+BeiDou+SBAS",
-        "country": "DNK",
-        "latitude": 55.83,
-        "longitude": 9.68,
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "SWE",
+        "latitude": 57.97,
+        "longitude": 12.16,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -15015,31 +14932,6 @@
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "sNTRIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
-        "name": "SES_LANDFILL",
-        "format": "RTCM 3.2",
-        "rtcm_types": [
-            "1004(1)",
-            " 1006(10)",
-            " 1008(10)",
-            " 1012(1)",
-            " 1013(10)",
-            " 1033(10)",
-            " 1230(10)"
-        ],
-        "systems": "GPS+GLO",
-        "country": "USA",
-        "latitude": 41.12,
-        "longitude": -81.52,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
         "server_host": "rtk2go.com",
         "server_port": 2101,
         "registration_address": "https://www.rtk2go.com/",
@@ -15393,12 +15285,12 @@
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1004(4)",
-            " 1005(29)",
-            " 1012(3)",
-            " 1033(24)",
+            " 1005(23)",
+            " 1012(2)",
+            " 1033(23)",
             " 1074(4)",
-            " 1084(3)",
-            " 1094(3)",
+            " 1084(2)",
+            " 1094(2)",
             " 1124(3)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
@@ -15416,11 +15308,15 @@
     },
     {
         "name": "SIMMN2024",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1006(10)",
+            " 1074(1)",
+            " 1084(1)",
+            " 1094(1)",
+            " 1230(10)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL",
         "country": "ITA",
         "latitude": 45.25,
         "longitude": 10.56,
@@ -15778,7 +15674,7 @@
         "name": "SOKACBB",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1005(30)",
+            "1005(31)",
             " 1074(1)",
             " 1084(1)",
             " 1094(1)"
@@ -16233,7 +16129,7 @@
         "format": "RTCM 3.2",
         "rtcm_types": [
             "1005(10)",
-            " 1033(30)",
+            " 1033(32)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -16386,11 +16282,11 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(3)",
+            " 1019(4)",
             " 1020(3)",
             " 1033(10)",
-            " 1042(5)",
-            " 1046(2)",
+            " 1042(4)",
+            " 1046(3)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -16711,6 +16607,29 @@
         "password": "none"
     },
     {
+        "name": "T31AeroCountry",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(30)",
+            " 1033(30)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1127(1)"
+        ],
+        "systems": "GPS+GLO+BeiDou",
+        "country": "USA",
+        "latitude": 40.04,
+        "longitude": -92.74,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "Takase",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -16924,6 +16843,30 @@
         "password": "none"
     },
     {
+        "name": "TERTITT",
+        "format": "RTCM 3.2",
+        "rtcm_types": [
+            "1005(10)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(10)"
+        ],
+        "systems": "GPS+GLO+GAL+BeiDou",
+        "country": "NOR",
+        "latitude": 59.98,
+        "longitude": 11.29,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
         "name": "TestCaster2510",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -17064,11 +17007,16 @@
     },
     {
         "name": "Tinge_RTK",
-        "format": "",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            ""
+            "1005(1)",
+            " 1077(1)",
+            " 1087(1)",
+            " 1097(1)",
+            " 1127(1)",
+            " 1230(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "DEU",
         "latitude": 52.08,
         "longitude": 7.25,
@@ -17267,35 +17215,6 @@
         "password": "none"
     },
     {
-        "name": "towercourt",
-        "format": "RTCM 3.3",
-        "rtcm_types": [
-            "1004(1)",
-            " 1005(10)",
-            " 1008(10)",
-            " 1012(1)",
-            " 1033(10)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1107(1)",
-            " 1127(1)",
-            " 1230(30)"
-        ],
-        "systems": "GPS+GLO+GAL+BeiDou+SBAS",
-        "country": "GBR",
-        "latitude": 52.4,
-        "longitude": 0.25,
-        "height": 1.0,
-        "network": "SNIP",
-        "ntrip_version": "SNIP",
-        "server_host": "rtk2go.com",
-        "server_port": 2101,
-        "registration_address": "https://www.rtk2go.com/",
-        "username": "mail",
-        "password": "none"
-    },
-    {
         "name": "TR_MALLEMORT",
         "format": "RTCM 3.2",
         "rtcm_types": [
@@ -17330,7 +17249,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
@@ -17381,15 +17300,15 @@
         "name": "TSCorsPMB",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(13)",
-            " 1013(10)",
-            " 1033(10)",
-            " 1073(3)",
-            " 1083(2)",
-            " 1093(2)",
-            " 1123(1)",
-            " 1230(13)",
-            " 4094(13)"
+            "1006(30)",
+            " 1013(18)",
+            " 1033(15)",
+            " 1073(13)",
+            " 1083(5)",
+            " 1093(4)",
+            " 1123(3)",
+            " 1230(23)",
+            " 4094(23)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "SUR",
@@ -17433,16 +17352,16 @@
         "name": "tsukima2",
         "format": "RTCM 3.2",
         "rtcm_types": [
-            "1006(10)",
-            " 1008(10)",
-            " 1013(10)",
-            " 1033(10)",
+            "1006(14)",
+            " 1008(14)",
+            " 1013(13)",
+            " 1033(14)",
             " 1073(1)",
             " 1083(1)",
             " 1093(1)",
             " 1113(1)",
             " 1123(1)",
-            " 1230(10)"
+            " 1230(14)"
         ],
         "systems": "GPS+GLO+GAL+QZSS+BeiDou",
         "country": "JPN",
@@ -17459,19 +17378,11 @@
     },
     {
         "name": "TURAS_HOME",
-        "format": "RTCM 3.2",
+        "format": "RTCM 3",
         "rtcm_types": [
-            "1006(5)",
-            " 1033(10)",
-            " 1077(1)",
-            " 1087(1)",
-            " 1097(1)",
-            " 1117(1)",
-            " 1127(1)",
-            " 1137(1)",
-            " 1230(30)"
+            "PENDING"
         ],
-        "systems": "GPS+GLO+GAL+QZSS+BeiDou+NavIC",
+        "systems": "",
         "country": "USA",
         "latitude": 40.44,
         "longitude": -74.19,
@@ -17503,7 +17414,7 @@
             " 1097(1)",
             " 1107(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(32)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou+SBAS",
         "country": "FIN",
@@ -17737,7 +17648,7 @@
             " 1019(3)",
             " 1020(2)",
             " 1033(10)",
-            " 1042(3)",
+            " 1042(4)",
             " 1046(1)",
             " 1077(1)",
             " 1087(1)",
@@ -17896,11 +17807,16 @@
     },
     {
         "name": "UTE_JAJO_RTK_RTCM3_X",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1005(10)",
+            " 1074(2)",
+            " 1084(2)",
+            " 1094(2)",
+            " 1124(2)",
+            " 1230(10)"
         ],
-        "systems": "",
+        "systems": "GPS+GLO+GAL+BeiDou",
         "country": "CUW",
         "latitude": 12.15,
         "longitude": -68.91,
@@ -17922,8 +17838,8 @@
             " 1074(1)",
             " 1084(1)",
             " 1094(1)",
-            " 1114(90)",
-            " 1124(2)",
+            " 1114(60)",
+            " 1124(1)",
             " 1230(10)"
         ],
         "systems": "GPS+GLO+GAL+QZSS+BeiDou",
@@ -18152,7 +18068,7 @@
             " 1005(10)",
             " 1008(10)",
             " 1012(1)",
-            " 1019(2)",
+            " 1019(3)",
             " 1020(2)",
             " 1033(10)",
             " 1042(3)",
@@ -18161,7 +18077,7 @@
             " 1087(1)",
             " 1097(1)",
             " 1127(1)",
-            " 1230(30)"
+            " 1230(31)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "NOR",
@@ -18178,11 +18094,17 @@
     },
     {
         "name": "VENA_F9P",
-        "format": "RTCM 3",
+        "format": "RTCM 3.2",
         "rtcm_types": [
-            "PENDING"
+            "1005(1)",
+            " 1074(1)",
+            " 1077(1)",
+            " 1094(1)",
+            " 1097(1)",
+            " 1124(1)",
+            " 1127(1)"
         ],
-        "systems": "",
+        "systems": "GPS+GAL+BeiDou",
         "country": "SWE",
         "latitude": 57.88,
         "longitude": 11.86,
@@ -18266,6 +18188,25 @@
         "country": "FIN",
         "latitude": 61.06,
         "longitude": 22.52,
+        "height": 1.0,
+        "network": "SNIP",
+        "ntrip_version": "SNIP",
+        "server_host": "rtk2go.com",
+        "server_port": 2101,
+        "registration_address": "https://www.rtk2go.com/",
+        "username": "mail",
+        "password": "none"
+    },
+    {
+        "name": "VillaQuietude",
+        "format": "RTCM 3",
+        "rtcm_types": [
+            "PENDING"
+        ],
+        "systems": "",
+        "country": "GRC",
+        "latitude": 39.75,
+        "longitude": 19.64,
         "height": 1.0,
         "network": "SNIP",
         "ntrip_version": "SNIP",
@@ -18442,7 +18383,7 @@
             " 1020(2)",
             " 1033(10)",
             " 1042(4)",
-            " 1046(2)",
+            " 1046(1)",
             " 1077(1)",
             " 1087(1)",
             " 1097(1)",
@@ -18928,7 +18869,7 @@
             " 1084(1)",
             " 1094(1)",
             " 1124(1)",
-            " 1230(10)"
+            " 1230(12)"
         ],
         "systems": "GPS+GLO+GAL+BeiDou",
         "country": "USA",

@@ -1,24 +1,24 @@
 {
-  "last_update": "2026-12-19T20:39:21+00:00",
+  "last_update": "2026-12-20T02:46:53+00:00",
   "igs_network": {
-    "ok": true,
+    "ok": false,
     "file": "IGSNetwork.json"
   },
   "sources": [
     {
       "name": "rtk2go",
       "file": "rtk2go.json",
-      "ok": true,
-      "station_count": 738,
-      "message": "成功处理 738 个挂载点",
-      "stale": false
+      "ok": false,
+      "station_count": 0,
+      "message": "URL请求异常（NTRIP 2.0）: timed out",
+      "stale": true
     },
     {
       "name": "France",
       "file": "France.json",
       "ok": true,
-      "station_count": 1326,
-      "message": "成功处理 1326 个挂载点",
+      "station_count": 1319,
+      "message": "成功处理 1319 个挂载点",
       "stale": false
     },
     {
@@ -32,18 +32,18 @@
     {
       "name": "auscors",
       "file": "auscors.json",
-      "ok": true,
-      "station_count": 908,
-      "message": "成功处理 908 个挂载点",
-      "stale": false
+      "ok": false,
+      "station_count": 0,
+      "message": "URL请求异常（NTRIP 2.0）: timed out",
+      "stale": true
     },
     {
       "name": "earthscope",
       "file": "earthscope.json",
-      "ok": true,
-      "station_count": 1119,
-      "message": "成功处理 1119 个挂载点",
-      "stale": false
+      "ok": false,
+      "station_count": 0,
+      "message": "URL请求异常（NTRIP 2.0）: timed out",
+      "stale": true
     }
   ]
 }
